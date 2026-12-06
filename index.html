@@ -1,1 +1,158 @@
-< html> hnnm <html/>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a5276">
+<title>BSN Driving School | Instructor App</title>
+<style>
+:root{--primary:#1a5276;--secondary:#f39c12;--accent:#25D366;--light:#f4f7fa;--dark:#243342;--muted:#718096;--line:#e3eaf0;--green:#23864b;--purple:#7952a5}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:var(--primary);color:#fff;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:750}.brand span{color:var(--secondary)}.header-note{font-size:12px;opacity:.85}
+.wrap{max-width:1400px;margin:auto;padding:22px}
+.notice{background:#fff5df;border:1px solid #f5d89c;color:#68480d;padding:12px 15px;border-radius:10px;margin-bottom:18px;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:25px;margin:0;color:var(--primary)}h2{font-size:18px;margin:0 0 14px;color:var(--primary)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:650;cursor:pointer;font-size:14px}
+button.secondary{background:#e8eef3;color:var(--primary)}button.orange{background:var(--secondary);color:#33220a}button:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}.tab{background:#e7edf2;color:var(--primary)}.tab.active{background:var(--primary);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #18364b0a}.stat-clickable{cursor:pointer;text-align:left;color:inherit;font:inherit;transition:box-shadow .15s,border-color .15s}.stat-clickable:hover,.stat-clickable:focus{border-color:var(--primary);box-shadow:0 3px 12px #18364b20;outline:2px solid #1a527633}.credit.negative{color:#c62828!important;font-weight:800}.credit-positive{color:var(--primary)}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--primary);margin-top:4px}
+.panel{margin-bottom:16px}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.week-label{font-weight:700;color:var(--primary);min-width:180px;text-align:center}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));gap:8px;overflow-x:auto}
+.day{min-height:245px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd;padding:8px;min-width:115px}
+.day.today{border:2px solid var(--secondary)}.dayhead{font-weight:750;color:var(--primary);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.booking{border-radius:8px;padding:8px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px}
+.booking.test{background:#f2eafa;border-left-color:var(--purple)}.booking.done{background:#e7f5eb;border-left-color:var(--green)}.booking.unpaid{background:#fde8e8;border-left:5px solid #c62828;color:#7f1d1d}.booking.unpaid .meta{color:#8f3030}.pill.unpaid{background:#c62828;color:#fff;font-weight:800}
+.map-link{display:inline-block;color:#1a5276;font-weight:750;text-decoration:underline;padding:3px 0}.map-link:hover{color:#f39c12}.booking b{display:block;font-size:13px;margin-bottom:3px}.booking .meta{color:#536273}.booking button{padding:4px 7px;font-size:11px;margin-top:6px}
+.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:#8b9aa8}.dot.purple{background:var(--purple)}.dot.green{background:var(--green)}.dot.red{background:#c62828}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650}
+.row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{padding:6px 9px;font-size:12px}
+.hidden{display:none!important}.empty{color:var(--muted);padding:22px;text-align:center}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccd7e0;border-radius:8px;font:inherit;background:white}textarea{min-height:105px;resize:vertical}
+label{font-size:13px;font-weight:650;color:#405365;display:block;margin-bottom:5px}.field{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.modal{position:fixed;inset:0;background:#10233399;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dialog{background:#fff;border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.dialog h2{margin-bottom:18px}.close{float:right;background:#e8eef3;color:var(--primary);padding:5px 10px}
+.pill{font-size:11px;border-radius:20px;padding:3px 8px;background:#edf2f6;color:#425466}.pill.test{background:#f2eafa;color:#68428e}.pill.done{background:#e7f5eb;color:#216c3e}
+.learner-name-link{background:none;color:var(--primary);padding:0;border:0;text-decoration:underline;text-align:left;font:inherit;font-weight:750;cursor:pointer}.learner-name-link:hover{color:var(--secondary)}.history-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.history-stat{background:var(--light);border:1px solid var(--line);border-radius:8px;padding:10px}.history-stat small{display:block;color:var(--muted)}.history-stat strong{font-size:18px;color:var(--primary)}.reflection-preview{white-space:pre-wrap;max-width:320px}.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progress-item{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfd}.progress-item label{margin-bottom:6px}.progress-item select,.progress-item textarea{margin-top:5px}.progress-overview{background:var(--light);border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0}.progress-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8eef3;font-size:11px;margin:3px}.progress-tag.good{background:#e7f5eb;color:#216c3e}.progress-tag.work{background:#fff1d8;color:#80570b}.credit{font-weight:750;color:var(--primary)}.reflection-status{font-size:11px;color:var(--green);margin-top:5px}.helper{font-size:12px;color:var(--muted);margin-top:4px}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+#appMain{display:none}.login-wrap{max-width:440px;margin:8vh auto;padding:18px}.login-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 18px #18364b12}.login-card h1{font-size:23px;margin-bottom:8px}.login-card p{color:var(--muted);font-size:13px}.login-status{font-size:13px;margin-top:12px;color:var(--primary);min-height:20px}.cloud-status{font-size:12px;color:#fff;opacity:.9}.header-actions{display:flex;align-items:center;gap:10px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px}.calendar{padding-bottom:5px}.grid2{grid-template-columns:1fr}}
+@media(max-width:460px){.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:21px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🚗 BSN <span>Driving School</span></div><div class="header-actions"><div class="header-note" id="cloudStatus">Secure instructor workspace</div><button id="signOutBtn" class="secondary" style="display:none">Sign out</button></div></header>
+<section class="login-wrap" id="loginPanel">
+  <div class="login-card">
+    <h1>Instructor login</h1>
+    <p>Sign in with the email address and password you registered in Firebase.</p>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+      <button type="submit" id="loginButton" style="width:100%">Sign in</button>
+    </form>
+    <div class="login-status" id="loginStatus" role="status"></div>
+  </div>
+</section>
+<main class="wrap" id="appMain">
+  <div class="notice"><b>Cloud-connected version:</b> your records are saved to your private Firebase account. Use Export backup regularly as an extra precaution.</div>
+  <div class="top"><div><h1>Instructor dashboard</h1><div style="color:var(--muted);font-size:13px">Manage your lessons, learners and credits.</div></div><div class="actions"><button class="secondary" id="exportBackupBtn">↓ Export backup</button><button class="orange" id="addBookingBtn">＋ Add booking</button><button id="addLearnerBtn">＋ Add learner</button></div></div>
+  <div class="stats">
+    <div class="stat stat-clickable" id="bookingsCard" role="button" tabindex="0" aria-label="Open weekly planner"><small>Bookings this week</small><strong id="statBookings">0</strong><small>Tap to view planner</small></div>
+    <div class="stat stat-clickable" id="activeLearnersCard" role="button" tabindex="0" aria-label="Open active learners list"><small>Active learners</small><strong id="statLearners">0</strong><small>Tap to view learners</small></div>
+    <div class="stat stat-clickable" id="completedCard" role="button" tabindex="0" aria-label="Open planner"><small>Lessons completed</small><strong id="statCompleted">0</strong><small>Tap to view lessons</small></div>
+    <div class="stat stat-clickable" id="unpaidLearnersCard" role="button" tabindex="0" aria-label="Open learners with unpaid hours"><small>Learners with unpaid hours</small><strong id="statUnpaid">0</strong><small>Tap to view unpaid balances</small></div>
+  </div>
+  <div class="tabs"><button class="tab active" data-tab="planner">Weekly planner</button><button class="tab" data-tab="learners">Learners & credits</button></div>
+  <section id="plannerView" class="panel">
+    <div class="calendar-head"><div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday</small></div><div class="actions"><button class="secondary" id="prevWeek">← Previous</button><div class="week-label" id="weekLabel"></div><button class="secondary" id="nextWeek">Next →</button><button class="secondary" id="thisWeek">Today</button></div></div>
+    <div class="calendar" id="calendar"></div>
+    <div class="legend"><span><i class="dot"></i> Normal lesson</span><span><i class="dot purple"></i> Driving test booking</span><span><i class="dot green"></i> Completed</span><span><i class="dot red"></i> Learner has unpaid hours (negative balance)</span></div>
+  </section>
+  <section id="learnersView" class="panel hidden">
+    <div class="calendar-head"><h2>Learners & credit balances</h2><button id="addLearnerBtn2">＋ Add learner</button></div>
+    <div id="learnersTable"></div>
+  </section>
+  <footer>BSN Driving School · Instructor app prototype</footer>
+</main>
+<div class="modal hidden" id="bookingModal"><div class="dialog">
+  <button class="close" data-close="bookingModal">✕</button><h2 id="bookingTitle">Add booking</h2>
+  <form id="bookingForm">
+    <input type="hidden" id="bookingId">
+    <div class="field"><label for="learnerSelect">Learner</label><select id="learnerSelect" required></select></div>
+    <div class="field"><label for="bookingType">Booking type</label><select id="bookingType"><option value="lesson">Normal lesson</option><option value="test">Driving test</option></select></div>
+    <div class="grid2">
+      <div class="field"><label for="bookingDate">Date</label><input id="bookingDate" type="date" required></div>
+      <div class="field"><label for="startTime">Lesson start time</label><input id="startTime" type="time" required></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="duration">Booking duration (hours)</label><input id="duration" type="number" min="0.5" step="0.5" value="2" required placeholder="e.g. 5.5"><div class="helper">Enter any duration in half-hour steps. There is no 4-hour maximum.</div></div>
+      <div class="field hidden" id="testTimeField"><label for="testTime">Actual DVSA test time</label><input id="testTime" type="time"></div>
+    </div>
+    <div class="field"><label for="pickupLocation">Pick-up location (optional)</label><input id="pickupLocation" type="text" placeholder="e.g. Learner’s home, work or meeting point"></div>
+    <div class="field"><label for="bookingNotes">Notes (optional)</label><input id="bookingNotes" type="text" placeholder="e.g. Chadderton test centre"></div>
+    <div class="form-actions"><button type="button" class="secondary" data-close="bookingModal">Cancel</button><button type="button" id="saveBookingBtn">Save booking</button></div>
+  </form>
+</div></div>
+<div class="modal hidden" id="learnerModal"><div class="dialog">
+  <button class="close" data-close="learnerModal">✕</button><h2 id="learnerTitle">Add learner</h2>
+  <form id="learnerForm"><input type="hidden" id="learnerId">
+    <div class="field"><label for="learnerName">Learner name</label><input id="learnerName" required></div>
+    <div class="grid2"><div class="field"><label for="learnerPhone">Phone (optional)</label><input id="learnerPhone" type="tel" autocomplete="tel"></div><div class="field"><label for="learnerEmail">Email (optional)</label><input id="learnerEmail" type="email" autocomplete="email"></div></div>
+    <div class="field"><label for="learnerAddress">Home address (optional)</label><input id="learnerAddress" type="text" autocomplete="street-address" placeholder="House number and street"></div>
+    <div class="field"><label for="learnerPostcode">Postcode (optional)</label><input id="learnerPostcode" type="text" autocomplete="postal-code" placeholder="e.g. M9 1AA"></div>
+    <div class="field"><label for="learnerCredits">Initial credit balance (hours)</label><input id="learnerCredits" type="number" min="0" step="0.5" value="0" required></div>
+    <div class="form-actions"><button type="button" class="secondary" data-close="learnerModal">Cancel</button><button type="button" id="saveLearnerBtn">Save learner</button></div>
+  </form>
+</div></div>
+<div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
+  <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
+  <div id="learnerHistorySummary" class="history-summary"></div>
+  <div class="progress-overview"><div class="calendar-head" style="margin:0"><div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div><button type="button" id="editProgressBtn">Update progress</button></div><div id="learnerProgressSummary"></div></div>
+  <h2 style="margin-top:18px">Lesson history</h2><div id="learnerLessonHistory"></div>
+  <h2 style="margin-top:22px">Credit and payment history</h2><div id="learnerPaymentHistory"></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="learnerHistoryModal">Close</button></div>
+</div></div>
+<div class="modal hidden" id="progressModal"><div class="dialog" style="width:min(760px,100%)">
+  <button class="close" data-close="progressModal">✕</button><h2 id="progressTitle">DVSA skills progress</h2>
+  <div class="helper" style="margin-bottom:14px">Choose the current level for each area. Add a short note if useful. These are instructor tracking notes, not an official DVSA assessment.</div>
+  <div id="progressFields" class="progress-grid"></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="progressModal">Cancel</button><button type="button" id="saveProgressBtn">Save progress</button></div>
+</div></div>
+<div class="modal hidden" id="creditModal"><div class="dialog">
+  <button class="close" data-close="creditModal">✕</button><h2 id="creditTitle">Add credits / record payment</h2>
+  <div class="helper" id="creditLearnerLabel"></div>
+  <div class="field"><label for="creditHours">Credits to add (hours)</label><input id="creditHours" type="number" min="0" step="0.5" value="0"><div class="helper">Enter 0 if this is only a further payment towards credits already added.</div></div>
+  <div class="field"><label for="paymentAmount">Amount paid now (£)</label><input id="paymentAmount" type="number" min="0" step="0.01" value="0"><div class="helper">Record only the amount received on this occasion. You can add another payment later.</div></div>
+  <div class="field"><label for="creditNote">Note</label><textarea id="creditNote" placeholder="e.g. £100 deposit for 10 hours; balance to be paid next week"></textarea></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="creditModal">Cancel</button><button type="button" id="saveCreditBtn">Save entry</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h2 style="margin-bottom:8px">Credit and payment history</h2><div id="creditHistory"></div>
+</div></div>
+<div class="modal hidden" id="reflectionModal"><div class="dialog">
+  <button class="close" data-close="reflectionModal">✕</button><h2 id="reflectionTitle">Lesson reflection</h2>
+  <div class="field"><label for="instructorReflection">My reflection (private instructor notes)</label><textarea id="instructorReflection" placeholder="Record what went well, areas to improve and what to work on next time..."></textarea><div class="helper">Only for your own instructor records.</div></div>
+  <div class="field"><label for="learnerReflection">Learner reflection (to share with the learner)</label><textarea id="learnerReflection" placeholder="Write feedback or a reflection for the learner..."></textarea><div class="helper">This is kept separately so it can be shown to the learner when learner accounts are added.</div></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="reflectionModal">Cancel</button><button type="button" id="saveReflectionBtn">Save reflections</button></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+const today=new Date(); today.setHours(0,0,0,0);
+// Some Android browsers restrict storage and crypto UUIDs when this file is opened directly.
+const storage={get(key){try{return localStorage.getItem(key)}catch(e){return null}},set(key,value){try{localStorage.setItem(key,value)}catch(e){console.warn('Browser storage unavailable; changes will last only while this page remains open.',e)}}};
+function makeId(){try{if(window.crypto && typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID()}catch(e){}return 'bsn-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
+function readList(key){try{const v=JSON.parse(storage.get(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+let weekStart=mondayOf(today), learners=readList('bsn_demo_learners'), bookings=readList('bsn_demo_bookings');
+let activeProgressLearnerId=null;
+const dvsaSkills=['Eyesight checks and vehicle safety','Moving off and stopping','Road positioning and lane discipline','Junctions','Roundabouts','Pedestrian crossings','Mirrors and observations','Reversing manoeuvres','Independent driving and sat nav','Dual carriageways and higher-speed roads','Meeting, passing and clearance','Use of signals and anticipation','Emergency stop and controlled stop'];
+const progressLevels=['Not assessed','Needs practice','Developing','Consistent','Test standard'];
+function mondayOf(d){let x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setHours(0,0,0,0);return x}
+function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padSta
