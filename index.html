@@ -81,11 +81,12 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .stat.c1::before{background:linear-gradient(90deg,#2874a6,#155e91)}
 .stat.c2::before{background:linear-gradient(90deg,#0d9488,#1f9e5a)}
 .stat.c3::before{background:linear-gradient(90deg,#f39c12,#e67e22)}
-.stat.c4::before{background:linear-gradient(90deg,#db2777,#c62828)}
+.stat.c4::before{background:linear-gradient(90deg,#7952a5,#db2777)}
 .stat-clickable{cursor:pointer;text-align:left;color:inherit;font:inherit}
 .stat-clickable:hover{transform:translateY(-2px);box-shadow:0 6px 16px #18364b1a}
 .stat small{color:var(--muted);font-size:12px;display:block}
 .stat strong{display:block;font-size:26px;color:var(--primary-dark);margin-top:4px;font-weight:800;letter-spacing:-.5px}
+.stat strong.neg{color:var(--red)}
 
 .week-strip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px #18364b08}
 .week-strip h3{margin:0 0 12px;font-size:15px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
@@ -340,7 +341,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
   <input type="file" id="importBackupFile" accept="application/json" class="hidden">
 
-  <!-- Tabs -->
   <div class="tabs">
     <button class="tab active" data-tab="planner">📅 Planner</button>
     <button class="tab" data-tab="overview">📊 Overview</button>
@@ -348,7 +348,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <button class="tab" data-tab="learners">👥 Learners</button>
   </div>
 
-  <!-- ================= PLANNER (learner-safe) ================= -->
+  <!-- PLANNER -->
   <section id="plannerView" class="panel">
     <div class="calendar-head">
       <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday</small></div>
@@ -375,15 +375,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </div>
   </section>
 
-  <!-- ================= OVERVIEW (private) ================= -->
+  <!-- OVERVIEW -->
   <section id="overviewView" class="panel hidden">
-    <!-- Today strip -->
     <div class="today-strip" id="todayStrip">
       <h3>📅 Today's schedule <span class="date" id="todayDate"></span></h3>
       <div class="today-items" id="todayItems"></div>
     </div>
 
-    <!-- Stats -->
     <div class="stats">
       <div class="stat c1 stat-clickable" id="bookingsCard" role="button" tabindex="0" aria-label="Open weekly planner">
         <small>Bookings this week</small><strong id="statBookings">0</strong><small>Tap to view planner</small>
@@ -392,21 +390,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <small>Active learners</small><strong id="statLearners">0</strong><small>Tap to view learners</small>
       </div>
       <div class="stat c3 stat-clickable" id="completedCard" role="button" tabindex="0" aria-label="Open planner">
-        <small>Lessons completed</small><strong id="statCompleted">0</strong><small>All time</small>
+        <small>Hours taught</small><strong id="statHoursTaught">0h</strong><small id="statHoursTaughtSub">All time</small>
       </div>
       <div class="stat c4 stat-clickable" id="unpaidLearnersCard" role="button" tabindex="0" aria-label="Open learners with unpaid hours">
-        <small>Unpaid balances</small><strong id="statUnpaid">0</strong><small>Learners with negative credits</small>
+        <small>Credit hours left</small><strong id="statCreditsLeft">0h</strong><small id="statCreditsLeftSub">Across all learners</small>
       </div>
     </div>
 
-    <!-- Weekly performance -->
     <div class="week-strip">
       <h3>📊 Recent weeks <span class="helper">Last 6 weeks · current week highlighted</span></h3>
       <div class="week-bars" id="weekBars"></div>
     </div>
   </section>
 
-  <!-- ================= TESTS ================= -->
+  <!-- TESTS -->
   <section id="testsView" class="panel hidden">
     <div class="calendar-head">
       <div><h2 style="margin:0">Practical test tracker</h2><small style="color:var(--muted)">Last 12 months analytics</small></div>
@@ -417,7 +414,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="test-list" id="testList"></div>
   </section>
 
-  <!-- ================= LEARNERS ================= -->
+  <!-- LEARNERS -->
   <section id="learnersView" class="panel hidden">
     <div class="calendar-head">
       <h2>Learners &amp; credit balances</h2>
@@ -430,7 +427,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<!-- Mobile action bar -->
 <div class="mobile-bar">
   <button class="orange" onclick="newBooking()">＋ Booking</button>
   <button onclick="addLearner()">＋ Learner</button>
@@ -503,6 +499,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
   <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
   <div id="learnerHistorySummary" class="history-summary"></div>
+  <div id="learnerBalanceBreakdown" style="background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px"></div>
   <div class="progress-overview">
     <div class="calendar-head" style="margin:0">
       <div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div>
@@ -600,11 +597,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <script>
 /* ============================================================
    BSN Driving School – core app
-   Tabs:
-     planner   – learner-safe week view (calendar only)
-     overview  – private stats, today's list, weekly hours/earnings
-     tests     – practical test results & analytics
-     learners  – credits, contacts, learner profiles
+   Credit accounting model (idempotent):
+     - learner.credits = sum of all transaction.hours
+                        + learner.openingCredits (initial value at creation)
+                        - sum of hours for bookings where booking has "creditApplied"
+   Each booking tracks its own creditApplied so complete/edit/reopen
+   is always safe to re-run. On load, all learners are rebalanced
+   from scratch using this formula.
    ============================================================ */
 const $ = s => document.querySelector(s);
 const today = new Date(); today.setHours(0,0,0,0);
@@ -653,22 +652,54 @@ function statusLabel(b){
   return 'Booked';
 }
 function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
-function credit(l, delta){ if (!l) return; l.credits = roundHalf((Number(l.credits||0)+delta)); }
-function applyCreditEffect(oldBooking, newBooking){
-  const l = learner(newBooking?.learnerId || oldBooking?.learnerId);
-  if (!l) return;
-  const oldDeduct = oldBooking && isCharged(oldBooking) ? Number(oldBooking.duration||0) : 0;
-  const newDeduct = newBooking && isCharged(newBooking) ? Number(newBooking.duration||0) : 0;
-  const diff = oldDeduct - newDeduct;
-  if (diff !== 0) credit(l, diff);
+
+/* ============================================================
+   CREDIT RECONCILIATION
+   Rebuilds every learner's credit balance from first principles:
+     openingCredits  (stored once at learner creation)
+     + sum(transaction.hours)
+     - sum(booking.duration where booking.creditApplied)
+   Safe to run any time.
+   ============================================================ */
+function recomputeAllCredits(){
+  // Ensure every learner has an openingCredits value (migration)
+  learners.forEach(l => {
+    if (typeof l.openingCredits !== 'number'){
+      // Backwards compat: assume current balance is opening if no transactions/history exist
+      const hasHistory = (l.transactions && l.transactions.length) || bookings.some(b => b.learnerId === l.id && b.creditApplied);
+      l.openingCredits = hasHistory ? 0 : Number(l.credits || 0);
+    }
+  });
+  // Compute expected balances
+  learners.forEach(l => {
+    const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0), 0);
+    const deducted = bookings
+      .filter(b => b.learnerId === l.id && b.creditApplied)
+      .reduce((s,b)=>s+Number(b.duration||0), 0);
+    l.credits = roundHalf(Number(l.openingCredits||0) + txSum - deducted);
+  });
+}
+
+/* Sets the booking's creditApplied flag to match its current status,
+   and returns the net delta applied to the learner's raw balance (not
+   needed by callers because recomputeAllCredits is the source of truth). */
+function syncBookingCreditFlag(b){
+  const shouldBe = isCharged(b) ? roundHalf(Number(b.duration||0)) : 0;
+  b.creditApplied = shouldBe || undefined;
+  if (!shouldBe) delete b.creditApplied;
 }
 
 function save(){
+  syncAllBookingFlags();
+  recomputeAllCredits();
   storage.set('bsn_demo_learners', JSON.stringify(learners));
   storage.set('bsn_demo_bookings', JSON.stringify(bookings));
   storage.set('bsn_demo_testresults', JSON.stringify(testResults));
   render();
   window.dispatchEvent(new CustomEvent('bsn:save'));
+}
+function syncAllBookingFlags(){
+  bookings.forEach(syncBookingCreditFlag);
 }
 window.bsnGetLocalData = () => ({
   learners: readList('bsn_demo_learners'),
@@ -679,6 +710,8 @@ window.bsnLoadData = data => {
   learners = Array.isArray(data.learners) ? data.learners : [];
   bookings = Array.isArray(data.bookings) ? data.bookings : [];
   testResults = Array.isArray(data.testResults) ? data.testResults : [];
+  syncAllBookingFlags();
+  recomputeAllCredits();
   storage.set('bsn_demo_learners', JSON.stringify(learners));
   storage.set('bsn_demo_bookings', JSON.stringify(bookings));
   storage.set('bsn_demo_testresults', JSON.stringify(testResults));
@@ -698,7 +731,6 @@ function render(){
   if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
 }
 
-/* ---- Today strip ---- */
 function renderTodayStrip(){
   const key = iso(today);
   $('#todayDate').textContent = today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -718,7 +750,6 @@ function renderTodayStrip(){
   }).join('');
 }
 
-/* ---- Weekly bars ---- */
 function renderWeekBars(){
   const weeks = [];
   for (let i = 5; i >= 0; i--){
@@ -751,7 +782,6 @@ function renderWeekBars(){
   }).join('');
 }
 
-/* ---- Planner (learner-safe) ---- */
 function renderPlanner(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#weekLabel').textContent = weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -794,7 +824,6 @@ function renderPlanner(){
   }).join('');
 }
 
-/* ---- Booking card — learner-safe (no money flags) ---- */
 function renderBookingCard(b, conflictIds){
   const l = learner(b.learnerId);
   const conflict = conflictIds.has(b.id) ? 'conflict' : '';
@@ -842,16 +871,29 @@ function renderBookingCard(b, conflictIds){
   </div>`;
 }
 
-/* ---- Stats (overview) ---- */
 function renderStats(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
   $('#statLearners').textContent = learners.length;
-  $('#statCompleted').textContent = bookings.filter(b => b.status === 'completed').length;
-  $('#statUnpaid').textContent = learners.filter(l => Number(l.credits||0) < 0).length;
+
+  // Hours taught
+  const totalHours = bookings.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
+  $('#statHoursTaught').textContent = totalHours.toFixed(1).replace(/\.0$/,'') + 'h';
+  const monthPrefix = iso(today).slice(0,7);
+  const monthHours = bookings.filter(b => b.status === 'completed' && (b.date||'').startsWith(monthPrefix))
+    .reduce((s,b)=>s+Number(b.duration||0),0);
+  $('#statHoursTaughtSub').textContent = `${monthHours.toFixed(1).replace(/\.0$/,'')}h this month`;
+
+  // Credit hours left across all learners
+  const sumCredits = learners.reduce((s,l)=>s+Number(l.credits||0),0);
+  const owesCount = learners.filter(l=>Number(l.credits||0)<0).length;
+  $('#statCreditsLeft').textContent = sumCredits.toFixed(1).replace(/\.0$/,'') + 'h';
+  $('#statCreditsLeft').classList.toggle('neg', sumCredits < 0);
+  $('#statCreditsLeftSub').textContent = owesCount
+    ? `${learners.length} learner${learners.length===1?'':'s'} · ${owesCount} in arrears`
+    : `${learners.length} learner${learners.length===1?'':'s'} · none in arrears`;
 }
 
-/* ---- Learners table (no quick add/subtract buttons) ---- */
 function renderLearnersTable(){
   const search = ($('#learnerSearch')?.value || '').toLowerCase().trim();
   const filteredLearners = search
@@ -879,7 +921,6 @@ function renderLearnersTable(){
   }).join('')}</tbody></table></div>` : (learners.length ? '<div class="empty">No learners match your search.</div>' : '<div class="empty">No learners yet. Add your first learner to get started.</div>');
 }
 
-/* ---- Test tracker ---- */
 function renderTestTracker(){
   const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
   const cutoffKey = iso(cutoff);
@@ -993,8 +1034,8 @@ function openLearnerHistory(id){
   const l = learner(id); if (!l) return;
   activeHistoryLearnerId = id;
   const history = bookings.filter(b => b.learnerId === id).slice().sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));
-  const completed = history.filter(b => b.status === 'completed').length;
-  const totalHours = history.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
+  const completed = history.filter(b => b.status === 'completed');
+  const completedHours = completed.reduce((s,b)=>s+Number(b.duration||0),0);
   const learnerTests = testResults.filter(t => t.learnerId === id);
   const passes = learnerTests.filter(t => t.result === 'pass').length;
   const fails = learnerTests.filter(t => t.result === 'fail').length;
@@ -1003,8 +1044,20 @@ function openLearnerHistory(id){
   $('#learnerHistorySummary').innerHTML =
     `<div class="history-stat"><small>Contact / address</small><strong style="font-size:13px">${esc(l.phone||'—')}<br>${esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>` +
     `<div class="history-stat"><small>Credit balance</small><strong class="${Number(l.credits)<0?'credit negative':''}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</strong></div>` +
-    `<div class="history-stat"><small>Lessons completed</small><strong>${completed}</strong></div>` +
+    `<div class="history-stat"><small>Lessons completed</small><strong>${completed.length} (${completedHours.toFixed(1).replace(/\.0$/,'')}h)</strong></div>` +
     `<div class="history-stat"><small>Tests · P / F</small><strong>${passes} ✓ · ${fails} ✗</strong></div>`;
+
+  // Balance breakdown
+  const opening = Number(l.openingCredits||0);
+  const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0),0);
+  const deducted = bookings.filter(b=>b.learnerId===id && b.creditApplied).reduce((s,b)=>s+Number(b.duration||0),0);
+  $('#learnerBalanceBreakdown').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div><small style="color:var(--muted)">Opening</small><div><b>${roundHalf(opening).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">+ Credits added</small><div style="color:var(--green)"><b>+${roundHalf(txSum).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">− Hours used</small><div style="color:var(--red)"><b>−${roundHalf(deducted).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">= Balance</small><div class="${Number(l.credits)<0?'credit negative':''}"><b>${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+    </div>`;
 
   renderLearnerProgress(l);
   renderLearnerTests(learnerTests);
@@ -1013,7 +1066,7 @@ function openLearnerHistory(id){
     <button type="button" class="lesson-history-card" onclick="openLessonDetails('${b.id}')">
       <span class="lesson-history-main">
         <strong>${esc(b.date||'Date not set')} · ${esc(b.start||'Time not set')}</strong>
-        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)}h · ${statusLabel(b)}</span>
+        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)}h · ${statusLabel(b)}${b.creditApplied?' · credit used':''}</span>
       </span>
       <span class="history-arrow">›</span>
     </button>`).join('')}</div>` : '<div class="empty">No lessons recorded yet.</div>';
@@ -1069,7 +1122,6 @@ function deleteTransaction(learnerId, txnId){
   const t = (l.transactions||[]).find(x=>x.id===txnId); if (!t) return;
   if (!confirm(`Delete this entry?\n\n${t.date} · ${Number(t.hours||0)}h · £${Number(t.amount||0).toFixed(2)}\n${t.note||''}`)) return;
   l.transactions = l.transactions.filter(x=>x.id!==txnId);
-  credit(l, -Number(t.hours||0));
   save();
   if (activeHistoryLearnerId === learnerId) openLearnerHistory(learnerId);
 }
@@ -1085,7 +1137,7 @@ function openLessonDetails(id){
     <div class="lesson-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
     <div class="lesson-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
     <div class="lesson-detail-stat"><small>Status</small><strong>${statusLabel(b)}</strong></div>
-    <div class="lesson-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>`;
+    <div class="lesson-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>`;
 
   const cancelBlock = $('#lessonDetailsCancelBlock');
   cancelBlock.innerHTML = isCancelled(b)
@@ -1130,7 +1182,6 @@ function renderLearnerProgress(l){
 function show(id){ $('#'+id).classList.remove('hidden'); }
 function hide(id){ $('#'+id).classList.add('hidden'); }
 
-/* ---- Booking form ---- */
 function syncBookingTypeFields(){ $('#testTimeField').classList.toggle('hidden', $('#bookingType').value !== 'test'); }
 function syncBookingStatusFields(){
   const s = $('#bookingStatus').value;
@@ -1180,13 +1231,11 @@ function editBooking(id){
 
 function completeBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
-  applyCreditEffect(b, {...b, status:'completed'});
   b.status = 'completed';
   save();
 }
 function reopenBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
-  applyCreditEffect(b, {...b, status:'booked'});
   b.status = 'booked';
   save();
 }
@@ -1194,8 +1243,7 @@ function reopenBooking(id){
 function deleteBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
   const l = learner(b.learnerId);
-  if (!confirm(`Delete this booking?\n\n${(l?.name||'this learner')} · ${b.date} at ${b.start}\n\n${isCharged(b)?'Credits previously deducted will be restored. ':''}Cannot be undone.`)) return;
-  applyCreditEffect(b, null);
+  if (!confirm(`Delete this booking?\n\n${(l?.name||'this learner')} · ${b.date} at ${b.start}\n\n${b.creditApplied?'Credits previously deducted will be restored. ':''}Cannot be undone.`)) return;
   bookings = bookings.filter(x=>x.id!==id);
   save();
 }
@@ -1209,7 +1257,6 @@ function deleteLearner(id){
   save();
 }
 
-/* ---- Reflection ---- */
 function openReflection(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
   activeReflectionBookingId = id;
@@ -1227,7 +1274,6 @@ function saveReflection(){
   if (activeLessonDetailsId === b.id) openLessonDetails(b.id);
 }
 
-/* ---- Credit ---- */
 function openCreditModal(id){
   const l = learner(id); if (!l) return;
   activeCreditLearnerId = id;
@@ -1255,14 +1301,12 @@ function saveCreditEntry(){
   const entry = { id: makeId(), date: iso(new Date()), createdAt: new Date().toISOString(), hours, amount, note: $('#creditNote').value.trim() };
   if (!Array.isArray(l.transactions)) l.transactions = [];
   l.transactions.push(entry);
-  credit(l, hours);
   save();
   $('#creditLearnerLabel').textContent = 'Learner: ' + l.name + ' · Current balance: ' + roundHalf(l.credits) + 'h';
   $('#creditHours').value = '0'; $('#paymentAmount').value = '0'; $('#creditNote').value = '';
   renderCreditHistory(l);
 }
 
-/* ---- Progress ---- */
 function openProgressEditor(){
   const l = learner(activeProgressLearnerId); if (!l) return;
   $('#progressTitle').textContent = 'DVSA skills progress · ' + l.name;
@@ -1291,7 +1335,6 @@ function saveLearnerProgress(){
   openLearnerHistory(l.id);
 }
 
-/* ---- Booking save ---- */
 function saveBooking(){
   const id = $('#bookingId').value;
   const old = bookings.find(b=>b.id===id);
@@ -1335,17 +1378,16 @@ function saveBooking(){
     }
   }
   if (old){
-    applyCreditEffect(old, b);
+    // Preserve creditApplied if not changing learner; if learner changed, clear it (will be re-added below on save()).
+    if (old.learnerId !== b.learnerId) delete old.creditApplied;
     Object.assign(old, b);
   } else {
     bookings.push(b);
-    if (isCharged(b)) applyCreditEffect(null, b);
   }
   save();
   hide('bookingModal');
 }
 
-/* ---- Learner save ---- */
 function addLearner(){
   $('#learnerForm').reset();
   $('#learnerId').value = '';
@@ -1372,6 +1414,15 @@ function saveLearner(){
   if (creditsValue === '' || !Number.isFinite(Number(creditsValue))){ alert('Please enter a valid credit balance.'); return; }
   const id = $('#learnerId').value;
   const existing = id ? learner(id) : null;
+  // When editing, keep the ledger consistent: set openingCredits so balance lands on the entered value
+  let openingCredits;
+  if (existing){
+    const txSum = (existing.transactions||[]).reduce((s,t)=>s+Number(t.hours||0),0);
+    const deducted = bookings.filter(b=>b.learnerId===existing.id && b.creditApplied).reduce((s,b)=>s+Number(b.duration||0),0);
+    openingCredits = roundHalf(Number(creditsValue) - txSum + deducted);
+  } else {
+    openingCredits = roundHalf(creditsValue);
+  }
   const l = {
     ...(existing || {}),
     id: id || makeId(),
@@ -1380,14 +1431,14 @@ function saveLearner(){
     email: $('#learnerEmail').value.trim(),
     address: $('#learnerAddress').value.trim(),
     postcode: $('#learnerPostcode').value.trim().toUpperCase(),
-    credits: roundHalf(creditsValue)
+    credits: roundHalf(creditsValue),
+    openingCredits
   };
   if (existing) Object.assign(existing, l); else learners.push(l);
   save();
   hide('learnerModal');
 }
 
-/* ---- Tabs ---- */
 function setTab(name){
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === name));
   ['planner','overview','tests','learners'].forEach(t => {
@@ -1408,7 +1459,6 @@ makeCardClickable('activeLearnersCard', openLearnersTab);
 makeCardClickable('completedCard', openPlannerTab);
 makeCardClickable('unpaidLearnersCard', openLearnersTab);
 
-/* ---- Status filter chips ---- */
 document.querySelectorAll('#statusFilter .chip').forEach(chip => {
   chip.addEventListener('click', () => {
     document.querySelectorAll('#statusFilter .chip').forEach(c => c.classList.toggle('active', c === chip));
@@ -1417,7 +1467,6 @@ document.querySelectorAll('#statusFilter .chip').forEach(chip => {
   });
 });
 
-/* ---- Export / Import ---- */
 function exportBackup(){
   const payload = { app: 'BSN Driving School', exportedAt: new Date().toISOString(), learners, bookings, testResults };
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
@@ -1495,13 +1544,11 @@ function exportICSForBooking(){
   URL.revokeObjectURL(url);
 }
 
-/* ---- Week nav ---- */
 $('#prevWeek').onclick = () => { weekStart.setDate(weekStart.getDate()-7); renderPlanner(); };
 $('#nextWeek').onclick = () => { weekStart.setDate(weekStart.getDate()+7); renderPlanner(); };
 $('#thisWeek').onclick = () => { weekStart = mondayOf(today); renderPlanner(); };
 $('#viewToggle').onclick = () => { dayView = !dayView; storage.set('bsn_day_view', dayView ? '1' : '0'); renderPlanner(); };
 
-/* ---- Buttons ---- */
 $('#addBookingBtn').onclick = newBooking;
 $('#addLearnerBtn').onclick = addLearner;
 $('#addLearnerBtn2').onclick = addLearner;
@@ -1527,11 +1574,9 @@ $('#testForm').addEventListener('submit', e => { e.preventDefault(); saveTest();
 
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hide(b.dataset.close)));
 
-/* ---- Notice ---- */
 if (storage.get('bsn_notice_dismissed') === '1') $('#noticeBar').style.display = 'none';
 $('#dismissNotice').addEventListener('click', () => { storage.set('bsn_notice_dismissed','1'); $('#noticeBar').style.display = 'none'; });
 
-/* ---- Keyboard shortcuts ---- */
 document.addEventListener('keydown', e => {
   if (e.target.matches('input,textarea,select')) return;
   if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); newBooking(); }
@@ -1539,7 +1584,6 @@ document.addEventListener('keydown', e => {
   else if (e.key === 't' || e.key === 'T'){ e.preventDefault(); newTestResult(); }
 });
 
-/* ---- Cross-tab sync ---- */
 window.addEventListener('storage', e => {
   if (['bsn_demo_learners','bsn_demo_bookings','bsn_demo_testresults'].includes(e.key)){
     learners = readList('bsn_demo_learners');
@@ -1549,12 +1593,13 @@ window.addEventListener('storage', e => {
   }
 });
 
-/* ---- Initial render ---- */
+/* Initial reconcile + render */
+syncAllBookingFlags();
+recomputeAllCredits();
 render();
 </script>
 
 <script type="module">
-/* Firebase auth + Firestore sync */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
