@@ -34,8 +34,8 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 
 .mobile-bar{display:none}
 @media(max-width:640px){
-  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:8px;z-index:30;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
-  .mobile-bar button{flex:1;padding:12px;font-size:14px}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:6px;z-index:30;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+  .mobile-bar button{flex:1;padding:10px;font-size:12px}
   body{padding-bottom:70px}
 }
 
@@ -55,10 +55,6 @@ button.orange{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff}
 button.orange:hover{box-shadow:0 3px 12px rgba(243,156,18,.4)}
 button.green{background:var(--green);color:#fff}
 button.danger{background:var(--red);color:#fff}
-button.quick{background:var(--green-bg);color:var(--green);font-size:11px;padding:5px 9px;font-weight:700}
-button.quick:hover{background:#c6ebd6}
-button.quick.minus{background:var(--red-bg);color:var(--red)}
-button.quick.minus:hover{background:#fbd0d0}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 .today-strip{background:linear-gradient(135deg,#fff 0%,#f0f7fd 100%);border:1px solid var(--line);border-left:4px solid var(--secondary);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px #18364b0a}
@@ -90,7 +86,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .stat-clickable:hover{transform:translateY(-2px);box-shadow:0 6px 16px #18364b1a}
 .stat small{color:var(--muted);font-size:12px;display:block}
 .stat strong{display:block;font-size:26px;color:var(--primary-dark);margin-top:4px;font-weight:800;letter-spacing:-.5px}
-.stat strong.neg{color:var(--red)}
 
 .week-strip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px #18364b08}
 .week-strip h3{margin:0 0 12px;font-size:15px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
@@ -102,9 +97,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .week-bar.tier-good{border-top:3px solid var(--green)}
 .week-bar.tier-mid{border-top:3px solid var(--amber)}
 .week-bar.tier-low{border-top:3px solid var(--red)}
-.week-bar.current.tier-good{border:2px solid var(--primary);border-top:3px solid var(--green)}
-.week-bar.current.tier-mid{border:2px solid var(--primary);border-top:3px solid var(--amber)}
-.week-bar.current.tier-low{border:2px solid var(--primary);border-top:3px solid var(--red)}
 .week-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 .week-bar .wl-current{color:var(--primary-dark);font-weight:800}
 .week-hours{font-size:19px;font-weight:800;color:var(--primary-dark);margin:4px 0 2px;letter-spacing:-.3px}
@@ -133,8 +125,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .booking:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.06)}
 .booking.test{background:var(--purple-bg);border-left-color:var(--purple)}
 .booking.done{background:var(--green-bg);border-left-color:var(--green)}
-.booking.unpaid{background:var(--red-bg);border-left:5px solid var(--red);color:#7f1d1d}
-.booking.unpaid .meta{color:#8f3030}
 .booking.cancelled{background:#f1f2f4;border-left-color:#999;opacity:.85}
 .booking.cancelled b{text-decoration:line-through;text-decoration-color:#999}
 .booking.conflict{outline:2px dashed var(--red);outline-offset:1px}
@@ -153,7 +143,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .pill.done{background:var(--green-bg);color:#216c3e}
 .pill.cancelled{background:#e0e0e0;color:#555}
 .pill.charged{background:var(--red-bg);color:#7f1d1d;font-weight:700}
-.pill.past{background:var(--amber-bg);color:var(--amber);font-weight:700}
 .pill.pass{background:var(--green-bg);color:var(--green);font-weight:800}
 .pill.fail{background:var(--red-bg);color:var(--red);font-weight:800}
 .pill.lowcredit{background:var(--amber-bg);color:var(--amber);font-weight:700}
@@ -245,7 +234,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 
 .credit{font-weight:800;color:var(--primary-dark)}
 .credit.negative{color:var(--red)!important}
-.credit-positive{color:var(--primary-dark)}
 
 #appMain{display:none}
 .login-wrap{max-width:440px;margin:8vh auto;padding:18px}
@@ -256,7 +244,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .forgot-link{font-size:12px;text-align:right;margin-top:8px}
 .forgot-link a{color:var(--primary);text-decoration:underline;cursor:pointer}
 
-/* ============== TEST TRACKER STYLES ============== */
 .test-analytics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .test-analytic{background:linear-gradient(135deg,#fff,#f7fafd);border:1px solid var(--line);border-radius:11px;padding:14px;position:relative;overflow:hidden;transition:transform .12s,box-shadow .15s}
 .test-analytic:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(21,94,145,.15)}
@@ -289,12 +276,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .test-stat-mini.good .v{color:var(--green)}
 .test-actions{display:flex;gap:4px}
 .test-empty{padding:24px;text-align:center;color:var(--muted);font-size:13px;background:var(--light);border-radius:10px}
-
-/* Pass/fail big visual in modal */
-.result-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-weight:800;font-size:14px;margin-bottom:12px}
-.result-badge.pass{background:var(--green-bg);color:var(--green)}
-.result-badge.fail{background:var(--red-bg);color:var(--red)}
-.result-badge.not-taken{background:#e0e0e0;color:#555}
 
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
@@ -341,7 +322,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <main class="wrap" id="appMain">
   <div class="notice" id="noticeBar">
-    <span><b>Cloud-connected:</b> records are saved to your private Firebase account. Export backups regularly as an extra precaution.</span>
+    <span><b>Cloud-connected:</b> records saved to your private Firebase account. Export backups regularly.</span>
     <button id="dismissNotice">Dismiss</button>
   </div>
 
@@ -359,42 +340,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
   <input type="file" id="importBackupFile" accept="application/json" class="hidden">
 
-  <!-- Today strip -->
-  <div class="today-strip" id="todayStrip">
-    <h3>📅 Today's schedule <span class="date" id="todayDate"></span></h3>
-    <div class="today-items" id="todayItems"></div>
-  </div>
-
-  <!-- Stats -->
-  <div class="stats">
-    <div class="stat c1 stat-clickable" id="bookingsCard" role="button" tabindex="0" aria-label="Open weekly planner">
-      <small>Bookings this week</small><strong id="statBookings">0</strong><small>Tap to view planner</small>
-    </div>
-    <div class="stat c2 stat-clickable" id="activeLearnersCard" role="button" tabindex="0" aria-label="Open learners list">
-      <small>Active learners</small><strong id="statLearners">0</strong><small>Tap to view learners</small>
-    </div>
-    <div class="stat c3 stat-clickable" id="completedCard" role="button" tabindex="0" aria-label="Open planner">
-      <small>Lessons completed</small><strong id="statCompleted">0</strong><small>All time</small>
-    </div>
-    <div class="stat c4 stat-clickable" id="unpaidLearnersCard" role="button" tabindex="0" aria-label="Open learners with unpaid hours">
-      <small>Unpaid balances</small><strong id="statUnpaid">0</strong><small>Learners with negative credits</small>
-    </div>
-  </div>
-
-  <!-- Weekly performance strip -->
-  <div class="week-strip">
-    <h3>📊 Recent weeks <span class="helper">Last 6 weeks · current week highlighted</span></h3>
-    <div class="week-bars" id="weekBars"></div>
-  </div>
-
   <!-- Tabs -->
   <div class="tabs">
     <button class="tab active" data-tab="planner">📅 Planner</button>
-    <button class="tab" data-tab="learners">👥 Learners &amp; credits</button>
-    <button class="tab" data-tab="tests">🎯 Test tracker</button>
+    <button class="tab" data-tab="overview">📊 Overview</button>
+    <button class="tab" data-tab="tests">🎯 Tests</button>
+    <button class="tab" data-tab="learners">👥 Learners</button>
   </div>
 
-  <!-- Planner -->
+  <!-- ================= PLANNER (learner-safe) ================= -->
   <section id="plannerView" class="panel">
     <div class="calendar-head">
       <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday</small></div>
@@ -418,21 +372,41 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <span><i class="dot purple"></i> Driving test booking</span>
       <span><i class="dot green"></i> Completed</span>
       <span><i class="dot grey"></i> Cancelled / no-show</span>
-      <span><i class="dot red"></i> Learner has unpaid hours</span>
     </div>
   </section>
 
-  <!-- Learners -->
-  <section id="learnersView" class="panel hidden">
-    <div class="calendar-head">
-      <h2>Learners &amp; credit balances</h2>
-      <button id="addLearnerBtn2">＋ Add learner</button>
+  <!-- ================= OVERVIEW (private) ================= -->
+  <section id="overviewView" class="panel hidden">
+    <!-- Today strip -->
+    <div class="today-strip" id="todayStrip">
+      <h3>📅 Today's schedule <span class="date" id="todayDate"></span></h3>
+      <div class="today-items" id="todayItems"></div>
     </div>
-    <div class="search-bar"><input id="learnerSearch" type="search" placeholder="Search learners by name, phone, postcode…"></div>
-    <div id="learnersTable"></div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat c1 stat-clickable" id="bookingsCard" role="button" tabindex="0" aria-label="Open weekly planner">
+        <small>Bookings this week</small><strong id="statBookings">0</strong><small>Tap to view planner</small>
+      </div>
+      <div class="stat c2 stat-clickable" id="activeLearnersCard" role="button" tabindex="0" aria-label="Open learners list">
+        <small>Active learners</small><strong id="statLearners">0</strong><small>Tap to view learners</small>
+      </div>
+      <div class="stat c3 stat-clickable" id="completedCard" role="button" tabindex="0" aria-label="Open planner">
+        <small>Lessons completed</small><strong id="statCompleted">0</strong><small>All time</small>
+      </div>
+      <div class="stat c4 stat-clickable" id="unpaidLearnersCard" role="button" tabindex="0" aria-label="Open learners with unpaid hours">
+        <small>Unpaid balances</small><strong id="statUnpaid">0</strong><small>Learners with negative credits</small>
+      </div>
+    </div>
+
+    <!-- Weekly performance -->
+    <div class="week-strip">
+      <h3>📊 Recent weeks <span class="helper">Last 6 weeks · current week highlighted</span></h3>
+      <div class="week-bars" id="weekBars"></div>
+    </div>
   </section>
 
-  <!-- Test tracker -->
+  <!-- ================= TESTS ================= -->
   <section id="testsView" class="panel hidden">
     <div class="calendar-head">
       <div><h2 style="margin:0">Practical test tracker</h2><small style="color:var(--muted)">Last 12 months analytics</small></div>
@@ -441,6 +415,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="test-analytics" id="testAnalytics"></div>
     <h2 style="margin-top:20px">Test history</h2>
     <div class="test-list" id="testList"></div>
+  </section>
+
+  <!-- ================= LEARNERS ================= -->
+  <section id="learnersView" class="panel hidden">
+    <div class="calendar-head">
+      <h2>Learners &amp; credit balances</h2>
+      <button id="addLearnerBtn2">＋ Add learner</button>
+    </div>
+    <div class="search-bar"><input id="learnerSearch" type="search" placeholder="Search learners by name, phone, postcode…"></div>
+    <div id="learnersTable"></div>
   </section>
 
   <footer>BSN Driving School · Instructor app</footer>
@@ -607,9 +591,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <option value="no">No</option>
         <option value="yes">Yes</option>
       </select>
-      <div class="helper">Yes counts as a serious fault (DVSA rules). Recorded for tracking pass rates and interaction %.</div>
     </div>
-    <div class="field"><label for="testNotes">Notes (optional)</label><textarea id="testNotes" rows="3" placeholder="e.g. Failed on roundabout observation. Or: Clean pass, 2 minors."></textarea></div>
+    <div class="field"><label for="testNotes">Notes (optional)</label><textarea id="testNotes" rows="3"></textarea></div>
     <div class="form-actions"><button type="button" class="secondary" data-close="testModal">Cancel</button><button type="button" id="saveTestBtn">Save test</button></div>
   </form>
 </div></div>
@@ -617,9 +600,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <script>
 /* ============================================================
    BSN Driving School – core app
-   Test results are stored separately as `testResults` with:
-     { id, learnerId, date, result, minor, serious, dangerous,
-       examinerAction, notes, bookingId (optional), createdAt }
+   Tabs:
+     planner   – learner-safe week view (calendar only)
+     overview  – private stats, today's list, weekly hours/earnings
+     tests     – practical test results & analytics
+     learners  – credits, contacts, learner profiles
    ============================================================ */
 const $ = s => document.querySelector(s);
 const today = new Date(); today.setHours(0,0,0,0);
@@ -701,7 +686,6 @@ window.bsnLoadData = data => {
 };
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ---- Render master ---- */
 function render(){
   renderTodayStrip();
   renderWeekBars();
@@ -714,6 +698,7 @@ function render(){
   if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
 }
 
+/* ---- Today strip ---- */
 function renderTodayStrip(){
   const key = iso(today);
   $('#todayDate').textContent = today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -725,20 +710,18 @@ function renderTodayStrip(){
   $('#todayItems').innerHTML = items.map(b => {
     const l = learner(b.learnerId);
     const cls = b.status === 'completed' ? 'done' : isCancelled(b) ? 'cancelled' : '';
-    const status = statusLabel(b);
     return `<div class="today-item ${cls}" onclick="openLearnerHistory('${b.learnerId}')">
       <div class="ti-time">${esc(b.start)}</div>
       <div class="ti-name">${esc(l?.name||'Unknown')}</div>
-      <div class="ti-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'} · ${esc(status)}</div>
+      <div class="ti-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'} · ${esc(statusLabel(b))}</div>
     </div>`;
   }).join('');
 }
 
+/* ---- Weekly bars ---- */
 function renderWeekBars(){
   const weeks = [];
   for (let i = 5; i >= 0; i--){
-    const monday = new Date(weekStart);
-    // Align to this week's monday minus i weeks (independent of navigation)
     const baseMonday = mondayOf(today);
     baseMonday.setDate(baseMonday.getDate() - i*7);
     weeks.push(baseMonday);
@@ -768,6 +751,7 @@ function renderWeekBars(){
   }).join('');
 }
 
+/* ---- Planner (learner-safe) ---- */
 function renderPlanner(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#weekLabel').textContent = weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -810,15 +794,14 @@ function renderPlanner(){
   }).join('');
 }
 
+/* ---- Booking card — learner-safe (no money flags) ---- */
 function renderBookingCard(b, conflictIds){
   const l = learner(b.learnerId);
-  const unpaid = !!l && Number(l.credits) < 0;
   const conflict = conflictIds.has(b.id) ? 'conflict' : '';
   let cls = '';
   if (b.status === 'completed') cls = 'done';
   else if (isCancelled(b)) cls = 'cancelled';
   else if (b.type === 'test') cls = 'test';
-  if (unpaid) cls = 'unpaid';
 
   const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
   const testResultPill = tr
@@ -828,10 +811,10 @@ function renderBookingCard(b, conflictIds){
     : '';
 
   const statusPill = b.status === 'completed' ? '<span class="pill done">Completed</span>'
-    : b.status === 'cancelled-charged' ? '<span class="pill cancelled">Cancelled</span><span class="pill charged">Charged</span>'
-    : b.status === 'cancelled-free' ? '<span class="pill cancelled">Cancelled · not charged</span>'
+    : b.status === 'cancelled-charged' ? '<span class="pill cancelled">Cancelled</span>'
+    : b.status === 'cancelled-free' ? '<span class="pill cancelled">Cancelled</span>'
     : b.status === 'noshow' ? '<span class="pill cancelled">No-show</span>'
-    : (b.date < iso(today) ? '<span class="pill past">⚠ past · not marked done</span>' : '');
+    : '';
 
   const reasonBlock = (isCancelled(b) && b.cancelReason)
     ? `<div class="reason">↳ ${esc(b.cancelReason.length > 90 ? b.cancelReason.slice(0, 90) + '…' : b.cancelReason)}</div>`
@@ -851,7 +834,6 @@ function renderBookingCard(b, conflictIds){
     <b>${esc(b.start)} · <button type="button" class="learner-name-link" onclick="openLearnerHistory('${b.learnerId}')">${esc(l?.name||'Unknown learner')}</button></b>
     <div class="meta">${b.duration}h ${b.type==='test'?'· Test':'· Lesson'}${b.testTime?' · DVSA '+esc(b.testTime):''}${b.pickupLocation?' · '+esc(b.pickupLocation):''}</div>
     ${l && (l.address||l.postcode) ? `<div class="meta"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving" target="_blank" rel="noopener">Navigate · ${esc(l.postcode||l.address)}</a></div>` : ''}
-    ${unpaid ? `<span class="pill unpaid">UNPAID · ${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</span>` : ''}
     ${statusPill}
     ${testResultPill}
     ${reasonBlock}
@@ -860,6 +842,7 @@ function renderBookingCard(b, conflictIds){
   </div>`;
 }
 
+/* ---- Stats (overview) ---- */
 function renderStats(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
@@ -868,6 +851,7 @@ function renderStats(){
   $('#statUnpaid').textContent = learners.filter(l => Number(l.credits||0) < 0).length;
 }
 
+/* ---- Learners table (no quick add/subtract buttons) ---- */
 function renderLearnersTable(){
   const search = ($('#learnerSearch')?.value || '').toLowerCase().trim();
   const filteredLearners = search
@@ -875,8 +859,8 @@ function renderLearnersTable(){
     : learners;
 
   $('#learnersTable').innerHTML = filteredLearners.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody>${filteredLearners.map(l=>{
-    const lowCredit = Number(l.credits) < 3 && Number(l.credits) >= 0;
     const owes = Number(l.credits) < 0;
+    const lowCredit = Number(l.credits) < 3 && Number(l.credits) >= 0;
     return `<tr>
       <td><button type="button" class="learner-name-link" onclick="openLearnerHistory('${l.id}')">${esc(l.name)}</button>
         <div class="learner-row-badges">
@@ -885,10 +869,8 @@ function renderLearnersTable(){
         </div>
       </td>
       <td>${esc(l.phone||'—')}<br>${esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td>
-      <td class="credit ${Number(l.credits)<0?'negative':'credit-positive'}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</td>
+      <td class="credit ${Number(l.credits)<0?'negative':''}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</td>
       <td><div class="row-actions">
-        <button class="quick" onclick="event.stopPropagation();quickAddCredit('${l.id}',1)">+1h</button>
-        <button class="quick minus" onclick="event.stopPropagation();quickAddCredit('${l.id}',-1)">−1h</button>
         <button class="secondary" onclick="openCreditModal('${l.id}')">Credits</button>
         <button class="secondary" onclick="editLearner('${l.id}')">Edit</button>
         <button class="secondary" onclick="deleteLearner('${l.id}')">Delete</button>
@@ -897,16 +879,8 @@ function renderLearnersTable(){
   }).join('')}</tbody></table></div>` : (learners.length ? '<div class="empty">No learners match your search.</div>' : '<div class="empty">No learners yet. Add your first learner to get started.</div>');
 }
 
-function quickAddCredit(id, delta){
-  const l = learner(id); if (!l) return;
-  if (delta < 0 && !confirm(`Deduct ${Math.abs(delta)}h from ${l.name}? This is a manual adjustment.`)) return;
-  credit(l, delta);
-  save();
-}
-
 /* ---- Test tracker ---- */
 function renderTestTracker(){
-  // Analytics for last 12 months
   const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
   const cutoffKey = iso(cutoff);
   const inWindow = testResults.filter(t => (t.date||'') >= cutoffKey);
@@ -988,9 +962,7 @@ function saveTest(){
   if (!date){ alert('Please enter the test date.'); return; }
   const data = {
     id: id || makeId(),
-    learnerId,
-    date,
-    result,
+    learnerId, date, result,
     minor: Math.max(0, parseInt($('#testMinor').value||'0',10) || 0),
     serious: Math.max(0, parseInt($('#testSerious').value||'0',10) || 0),
     dangerous: Math.max(0, parseInt($('#testDangerous').value||'0',10) || 0),
@@ -998,7 +970,6 @@ function saveTest(){
     notes: $('#testNotes').value.trim(),
     createdAt: new Date().toISOString()
   };
-  // Link to a matching test booking if one exists
   const linked = bookings.find(b => b.type === 'test' && b.learnerId === learnerId && b.date === date);
   if (linked) data.bookingId = linked.id;
   if (id){
@@ -1141,8 +1112,8 @@ function openLessonDetails(id){
 
   const fill = (sel,val,empty) => { const el=$(sel); el.textContent = val || empty; el.classList.toggle('empty-reflection', !val); };
   fill('#lessonDetailsNotes', b.notes, 'No additional lesson notes recorded.');
-  fill('#lessonDetailsInstructorReflection', b.instructorReflection, 'No instructor reflection recorded for this lesson.');
-  fill('#lessonDetailsLearnerReflection', b.learnerReflection, 'No learner reflection recorded for this lesson.');
+  fill('#lessonDetailsInstructorReflection', b.instructorReflection, 'No instructor reflection recorded.');
+  fill('#lessonDetailsLearnerReflection', b.learnerReflection, 'No learner reflection recorded.');
   show('lessonDetailsModal');
 }
 
@@ -1417,26 +1388,16 @@ function saveLearner(){
 }
 
 /* ---- Tabs ---- */
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x===b));
-  $('#plannerView').classList.toggle('hidden', b.dataset.tab !== 'planner');
-  $('#learnersView').classList.toggle('hidden', b.dataset.tab !== 'learners');
-  $('#testsView').classList.toggle('hidden', b.dataset.tab !== 'tests');
-}));
-function openLearnersTab(){
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === 'learners'));
-  $('#plannerView').classList.add('hidden');
-  $('#learnersView').classList.remove('hidden');
-  $('#testsView').classList.add('hidden');
-  $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'});
+function setTab(name){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === name));
+  ['planner','overview','tests','learners'].forEach(t => {
+    const el = $('#' + t + 'View');
+    if (el) el.classList.toggle('hidden', t !== name);
+  });
 }
-function openPlannerTab(){
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === 'planner'));
-  $('#learnersView').classList.add('hidden');
-  $('#plannerView').classList.remove('hidden');
-  $('#testsView').classList.add('hidden');
-  $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'});
-}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
+function openPlannerTab(){ setTab('planner'); $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'}); }
 function makeCardClickable(id, action){
   const card = $('#'+id);
   card.addEventListener('click', action);
@@ -1593,9 +1554,7 @@ render();
 </script>
 
 <script type="module">
-/* ============================================================
-   Firebase auth + Firestore sync
-   ============================================================ */
+/* Firebase auth + Firestore sync */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
