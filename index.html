@@ -155,4 +155,278 @@ let activeProgressLearnerId=null;
 const dvsaSkills=['Eyesight checks and vehicle safety','Moving off and stopping','Road positioning and lane discipline','Junctions','Roundabouts','Pedestrian crossings','Mirrors and observations','Reversing manoeuvres','Independent driving and sat nav','Dual carriageways and higher-speed roads','Meeting, passing and clearance','Use of signals and anticipation','Emergency stop and controlled stop'];
 const progressLevels=['Not assessed','Needs practice','Developing','Consistent','Test standard'];
 function mondayOf(d){let x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setHours(0,0,0,0);return x}
-function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padSta
+function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function save(){storage.set('bsn_demo_learners',JSON.stringify(learners));storage.set('bsn_demo_bookings',JSON.stringify(bookings));render();if(window.bsnFirebase?.saveData)window.bsnFirebase.saveData(learners,bookings)}
+window.bsnGetLocalData=()=>({learners:readList('bsn_demo_learners'),bookings:readList('bsn_demo_bookings')});
+window.bsnLoadData=data=>{learners=Array.isArray(data.learners)?data.learners:[];bookings=Array.isArray(data.bookings)?data.bookings:[];storage.set('bsn_demo_learners',JSON.stringify(learners));storage.set('bsn_demo_bookings',JSON.stringify(bookings));render()};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function learner(id){return learners.find(x=>x.id===id)}
+function render(){
+  const end=new Date(weekStart);end.setDate(end.getDate()+6);
+  $('#weekLabel').textContent=weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const days=[];for(let i=0;i<7;i++){let d=new Date(weekStart);d.setDate(d.getDate()+i);days.push(d)}
+  $('#calendar').innerHTML=days.map(d=>{let key=iso(d),items=bookings.filter(b=>b.date===key).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${key===iso(today)?'today':''}"><div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>${items.length?items.map(b=>{let l=learner(b.learnerId);let unpaid=!!l&&Number(l.credits)<0;let cls=unpaid?'unpaid':(b.completed?'done':b.type==='test'?'test':'');let balance=unpaid?Number(l.credits).toFixed(1).replace(/\.0$/,''):'';return `<div class="booking ${cls}"><b>${esc(b.start)} · <button type="button" class="learner-name-link" onclick="openLearnerHistory('${b.learnerId}')">${esc(l?.name||'Unknown learner')}</button></b><div class="meta">${b.duration}h ${b.type==='test'?'· Test':'· Lesson'}${b.testTime?' · DVSA '+esc(b.testTime):''}${b.pickupLocation?' · '+esc(b.pickupLocation):''}</div>${l&&(l.address||l.postcode)?`<div class="meta"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving" target="_blank" rel="noopener">Navigate · ${esc(l.postcode||l.address)}</a></div>`:''}${unpaid?`<span class="pill unpaid">UNPAID · ${balance}h</span>`:(b.completed?'<span class="pill done">Completed</span>':'')}<div class="row-actions"><button class="secondary" onclick="editBooking('${b.id}')">Edit</button><button class="secondary" onclick="toggleDone('${b.id}')">${b.completed?'Undo':'Complete'}</button><button class="secondary" onclick="openReflection('${b.id}')">Reflection</button><button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button></div>${(b.instructorReflection||b.learnerReflection)?'<div class="reflection-status">✓ Reflection saved</div>':''}</div>`}).join(''):'<div class="empty">No bookings</div>'}</div>`}).join('');
+  $('#statBookings').textContent=bookings.filter(b=>b.date>=iso(weekStart)&&b.date<=iso(end)).length;
+  $('#statLearners').textContent=learners.length;$('#statCompleted').textContent=bookings.filter(b=>b.completed).length;
+  $('#statUnpaid').textContent=learners.filter(l=>Number(l.credits||0)<0).length;
+  $('#learnersTable').innerHTML=learners.length?`<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody>${learners.map(l=>`<tr><td><button type="button" class="learner-name-link" onclick="openLearnerHistory('${l.id}')" title="View lesson history for ${esc(l.name)}">${esc(l.name)}</button></td><td>${esc(l.phone||'—')}<br>${esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td><td class="credit ${Number(l.credits)<0?'negative':'credit-positive'}">${Number(l.credits).toFixed(1).replace(/\.0$/,'')}h</td><td><div class="row-actions"><button class="secondary" onclick="openCreditModal('${l.id}')">Add credits / payment</button><button class="secondary" onclick="editLearner('${l.id}')">Edit</button><button class="secondary" onclick="deleteLearner('${l.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No learners yet. Add your first learner to get started.</div>';
+  $('#learnerSelect').innerHTML='<option value="">Choose a learner</option>'+learners.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+}
+function openLearnerHistory(id){
+  const l=learner(id);if(!l)return;
+  const history=bookings.filter(b=>b.learnerId===id).slice().sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));
+  const completed=history.filter(b=>b.completed).length;
+  const totalHours=history.filter(b=>b.completed).reduce((sum,b)=>sum+Number(b.duration||0),0);
+  $('#learnerHistoryTitle').textContent='Lesson history · '+l.name;
+  $('#learnerHistorySummary').innerHTML=`<div class="history-stat"><small>Contact and home address</small><strong style="font-size:13px">${esc(l.phone||'No phone')}<br>${esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>`+`<div class="history-stat"><small>Current credit balance</small><strong class="${Number(l.credits)<0?'credit negative':''}">${Number(l.credits||0).toFixed(1).replace(/\.0$/,'')}h</strong></div><div class="history-stat"><small>Completed lessons</small><strong>${completed}</strong></div><div class="history-stat"><small>Hours completed</small><strong>${totalHours.toFixed(1).replace(/\.0$/,'')}h</strong></div>`;
+  renderLearnerProgress(l);
+  $('#learnerLessonHistory').innerHTML=history.length?`<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Duration</th><th>Status</th><th>Notes / reflections</th></tr></thead><tbody>${history.map(b=>`<tr><td>${esc(b.date||'')}</td><td>${esc(b.start||'')}${b.testTime?' · Test '+esc(b.testTime):''}</td><td>${b.type==='test'?'Driving test':'Normal lesson'}</td><td>${Number(b.duration||0)}h</td><td>${b.completed?'<span class="pill done">Completed</span>':'<span class="pill">Booked</span>'}</td><td><div>${b.pickupLocation?'<b>Pick-up:</b> '+esc(b.pickupLocation)+'<br>':''}${esc(b.notes||'—')}</div>${b.instructorReflection?`<div class="reflection-preview"><b>Instructor:</b> ${esc(b.instructorReflection)}</div>`:''}${b.learnerReflection?`<div class="reflection-preview"><b>Learner:</b> ${esc(b.learnerReflection)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No lessons recorded for this learner yet.</div>';
+  const payments=Array.isArray(l.transactions)?l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')):[];
+  $('#learnerPaymentHistory').innerHTML=payments.length?`<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits added</th><th>Amount received</th><th>Note</th></tr></thead><tbody>${payments.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No credit or payment entries recorded yet.</div>';
+  activeProgressLearnerId=id;
+  show('learnerHistoryModal');
+}
+
+function renderLearnerProgress(l){
+  const progress=l.progress||{};
+  const assessed=dvsaSkills.filter(skill=>progress[skill]&&progress[skill].level&&progress[skill].level!=='Not assessed');
+  const ready=dvsaSkills.filter(skill=>progress[skill]?.level==='Test standard').length;
+  const needs=dvsaSkills.filter(skill=>progress[skill]?.level==='Needs practice').length;
+  $('#learnerProgressSummary').innerHTML=`<div style="margin-top:9px"><b>${assessed.length} of ${dvsaSkills.length}</b> areas assessed · <b>${ready}</b> marked test standard${needs?` · <b style="color:#b42318">${needs}</b> need practice`:''}</div>`+(assessed.length?dvsaSkills.filter(skill=>progress[skill]?.level&&progress[skill].level!=='Not assessed').map(skill=>`<span class="progress-tag ${progress[skill].level==='Test standard'?'good':progress[skill].level==='Needs practice'?'work':''}">${esc(skill)}: ${esc(progress[skill].level)}</span>`).join(''):'<div class="helper">No skills assessed yet. Select Update progress to get started.</div>');
+}
+function openProgressEditor(){
+  const l=learner(activeProgressLearnerId);if(!l)return;
+  $('#progressTitle').textContent='DVSA skills progress · '+l.name;
+  const progress=l.progress||{};
+  $('#progressFields').innerHTML=dvsaSkills.map((skill,i)=>{const item=progress[skill]||{};return `<div class="progress-item"><label for="progressLevel${i}">${esc(skill)}</label><select id="progressLevel${i}">${progressLevels.map(level=>`<option value="${esc(level)}" ${((item.level||'Not assessed')===level)?'selected':''}>${esc(level)}</option>`).join('')}</select><textarea id="progressNote${i}" rows="2" placeholder="Optional note / next step">${esc(item.note||'')}</textarea></div>`}).join('');
+  show('progressModal');
+}
+function saveLearnerProgress(){
+  const l=learner(activeProgressLearnerId);if(!l)return;
+  const progress={};dvsaSkills.forEach((skill,i)=>{const level=$('#progressLevel'+i).value,note=$('#progressNote'+i).value.trim();if(level!=='Not assessed'||note)progress[skill]={level,note}});
+  l.progress=progress;save();hide('progressModal');openLearnerHistory(l.id);
+}
+
+function show(id){$('#'+id).classList.remove('hidden')}function hide(id){$('#'+id).classList.add('hidden')}
+function newBooking(){if(!learners.length){alert('Please add a learner first.');return}$('#bookingForm').reset();$('#bookingId').value='';$('#bookingTitle').textContent='Add booking';$('#bookingDate').value=iso(today);$('#testTimeField').classList.add('hidden');show('bookingModal')}
+function editBooking(id){let b=bookings.find(x=>x.id===id);if(!b)return;$('#bookingForm').reset();$('#bookingId').value=b.id;$('#bookingTitle').textContent='Edit booking';$('#learnerSelect').value=b.learnerId;$('#bookingType').value=b.type;$('#bookingDate').value=b.date;$('#startTime').value=b.start;$('#duration').value=String(b.duration);$('#testTime').value=b.testTime||'';$('#bookingNotes').value=b.notes||'';$('#pickupLocation').value=b.pickupLocation||'';$('#testTimeField').classList.toggle('hidden',b.type!=='test');show('bookingModal')}
+function toggleDone(id){let b=bookings.find(x=>x.id===id);if(!b)return;b.completed=!b.completed;let l=learner(b.learnerId);if(l){l.credits=Math.round((Number(l.credits||0)+(b.completed?-Number(b.duration):Number(b.duration)))*2)/2}save()}
+function addLearner(){ $('#learnerForm').reset();$('#learnerId').value='';$('#learnerTitle').textContent='Add learner';$('#learnerCredits').value='0';show('learnerModal')}
+function editLearner(id){let l=learner(id);if(!l)return;$('#learnerId').value=id;$('#learnerTitle').textContent='Edit learner';$('#learnerName').value=l.name;$('#learnerPhone').value=l.phone||'';$('#learnerEmail').value=l.email||'';$('#learnerAddress').value=l.address||'';$('#learnerPostcode').value=l.postcode||'';$('#learnerCredits').value=l.credits;show('learnerModal')}
+
+function deleteBooking(id){
+  const b=bookings.find(x=>x.id===id);if(!b)return;
+  const l=learner(b.learnerId);const label=(l?.name||'this learner')+' · '+b.date+' at '+b.start;
+  if(!confirm('Delete this booking?\n\n'+label+'\n\nThis cannot be undone.'))return;
+  // If a completed booking is deleted, restore the lesson credits previously deducted.
+  if(b.completed&&l){l.credits=Math.round((Number(l.credits||0)+Number(b.duration||0))*2)/2}
+  bookings=bookings.filter(x=>x.id!==id);save();
+}
+function deleteLearner(id){
+  const l=learner(id);if(!l)return;
+  const linked=bookings.filter(b=>b.learnerId===id);const completed=linked.filter(b=>b.completed).length;
+  const message='Delete learner '+l.name+'?\n\n'+linked.length+' linked booking(s) will also be deleted'+(completed?' (including '+completed+' completed booking(s))':'')+'.\n\nThis cannot be undone.';
+  if(!confirm(message))return;
+  learners=learners.filter(x=>x.id!==id);bookings=bookings.filter(b=>b.learnerId!==id);save();
+}
+let activeReflectionBookingId=null;
+function openReflection(id){
+  const b=bookings.find(x=>x.id===id);if(!b)return;
+  activeReflectionBookingId=id;
+  const l=learner(b.learnerId);
+  $('#reflectionTitle').textContent='Reflection · '+(l?.name||'Learner')+' · '+b.date;
+  $('#instructorReflection').value=b.instructorReflection||'';
+  $('#learnerReflection').value=b.learnerReflection||'';
+  show('reflectionModal');
+}
+function saveReflection(){
+  const b=bookings.find(x=>x.id===activeReflectionBookingId);if(!b)return;
+  b.instructorReflection=$('#instructorReflection').value.trim();
+  b.learnerReflection=$('#learnerReflection').value.trim();
+  save();hide('reflectionModal');
+}
+$('#saveReflectionBtn').addEventListener('click',saveReflection);
+let activeCreditLearnerId=null;
+function openCreditModal(id){
+  const l=learner(id);if(!l)return;activeCreditLearnerId=id;
+  $('#creditLearnerLabel').textContent='Learner: '+l.name+' · Current balance: '+Number(l.credits||0)+'h';
+  $('#creditHours').value='0';$('#paymentAmount').value='0';$('#creditNote').value='';
+  renderCreditHistory(l);show('creditModal');
+}
+function renderCreditHistory(l){
+  const entries=Array.isArray(l.transactions)?l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')):[];
+  $('#creditHistory').innerHTML=entries.length?`<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits added</th><th>Paid</th><th>Note</th></tr></thead><tbody>${entries.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No credit or payment entries recorded yet.</div>';
+}
+function saveCreditEntry(){
+  const l=learner(activeCreditLearnerId);if(!l)return;
+  const hoursRaw=$('#creditHours').value,amountRaw=$('#paymentAmount').value;
+  const hours=Number(hoursRaw),amount=Number(amountRaw);
+  if(hoursRaw===''||!Number.isFinite(hours)||hours<0||amountRaw===''||!Number.isFinite(amount)||amount<0){alert('Enter valid non-negative amounts for credits and payment.');return}
+  if(hours===0&&amount===0){alert('Enter credits to add or an amount received.');return}
+  const entry={id:makeId(),date:iso(new Date()),createdAt:new Date().toISOString(),hours,amount,note:$('#creditNote').value.trim()};
+  if(!Array.isArray(l.transactions))l.transactions=[];
+  l.transactions.push(entry);l.credits=Math.round((Number(l.credits||0)+hours)*2)/2;
+  save();$('#creditLearnerLabel').textContent='Learner: '+l.name+' · Current balance: '+Number(l.credits||0)+'h';
+  $('#creditHours').value='0';$('#paymentAmount').value='0';$('#creditNote').value='';renderCreditHistory(l);
+}
+$('#saveCreditBtn').addEventListener('click',saveCreditEntry);
+function adjustCredits(id){let l=learner(id);if(!l)return;let v=prompt(`Current balance: ${l.credits} hours. Enter the new total credit balance:`);if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<0){alert('Enter a valid non-negative number.');return}l.credits=n;save()}
+$('#bookingType').addEventListener('change',()=>$('#testTimeField').classList.toggle('hidden',$('#bookingType').value!=='test'));
+function saveBooking(){
+  const id=$('#bookingId').value;const old=bookings.find(b=>b.id===id);
+  const b={id:id||makeId(),learnerId:$('#learnerSelect').value,type:$('#bookingType').value,date:$('#bookingDate').value,start:$('#startTime').value,duration:Number($('#duration').value),testTime:$('#bookingType').value==='test'?$('#testTime').value:'',notes:$('#bookingNotes').value,pickupLocation:$('#pickupLocation').value.trim(),completed:old?.completed||false};
+  if(!b.learnerId){alert('Please choose a learner.');return}
+  if(!b.date || !b.start){alert('Please enter the date and lesson start time.');return}
+  if(!Number.isFinite(b.duration)||b.duration<0.5){alert('Please enter a valid booking duration of at least 0.5 hours.');return}
+  if(b.type==='test'&&!b.testTime){alert('Please enter the actual DVSA test time.');return}
+  const toMinutes=t=>{const parts=t.split(':').map(Number);return parts[0]*60+parts[1]};
+  const start=toMinutes(b.start),end=start+b.duration*60;
+  const clashes=bookings.filter(x=>x.id!==b.id&&x.date===b.date).filter(x=>{const xs=toMinutes(x.start),xe=xs+Number(x.duration||0)*60;return start<xe&&xs<end;});
+  if(clashes.length){const names=clashes.map(x=>(learner(x.learnerId)?.name||'Another learner')+' ('+x.start+', '+x.duration+'h)').join('\n');if(!confirm('This booking overlaps with another booking:\n\n'+names+'\n\nSave anyway?'))return}
+  if(old){Object.assign(old,b)}else{bookings.push(b)}
+  save();hide('bookingModal');
+}
+$('#saveBookingBtn').addEventListener('click',saveBooking);
+$('#bookingForm').addEventListener('submit',e=>{e.preventDefault();saveBooking()});
+function saveLearner(){
+  const name=$('#learnerName').value.trim();
+  const creditsValue=$('#learnerCredits').value;
+  if(!name){alert('Please enter the learner name.');$('#learnerName').focus();return}
+  if(creditsValue==='' || !Number.isFinite(Number(creditsValue)) || Number(creditsValue)<0){alert('Please enter a valid credit balance (0 or more).');$('#learnerCredits').focus();return}
+  const id=$('#learnerId').value;
+  const existing=id?learner(id):null;
+  const l={...(existing||{}),id:id||makeId(),name,phone:$('#learnerPhone').value.trim(),email:$('#learnerEmail').value.trim(),address:$('#learnerAddress').value.trim(),postcode:$('#learnerPostcode').value.trim().toUpperCase(),credits:Number(creditsValue)};
+  if(existing){Object.assign(existing,l)}else{learners.push(l)}
+  save();hide('learnerModal');
+}
+$('#saveLearnerBtn').addEventListener('click',saveLearner);
+$('#editProgressBtn').addEventListener('click',openProgressEditor);
+$('#saveProgressBtn').addEventListener('click',saveLearnerProgress);
+$('#learnerForm').addEventListener('submit',e=>{e.preventDefault();saveLearner()});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('#plannerView').classList.toggle('hidden',b.dataset.tab!=='planner');$('#learnersView').classList.toggle('hidden',b.dataset.tab!=='learners')}));
+$('#addBookingBtn').onclick=newBooking;$('#addLearnerBtn').onclick=addLearner;$('#addLearnerBtn2').onclick=addLearner;
+function openLearnersTab(){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='learners'));$('#plannerView').classList.add('hidden');$('#learnersView').classList.remove('hidden');$('#learnersView').scrollIntoView({behavior:'smooth',block:'start'})}
+function openPlannerTab(){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='planner'));$('#learnersView').classList.add('hidden');$('#plannerView').classList.remove('hidden');$('#plannerView').scrollIntoView({behavior:'smooth',block:'start'})}
+function makeCardClickable(id,action){const card=$('#'+id);card.addEventListener('click',action);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}})}
+makeCardClickable('bookingsCard',openPlannerTab);
+makeCardClickable('activeLearnersCard',openLearnersTab);
+makeCardClickable('completedCard',openPlannerTab);
+makeCardClickable('unpaidLearnersCard',openLearnersTab);
+function exportBackup(){
+  const payload={app:'BSN Driving School',exportedAt:new Date().toISOString(),learners,bookings};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='BSN-Driving-School-backup-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  alert('Backup downloaded. Keep this file somewhere safe.');
+}
+$('#exportBackupBtn').addEventListener('click',exportBackup);
+$('#prevWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()-7);render()};$('#nextWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()+7);render()};$('#thisWeek').onclick=()=>{weekStart=mondayOf(today);render()};
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAeB5Egmmo4orJqDAu6WEYxTDXzlUsTw-E",
+  authDomain: "bsn-driving-school.firebaseapp.com",
+  projectId: "bsn-driving-school",
+  storageBucket: "bsn-driving-school.firebasestorage.app",
+  messagingSenderId: "333048685802",
+  appId: "1:333048685802:web:8fdb147f5301ec0f066393"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = selector => document.querySelector(selector);
+let currentUser = null;
+let saveQueue = Promise.resolve();
+const main = $('#appMain');
+const loginPanel = $('#loginPanel');
+const loginStatus = $('#loginStatus');
+const cloudStatus = $('#cloudStatus');
+
+function showLogin(message='') {
+  main.style.display = 'none';
+  loginPanel.style.display = 'block';
+  $('#signOutBtn').style.display = 'none';
+  loginStatus.textContent = message;
+  cloudStatus.textContent = 'Secure instructor workspace';
+}
+function showApp() {
+  loginPanel.style.display = 'none';
+  main.style.display = 'block';
+  $('#signOutBtn').style.display = 'inline-block';
+  cloudStatus.textContent = 'Connected · cloud saving enabled';
+}
+
+$('#loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const email = $('#loginEmail').value.trim();
+  const password = $('#loginPassword').value;
+  const button = $('#loginButton');
+  button.disabled = true;
+  loginStatus.textContent = 'Signing in…';
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    loginStatus.textContent = error.code === 'auth/invalid-credential'
+      ? 'Email or password is incorrect. Please try again.'
+      : 'Unable to sign in: ' + (error.message || error.code);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('#signOutBtn').addEventListener('click', async () => {
+  await signOut(auth);
+});
+
+window.bsnFirebase = {
+  saveData(learners, bookings) {
+    if (!currentUser) return;
+    const target = doc(db, 'instructors', currentUser.uid, 'appData', 'main');
+    saveQueue = saveQueue.then(() => setDoc(target, {
+      learners,
+      bookings,
+      updatedAt: serverTimestamp()
+    })).then(() => {
+      if (currentUser) cloudStatus.textContent = 'Connected · all changes saved';
+    }).catch(error => {
+      console.error('Cloud save failed:', error);
+      cloudStatus.textContent = 'Save problem · check your connection';
+      alert('Your latest changes could not be saved to the cloud. Please check your internet connection and try again. Export a backup before closing the app.');
+    });
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user) {
+    showLogin();
+    return;
+  }
+  loginStatus.textContent = 'Loading your records…';
+  cloudStatus.textContent = 'Connecting to your private database…';
+  const target = doc(db, 'instructors', user.uid, 'appData', 'main');
+  try {
+    const snapshot = await getDoc(target);
+    if (snapshot.exists()) {
+      window.bsnLoadData(snapshot.data());
+    } else {
+      // First sign-in: carry across any records already stored in this browser.
+      const localData = window.bsnGetLocalData();
+      await setDoc(target, { ...localData, updatedAt: serverTimestamp() });
+      window.bsnLoadData(localData);
+    }
+    showApp();
+  } catch (error) {
+    console.error('Could not load Firestore data:', error);
+    await signOut(auth);
+    showLogin('Could not load your database. Check that the Firestore security rules were published correctly.');
+  }
+});
+</script>
+
+</body></html>
