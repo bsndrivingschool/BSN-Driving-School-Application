@@ -6,51 +6,84 @@
 <meta name="theme-color" content="#1a5276">
 <title>BSN Driving School | Instructor App</title>
 <style>
-:root{--primary:#1a5276;--secondary:#f39c12;--accent:#25D366;--light:#f4f7fa;--dark:#243342;--muted:#718096;--line:#e3eaf0;--green:#23864b;--purple:#7952a5}
+:root{--primary:#1a5276;--secondary:#f39c12;--accent:#25D366;--light:#f4f7fa;--dark:#243342;--muted:#718096;--line:#e3eaf0;--green:#23864b;--purple:#7952a5;--red:#c62828;--amber:#b45309}
 *{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif}
 header{background:var(--primary);color:#fff;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-size:20px;font-weight:750}.brand span{color:var(--secondary)}.header-note{font-size:12px;opacity:.85}
 .wrap{max-width:1400px;margin:auto;padding:22px}
-.notice{background:#fff5df;border:1px solid #f5d89c;color:#68480d;padding:12px 15px;border-radius:10px;margin-bottom:18px;font-size:13px}
+.notice{background:#fff5df;border:1px solid #f5d89c;color:#68480d;padding:12px 15px;border-radius:10px;margin-bottom:18px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notice button{background:transparent;color:#68480d;padding:4px 9px;font-size:12px;border:1px solid #d9b168}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 h1{font-size:25px;margin:0;color:var(--primary)}h2{font-size:18px;margin:0 0 14px;color:var(--primary)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 button,.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:650;cursor:pointer;font-size:14px}
-button.secondary{background:#e8eef3;color:var(--primary)}button.orange{background:var(--secondary);color:#33220a}button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#e8eef3;color:var(--primary)}button.orange{background:var(--secondary);color:#33220a}button.danger{background:var(--red);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
 .tabs{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}.tab{background:#e7edf2;color:var(--primary)}.tab.active{background:var(--primary);color:white}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #18364b0a}.stat-clickable{cursor:pointer;text-align:left;color:inherit;font:inherit;transition:box-shadow .15s,border-color .15s}.stat-clickable:hover,.stat-clickable:focus{border-color:var(--primary);box-shadow:0 3px 12px #18364b20;outline:2px solid #1a527633}.credit.negative{color:#c62828!important;font-weight:800}.credit-positive{color:var(--primary)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #18364b0a}.stat-clickable{cursor:pointer;text-align:left;color:inherit;font:inherit;transition:box-shadow .15s,border-color .15s}.stat-clickable:hover,.stat-clickable:focus{border-color:var(--primary);box-shadow:0 3px 12px #18364b20;outline:2px solid #1a527633}.credit.negative{color:var(--red)!important;font-weight:800}.credit-positive{color:var(--primary)}
 .stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--primary);margin-top:4px}
 .panel{margin-bottom:16px}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .week-label{font-weight:700;color:var(--primary);min-width:180px;text-align:center}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));gap:8px;overflow-x:auto}
+.calendar.day-view{grid-template-columns:1fr}
 .day{min-height:245px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd;padding:8px;min-width:115px}
 .day.today{border:2px solid var(--secondary)}.dayhead{font-weight:750;color:var(--primary);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
 .dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .booking{border-radius:8px;padding:8px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px}
-.booking.test{background:#f2eafa;border-left-color:var(--purple)}.booking.done{background:#e7f5eb;border-left-color:var(--green)}.booking.unpaid{background:#fde8e8;border-left:5px solid #c62828;color:#7f1d1d}.booking.unpaid .meta{color:#8f3030}.pill.unpaid{background:#c62828;color:#fff;font-weight:800}
-.map-link{display:inline-block;color:#1a5276;font-weight:750;text-decoration:underline;padding:3px 0}.map-link:hover{color:#f39c12}.booking b{display:block;font-size:13px;margin-bottom:3px}.booking .meta{color:#536273}.booking button{padding:4px 7px;font-size:11px;margin-top:6px}
+.booking.test{background:#f2eafa;border-left-color:var(--purple)}.booking.done{background:#e7f5eb;border-left-color:var(--green)}.booking.unpaid{background:#fde8e8;border-left:5px solid var(--red);color:#7f1d1d}.booking.unpaid .meta{color:#8f3030}
+.booking.cancelled{background:#f3f3f3;border-left-color:#999;opacity:.85}
+.booking.cancelled b{text-decoration:line-through;text-decoration-color:#999}
+.booking.conflict{outline:2px dashed var(--red);outline-offset:1px}
+.booking .reason{font-style:italic;color:#6b4f00;background:#fff8e1;padding:3px 5px;border-radius:4px;margin-top:4px;font-size:11px}
+.pill{font-size:11px;border-radius:20px;padding:3px 8px;background:#edf2f6;color:#425466;display:inline-block;margin:2px 2px 0 0}.pill.unpaid{background:var(--red);color:#fff;font-weight:800}.pill.test{background:#f2eafa;color:#68428e}.pill.done{background:#e7f5eb;color:#216c3e}.pill.cancelled{background:#e0e0e0;color:#555}.pill.charged{background:#fde8e8;color:#7f1d1d;font-weight:700}
+.map-link{display:inline-block;color:var(--primary);font-weight:750;text-decoration:underline;padding:3px 0}.map-link:hover{color:var(--secondary)}.booking b{display:block;font-size:13px;margin-bottom:3px}.booking .meta{color:#536273}.booking button{padding:4px 7px;font-size:11px;margin-top:6px}
 .legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:#8b9aa8}.dot.purple{background:var(--purple)}.dot.green{background:var(--green)}.dot.red{background:#c62828}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:#8b9aa8}.dot.purple{background:var(--purple)}.dot.green{background:var(--green)}.dot.red{background:var(--red)}.dot.grey{background:#999}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650}
 .row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{padding:6px 9px;font-size:12px}
 .hidden{display:none!important}.empty{color:var(--muted);padding:22px;text-align:center}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ccd7e0;border-radius:8px;font:inherit;background:white}textarea{min-height:105px;resize:vertical}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccd7e0;border-radius:8px;font:inherit;background:white}textarea{min-height:80px;resize:vertical}
 .reflection-entry{height:190px;min-height:190px;max-height:190px;overflow-y:auto;resize:none;line-height:1.5}
 label{font-size:13px;font-weight:650;color:#405365;display:block;margin-bottom:5px}.field{margin-bottom:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .modal{position:fixed;inset:0;background:#10233399;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 .dialog{background:#fff;border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
 .dialog h2{margin-bottom:18px}.close{float:right;background:#e8eef3;color:var(--primary);padding:5px 10px}
-.pill{font-size:11px;border-radius:20px;padding:3px 8px;background:#edf2f6;color:#425466}.pill.test{background:#f2eafa;color:#68428e}.pill.done{background:#e7f5eb;color:#216c3e}
-.learner-name-link{background:none;color:var(--primary);padding:0;border:0;text-decoration:underline;text-align:left;font:inherit;font-weight:750;cursor:pointer}.learner-name-link:hover{color:var(--secondary)}.history-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.history-stat{background:var(--light);border:1px solid var(--line);border-radius:8px;padding:10px}.history-stat small{display:block;color:var(--muted)}.history-stat strong{font-size:18px;color:var(--primary)}.reflection-preview{white-space:pre-wrap;max-width:320px}.lesson-history-list{display:grid;gap:9px}.lesson-history-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--dark);text-align:left}.lesson-history-card:hover{border-color:var(--primary);background:#f8fbfd}.lesson-history-main{min-width:0}.lesson-history-main strong{display:block;color:var(--primary);font-size:14px}.lesson-history-meta{display:block;color:var(--muted);font-size:12px;margin-top:4px}.history-arrow{font-size:20px;color:var(--primary);flex-shrink:0}.lesson-detail-dialog{width:min(760px,100%)}.lesson-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}.lesson-detail-stat{background:var(--light);border:1px solid var(--line);border-radius:9px;padding:12px}.lesson-detail-stat small{display:block;color:var(--muted)}.lesson-detail-stat strong{display:block;color:var(--primary);font-size:16px;margin-top:3px}.reflection-reading{border:1px solid var(--line);border-radius:10px;background:#fbfcfd;padding:16px;margin:10px 0 16px;min-height:190px;max-height:42vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}.reflection-reading.empty-reflection{color:var(--muted);font-style:italic}@media(max-width:600px){.history-summary{grid-template-columns:1fr 1fr}.lesson-detail-meta{grid-template-columns:1fr 1fr}.reflection-reading{min-height:160px;max-height:38vh}}.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progress-item{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfd}.progress-item label{margin-bottom:6px}.progress-item select,.progress-item textarea{margin-top:5px}.progress-overview{background:var(--light);border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0}.progress-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8eef3;font-size:11px;margin:3px}.progress-tag.good{background:#e7f5eb;color:#216c3e}.progress-tag.work{background:#fff1d8;color:#80570b}.credit{font-weight:750;color:var(--primary)}.reflection-status{font-size:11px;color:var(--green);margin-top:5px}.helper{font-size:12px;color:var(--muted);margin-top:4px}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.learner-name-link{background:none;color:var(--primary);padding:0;border:0;text-decoration:underline;text-align:left;font:inherit;font-weight:750;cursor:pointer}.learner-name-link:hover{color:var(--secondary)}
+.history-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.history-stat{background:var(--light);border:1px solid var(--line);border-radius:8px;padding:10px}.history-stat small{display:block;color:var(--muted)}.history-stat strong{font-size:18px;color:var(--primary)}
+.lesson-history-list{display:grid;gap:9px}.lesson-history-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--dark);text-align:left}.lesson-history-card:hover{border-color:var(--primary);background:#f8fbfd}.lesson-history-main{min-width:0}.lesson-history-main strong{display:block;color:var(--primary);font-size:14px}.lesson-history-meta{display:block;color:var(--muted);font-size:12px;margin-top:4px}.history-arrow{font-size:20px;color:var(--primary);flex-shrink:0}
+.lesson-detail-dialog{width:min(760px,100%)}.lesson-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}.lesson-detail-stat{background:var(--light);border:1px solid var(--line);border-radius:9px;padding:12px}.lesson-detail-stat small{display:block;color:var(--muted)}.lesson-detail-stat strong{display:block;color:var(--primary);font-size:16px;margin-top:3px}
+.reflection-reading{border:1px solid var(--line);border-radius:10px;background:#fbfcfd;padding:16px;margin:10px 0 16px;min-height:120px;max-height:42vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}.reflection-reading.empty-reflection{color:var(--muted);font-style:italic}
+.cancel-reason-display{border:1px solid #fbbf24;background:#fef3c7;border-radius:10px;padding:14px;margin:10px 0 16px;white-space:pre-wrap;line-height:1.6;font-size:15px}
+.cancel-reason-display.empty-reflection{border-color:var(--line);background:#fbfcfd;color:var(--muted);font-style:italic}
+.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progress-item{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfd}.progress-item label{margin-bottom:6px}.progress-item select,.progress-item textarea{margin-top:5px}
+.progress-overview{background:var(--light);border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0}.progress-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8eef3;font-size:11px;margin:3px}.progress-tag.good{background:#e7f5eb;color:#216c3e}.progress-tag.work{background:#fff1d8;color:#80570b}
+.credit{font-weight:750;color:var(--primary)}.reflection-status{font-size:11px;color:var(--green);margin-top:5px}.helper{font-size:12px;color:var(--muted);margin-top:4px}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
 #appMain{display:none}.login-wrap{max-width:440px;margin:8vh auto;padding:18px}.login-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 18px #18364b12}.login-card h1{font-size:23px;margin-bottom:8px}.login-card p{color:var(--muted);font-size:13px}.login-status{font-size:13px;margin-top:12px;color:var(--primary);min-height:20px}.cloud-status{font-size:12px;color:#fff;opacity:.9}.header-actions{display:flex;align-items:center;gap:10px}
-@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px}.calendar{padding-bottom:5px}.grid2{grid-template-columns:1fr}}
+.forgot-link{font-size:12px;text-align:right;margin-top:8px}.forgot-link a{color:var(--primary);text-decoration:underline;cursor:pointer}
+.search-bar{margin-bottom:12px;max-width:400px}
+.dash-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dash-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.dash-card small{display:block;color:var(--muted);font-size:12px}.dash-card strong{display:block;color:var(--primary);font-size:20px;margin-top:3px}
+.cancel-options{background:#fef3c7;border:1px solid #fbbf24;border-radius:9px;padding:12px;margin-top:8px}
+.cancel-options label{display:flex;align-items:flex-start;gap:8px;font-weight:600;cursor:pointer;margin-bottom:8px}
+.cancel-options label:last-child{margin-bottom:0}
+.cancel-options input[type=radio]{width:auto;margin-top:3px;flex-shrink:0}
+.cancel-options .helper{margin-top:2px}
+.cancel-reason-field{margin-top:10px}
+.cancel-reason-field label{color:#68480d;font-weight:700}
+.cancel-reason-field textarea{background:#fffdf5;border-color:#fbbf24}
+.cancel-history-list{display:grid;gap:8px}
+.cancel-history-item{background:#fef3c7;border:1px solid #fbbf24;border-radius:9px;padding:10px 12px}
+.cancel-history-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#68480d;margin-bottom:4px;flex-wrap:wrap}
+.cancel-history-reason{white-space:pre-wrap;font-size:13px;color:#3f2d05;line-height:1.5}
+.cancel-history-reason.empty{font-style:italic;color:#8b6b1e}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px}.calendar{padding-bottom:5px}.grid2{grid-template-columns:1fr}.history-summary{grid-template-columns:1fr 1fr}.lesson-detail-meta{grid-template-columns:1fr 1fr}.reflection-reading{min-height:120px;max-height:38vh}.progress-grid{grid-template-columns:1fr}.dash-summary{grid-template-columns:1fr}}
 @media(max-width:460px){.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:21px}h1{font-size:21px}}
 </style>
 </head>
 <body>
 <header><div class="brand">🚗 BSN <span>Driving School</span></div><div class="header-actions"><div class="header-note" id="cloudStatus">Secure instructor workspace</div><button id="signOutBtn" class="secondary" style="display:none">Sign out</button></div></header>
+
 <section class="login-wrap" id="loginPanel">
   <div class="login-card">
     <h1>Instructor login</h1>
@@ -60,30 +93,80 @@ label{font-size:13px;font-weight:650;color:#405365;display:block;margin-bottom:5
       <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
       <button type="submit" id="loginButton" style="width:100%">Sign in</button>
     </form>
+    <div class="forgot-link"><a id="forgotPasswordLink">Forgot password?</a></div>
     <div class="login-status" id="loginStatus" role="status"></div>
   </div>
 </section>
+
 <main class="wrap" id="appMain">
-  <div class="notice"><b>Cloud-connected version:</b> your records are saved to your private Firebase account. Use Export backup regularly as an extra precaution.</div>
-  <div class="top"><div><h1>Instructor dashboard</h1><div style="color:var(--muted);font-size:13px">Manage your lessons, learners and credits.</div></div><div class="actions"><button class="secondary" id="exportBackupBtn">↓ Export backup</button><button class="orange" id="addBookingBtn">＋ Add booking</button><button id="addLearnerBtn">＋ Add learner</button></div></div>
+  <div class="notice" id="noticeBar">
+    <span><b>Cloud-connected version:</b> your records are saved to your private Firebase account. Use Export backup regularly as an extra precaution.</span>
+    <button id="dismissNotice">Dismiss</button>
+  </div>
+
+  <div class="top">
+    <div><h1>Instructor dashboard</h1><div style="color:var(--muted);font-size:13px">Manage your lessons, learners and credits.</div></div>
+    <div class="actions">
+      <button class="secondary" id="exportBackupBtn">↓ Export backup</button>
+      <button class="secondary" id="importBackupBtn">↑ Import backup</button>
+      <button class="orange" id="addBookingBtn">＋ Add booking</button>
+      <button id="addLearnerBtn">＋ Add learner</button>
+    </div>
+  </div>
+  <input type="file" id="importBackupFile" accept="application/json" class="hidden">
+
   <div class="stats">
     <div class="stat stat-clickable" id="bookingsCard" role="button" tabindex="0" aria-label="Open weekly planner"><small>Bookings this week</small><strong id="statBookings">0</strong><small>Tap to view planner</small></div>
     <div class="stat stat-clickable" id="activeLearnersCard" role="button" tabindex="0" aria-label="Open active learners list"><small>Active learners</small><strong id="statLearners">0</strong><small>Tap to view learners</small></div>
     <div class="stat stat-clickable" id="completedCard" role="button" tabindex="0" aria-label="Open planner"><small>Lessons completed</small><strong id="statCompleted">0</strong><small>Tap to view lessons</small></div>
     <div class="stat stat-clickable" id="unpaidLearnersCard" role="button" tabindex="0" aria-label="Open learners with unpaid hours"><small>Learners with unpaid hours</small><strong id="statUnpaid">0</strong><small>Tap to view unpaid balances</small></div>
   </div>
-  <div class="tabs"><button class="tab active" data-tab="planner">Weekly planner</button><button class="tab" data-tab="learners">Learners & credits</button></div>
+
+  <div class="dash-summary">
+    <div class="dash-card"><small>Hours taught this month</small><strong id="dashHoursMonth">0h</strong></div>
+    <div class="dash-card"><small>Revenue recorded this month</small><strong id="dashRevenueMonth">£0.00</strong></div>
+    <div class="dash-card"><small>Tests booked this month</small><strong id="dashTestsMonth">0</strong></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="planner">Weekly planner</button>
+    <button class="tab" data-tab="learners">Learners &amp; credits</button>
+  </div>
+
   <section id="plannerView" class="panel">
-    <div class="calendar-head"><div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday</small></div><div class="actions"><button class="secondary" id="prevWeek">← Previous</button><div class="week-label" id="weekLabel"></div><button class="secondary" id="nextWeek">Next →</button><button class="secondary" id="thisWeek">Today</button></div></div>
+    <div class="calendar-head">
+      <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday</small></div>
+      <div class="actions">
+        <button class="secondary" id="viewToggle">Day view</button>
+        <button class="secondary" id="prevWeek">← Previous</button>
+        <div class="week-label" id="weekLabel"></div>
+        <button class="secondary" id="nextWeek">Next →</button>
+        <button class="secondary" id="thisWeek">Today</button>
+      </div>
+    </div>
     <div class="calendar" id="calendar"></div>
-    <div class="legend"><span><i class="dot"></i> Normal lesson</span><span><i class="dot purple"></i> Driving test booking</span><span><i class="dot green"></i> Completed</span><span><i class="dot red"></i> Learner has unpaid hours (negative balance)</span></div>
+    <div class="legend">
+      <span><i class="dot"></i> Normal lesson</span>
+      <span><i class="dot purple"></i> Driving test booking</span>
+      <span><i class="dot green"></i> Completed</span>
+      <span><i class="dot grey"></i> Cancelled / no-show</span>
+      <span><i class="dot red"></i> Learner has unpaid hours (negative balance)</span>
+    </div>
   </section>
+
   <section id="learnersView" class="panel hidden">
-    <div class="calendar-head"><h2>Learners & credit balances</h2><button id="addLearnerBtn2">＋ Add learner</button></div>
+    <div class="calendar-head">
+      <h2>Learners &amp; credit balances</h2>
+      <button id="addLearnerBtn2">＋ Add learner</button>
+    </div>
+    <div class="search-bar"><input id="learnerSearch" type="search" placeholder="Search learners by name, phone, postcode…"></div>
     <div id="learnersTable"></div>
   </section>
-  <footer>BSN Driving School · Instructor app prototype</footer>
+
+  <footer>BSN Driving School · Instructor app</footer>
 </main>
+
+<!-- Booking Modal -->
 <div class="modal hidden" id="bookingModal"><div class="dialog">
   <button class="close" data-close="bookingModal">✕</button><h2 id="bookingTitle">Add booking</h2>
   <form id="bookingForm">
@@ -95,14 +178,47 @@ label{font-size:13px;font-weight:650;color:#405365;display:block;margin-bottom:5
       <div class="field"><label for="startTime">Lesson start time</label><input id="startTime" type="time" required></div>
     </div>
     <div class="grid2">
-      <div class="field"><label for="duration">Booking duration (hours)</label><input id="duration" type="number" min="0.5" step="0.5" value="2" required placeholder="e.g. 5.5"><div class="helper">Enter any duration in half-hour steps. There is no 4-hour maximum.</div></div>
+      <div class="field">
+        <label for="duration">Booking duration (hours)</label>
+        <input id="duration" type="number" min="0.5" step="0.5" value="2" required placeholder="e.g. 5.5" list="durationOptions">
+        <datalist id="durationOptions">
+          <option value="1"></option><option value="1.5"></option><option value="2"></option><option value="2.5"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="5.5"></option>
+        </datalist>
+        <div class="helper">Half-hour steps. No 4-hour maximum.</div>
+      </div>
       <div class="field hidden" id="testTimeField"><label for="testTime">Actual DVSA test time</label><input id="testTime" type="time"></div>
     </div>
+    <div class="field">
+      <label for="bookingStatus">Status</label>
+      <select id="bookingStatus">
+        <option value="booked">Booked</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="noshow">No-show</option>
+      </select>
+      <div class="helper">Completed = deducts duration from credit balance. Cancelled/no-show = no automatic deduction unless you choose to charge below.</div>
+    </div>
+    <div class="cancel-options hidden" id="cancelOptions">
+      <label><input type="radio" name="chargeOnCancel" value="charge" checked><span>Charge the learner<br><span class="helper">Deducts the full booking duration from their credit balance. Use for late cancellations where you still hold the slot.</span></span></label>
+      <label><input type="radio" name="chargeOnCancel" value="free"><span>Don't charge<br><span class="helper">No credit deduction. Use for genuine illness, weather, mechanical issues etc.</span></span></label>
+      <div class="cancel-reason-field">
+        <label for="cancelReason">Cancellation reason</label>
+        <textarea id="cancelReason" rows="2" placeholder="e.g. Learner ill, said they'll rebook next week. Or: No warning, cancelled 30 mins before."></textarea>
+        <div class="helper">Saved with this booking and shown in the learner's cancellation history.</div>
+      </div>
+    </div>
+    <div class="field hidden" id="noshowReasonField">
+      <label for="noshowReason">No-show reason / notes</label>
+      <textarea id="noshowReason" rows="2" placeholder="e.g. Waited 15 minutes, no answer to calls. Or: Told me they overslept."></textarea>
+      <div class="helper">Saved with this booking and shown in the learner's cancellation history.</div>
+    </div>
     <div class="field"><label for="pickupLocation">Pick-up location (optional)</label><input id="pickupLocation" type="text" placeholder="e.g. Learner’s home, work or meeting point"></div>
-    <div class="field"><label for="bookingNotes">Notes (optional)</label><input id="bookingNotes" type="text" placeholder="e.g. Chadderton test centre"></div>
+    <div class="field"><label for="bookingNotes">Notes (optional)</label><textarea id="bookingNotes" rows="2" placeholder="e.g. Chadderton test centre"></textarea></div>
     <div class="form-actions"><button type="button" class="secondary" data-close="bookingModal">Cancel</button><button type="button" id="saveBookingBtn">Save booking</button></div>
   </form>
 </div></div>
+
+<!-- Learner Modal -->
 <div class="modal hidden" id="learnerModal"><div class="dialog">
   <button class="close" data-close="learnerModal">✕</button><h2 id="learnerTitle">Add learner</h2>
   <form id="learnerForm"><input type="hidden" id="learnerId">
@@ -110,248 +226,819 @@ label{font-size:13px;font-weight:650;color:#405365;display:block;margin-bottom:5
     <div class="grid2"><div class="field"><label for="learnerPhone">Phone (optional)</label><input id="learnerPhone" type="tel" autocomplete="tel"></div><div class="field"><label for="learnerEmail">Email (optional)</label><input id="learnerEmail" type="email" autocomplete="email"></div></div>
     <div class="field"><label for="learnerAddress">Home address (optional)</label><input id="learnerAddress" type="text" autocomplete="street-address" placeholder="House number and street"></div>
     <div class="field"><label for="learnerPostcode">Postcode (optional)</label><input id="learnerPostcode" type="text" autocomplete="postal-code" placeholder="e.g. M9 1AA"></div>
-    <div class="field"><label for="learnerCredits">Initial credit balance (hours)</label><input id="learnerCredits" type="number" min="0" step="0.5" value="0" required></div>
+    <div class="field"><label for="learnerCredits">Current credit balance (hours)</label><input id="learnerCredits" type="number" step="0.5" value="0" required><div class="helper">Can be negative if the learner owes hours.</div></div>
     <div class="form-actions"><button type="button" class="secondary" data-close="learnerModal">Cancel</button><button type="button" id="saveLearnerBtn">Save learner</button></div>
   </form>
 </div></div>
+
+<!-- Learner History Modal -->
 <div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
   <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
   <div id="learnerHistorySummary" class="history-summary"></div>
-  <div class="progress-overview"><div class="calendar-head" style="margin:0"><div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div><button type="button" id="editProgressBtn">Update progress</button></div><div id="learnerProgressSummary"></div></div>
-  <h2 style="margin-top:18px">Lesson history</h2><div id="learnerLessonHistory"></div>
+  <div class="progress-overview">
+    <div class="calendar-head" style="margin:0">
+      <div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div>
+      <button type="button" id="editProgressBtn">Update progress</button>
+    </div>
+    <div id="learnerProgressSummary"></div>
+  </div>
+  <h2 style="margin-top:18px">Cancellations &amp; no-shows</h2><div id="learnerCancellations"></div>
+  <h2 style="margin-top:22px">Lesson history</h2><div id="learnerLessonHistory"></div>
   <h2 style="margin-top:22px">Credit and payment history</h2><div id="learnerPaymentHistory"></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="learnerHistoryModal">Close</button></div>
+  <div class="form-actions">
+    <button type="button" class="secondary" id="exportLearnerBtn">↓ Export this learner</button>
+    <button type="button" class="secondary" data-close="learnerHistoryModal">Close</button>
+  </div>
 </div></div>
+
+<!-- Lesson Details Modal -->
 <div class="modal hidden" id="lessonDetailsModal"><div class="dialog lesson-detail-dialog">
   <button class="close" data-close="lessonDetailsModal">✕</button><h2 id="lessonDetailsTitle">Lesson details</h2>
   <div id="lessonDetailsMeta" class="lesson-detail-meta"></div>
+  <div id="lessonDetailsCancelBlock"></div>
   <h2>Lesson notes</h2><div id="lessonDetailsNotes" class="reflection-reading"></div>
   <h2>Instructor reflective log (private)</h2><div id="lessonDetailsInstructorReflection" class="reflection-reading"></div>
   <h2>Learner reflection</h2><div id="lessonDetailsLearnerReflection" class="reflection-reading"></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="lessonDetailsModal">Back to lesson history</button><button type="button" id="editLessonReflectionBtn">Edit reflections</button></div>
+  <div class="form-actions">
+    <button type="button" class="secondary" id="addToCalendarBtn">＋ Add to calendar</button>
+    <button type="button" class="secondary" data-close="lessonDetailsModal">Back to lesson history</button>
+    <button type="button" id="editLessonReflectionBtn">Edit reflections</button>
+  </div>
 </div></div>
+
+<!-- Progress Modal -->
 <div class="modal hidden" id="progressModal"><div class="dialog" style="width:min(760px,100%)">
   <button class="close" data-close="progressModal">✕</button><h2 id="progressTitle">DVSA skills progress</h2>
   <div class="helper" style="margin-bottom:14px">Choose the current level for each area. Add a short note if useful. These are instructor tracking notes, not an official DVSA assessment.</div>
   <div id="progressFields" class="progress-grid"></div>
   <div class="form-actions"><button type="button" class="secondary" data-close="progressModal">Cancel</button><button type="button" id="saveProgressBtn">Save progress</button></div>
 </div></div>
+
+<!-- Credit Modal -->
 <div class="modal hidden" id="creditModal"><div class="dialog">
   <button class="close" data-close="creditModal">✕</button><h2 id="creditTitle">Add credits / record payment</h2>
   <div class="helper" id="creditLearnerLabel"></div>
-  <div class="field"><label for="creditHours">Credits to add (hours)</label><input id="creditHours" type="number" min="0" step="0.5" value="0"><div class="helper">Enter 0 if this is only a further payment towards credits already added.</div></div>
-  <div class="field"><label for="paymentAmount">Amount paid now (£)</label><input id="paymentAmount" type="number" min="0" step="0.01" value="0"><div class="helper">Record only the amount received on this occasion. You can add another payment later.</div></div>
-  <div class="field"><label for="creditNote">Note</label><textarea id="creditNote" placeholder="e.g. £100 deposit for 10 hours; balance to be paid next week"></textarea></div>
+  <div class="field"><label for="creditHours">Credits to add (hours)</label><input id="creditHours" type="number" min="0" step="0.5" value="0"><div class="helper">Enter 0 if this is only a payment towards credits already added.</div></div>
+  <div class="field"><label for="paymentAmount">Amount paid now (£)</label><input id="paymentAmount" type="number" min="0" step="0.01" value="0"><div class="helper">Record only the amount received on this occasion.</div></div>
+  <div class="field"><label for="creditNote">Note</label><textarea id="creditNote" rows="2" placeholder="e.g. £100 deposit for 10 hours; balance to be paid next week"></textarea></div>
   <div class="form-actions"><button type="button" class="secondary" data-close="creditModal">Cancel</button><button type="button" id="saveCreditBtn">Save entry</button></div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h2 style="margin-bottom:8px">Credit and payment history</h2><div id="creditHistory"></div>
 </div></div>
+
+<!-- Reflection Modal -->
 <div class="modal hidden" id="reflectionModal"><div class="dialog">
   <button class="close" data-close="reflectionModal">✕</button><h2 id="reflectionTitle">Lesson reflection</h2>
   <div class="field"><label for="instructorReflection">My reflection (private instructor notes)</label><textarea id="instructorReflection" class="reflection-entry" rows="9" placeholder="Record what went well, areas to improve and what to work on next time..."></textarea><div class="helper">Only for your own instructor records.</div></div>
-  <div class="field"><label for="learnerReflection">Learner reflection (to share with the learner)</label><textarea id="learnerReflection" class="reflection-entry" rows="9" placeholder="Write feedback or a reflection for the learner..."></textarea><div class="helper">This is kept separately so it can be shown to the learner when learner accounts are added.</div></div>
+  <div class="field"><label for="learnerReflection">Learner reflection (to share with the learner)</label><textarea id="learnerReflection" class="reflection-entry" rows="9" placeholder="Write feedback or a reflection for the learner..."></textarea><div class="helper">Kept separately so it can be shown to the learner.</div></div>
   <div class="form-actions"><button type="button" class="secondary" data-close="reflectionModal">Cancel</button><button type="button" id="saveReflectionBtn">Save reflections</button></div>
 </div></div>
+
 <script>
-const $=s=>document.querySelector(s);
-const today=new Date(); today.setHours(0,0,0,0);
-// Some Android browsers restrict storage and crypto UUIDs when this file is opened directly.
-const storage={get(key){try{return localStorage.getItem(key)}catch(e){return null}},set(key,value){try{localStorage.setItem(key,value)}catch(e){console.warn('Browser storage unavailable; changes will last only while this page remains open.',e)}}};
-function makeId(){try{if(window.crypto && typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID()}catch(e){}return 'bsn-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
-function readList(key){try{const v=JSON.parse(storage.get(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
-let weekStart=mondayOf(today), learners=readList('bsn_demo_learners'), bookings=readList('bsn_demo_bookings');
-let activeProgressLearnerId=null;
-const dvsaSkills=['Eyesight checks and vehicle safety','Moving off and stopping','Road positioning and lane discipline','Junctions','Roundabouts','Pedestrian crossings','Mirrors and observations','Reversing manoeuvres','Independent driving and sat nav','Dual carriageways and higher-speed roads','Meeting, passing and clearance','Use of signals and anticipation','Emergency stop and controlled stop'];
-const progressLevels=['Not assessed','Needs practice','Developing','Consistent','Test standard'];
-function mondayOf(d){let x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setHours(0,0,0,0);return x}
-function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function save(){storage.set('bsn_demo_learners',JSON.stringify(learners));storage.set('bsn_demo_bookings',JSON.stringify(bookings));render();if(window.bsnFirebase?.saveData)window.bsnFirebase.saveData(learners,bookings)}
-window.bsnGetLocalData=()=>({learners:readList('bsn_demo_learners'),bookings:readList('bsn_demo_bookings')});
-window.bsnLoadData=data=>{learners=Array.isArray(data.learners)?data.learners:[];bookings=Array.isArray(data.bookings)?data.bookings:[];storage.set('bsn_demo_learners',JSON.stringify(learners));storage.set('bsn_demo_bookings',JSON.stringify(bookings));render()};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function learner(id){return learners.find(x=>x.id===id)}
-function render(){
-  const end=new Date(weekStart);end.setDate(end.getDate()+6);
-  $('#weekLabel').textContent=weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  const days=[];for(let i=0;i<7;i++){let d=new Date(weekStart);d.setDate(d.getDate()+i);days.push(d)}
-  $('#calendar').innerHTML=days.map(d=>{let key=iso(d),items=bookings.filter(b=>b.date===key).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${key===iso(today)?'today':''}"><div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>${items.length?items.map(b=>{let l=learner(b.learnerId);let unpaid=!!l&&Number(l.credits)<0;let cls=unpaid?'unpaid':(b.completed?'done':b.type==='test'?'test':'');let balance=unpaid?Number(l.credits).toFixed(1).replace(/\.0$/,''):'';return `<div class="booking ${cls}"><b>${esc(b.start)} · <button type="button" class="learner-name-link" onclick="openLearnerHistory('${b.learnerId}')">${esc(l?.name||'Unknown learner')}</button></b><div class="meta">${b.duration}h ${b.type==='test'?'· Test':'· Lesson'}${b.testTime?' · DVSA '+esc(b.testTime):''}${b.pickupLocation?' · '+esc(b.pickupLocation):''}</div>${l&&(l.address||l.postcode)?`<div class="meta"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving" target="_blank" rel="noopener">Navigate · ${esc(l.postcode||l.address)}</a></div>`:''}${unpaid?`<span class="pill unpaid">UNPAID · ${balance}h</span>`:(b.completed?'<span class="pill done">Completed</span>':'')}<div class="row-actions"><button class="secondary" onclick="editBooking('${b.id}')">Edit</button><button class="secondary" onclick="toggleDone('${b.id}')">${b.completed?'Undo':'Complete'}</button><button class="secondary" onclick="openReflection('${b.id}')">Reflection</button><button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button></div>${(b.instructorReflection||b.learnerReflection)?'<div class="reflection-status">✓ Reflection saved</div>':''}</div>`}).join(''):'<div class="empty">No bookings</div>'}</div>`}).join('');
-  $('#statBookings').textContent=bookings.filter(b=>b.date>=iso(weekStart)&&b.date<=iso(end)).length;
-  $('#statLearners').textContent=learners.length;$('#statCompleted').textContent=bookings.filter(b=>b.completed).length;
-  $('#statUnpaid').textContent=learners.filter(l=>Number(l.credits||0)<0).length;
-  $('#learnersTable').innerHTML=learners.length?`<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody>${learners.map(l=>`<tr><td><button type="button" class="learner-name-link" onclick="openLearnerHistory('${l.id}')" title="View lesson history for ${esc(l.name)}">${esc(l.name)}</button></td><td>${esc(l.phone||'—')}<br>${esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td><td class="credit ${Number(l.credits)<0?'negative':'credit-positive'}">${Number(l.credits).toFixed(1).replace(/\.0$/,'')}h</td><td><div class="row-actions"><button class="secondary" onclick="openCreditModal('${l.id}')">Add credits / payment</button><button class="secondary" onclick="editLearner('${l.id}')">Edit</button><button class="secondary" onclick="deleteLearner('${l.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No learners yet. Add your first learner to get started.</div>';
-  $('#learnerSelect').innerHTML='<option value="">Choose a learner</option>'+learners.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+/* ============================================================
+   BSN Driving School – core app (non-module)
+   Status values:
+     'booked'            – scheduled, no credits deducted
+     'completed'         – lesson happened, credits deducted
+     'cancelled-charged' – cancelled but learner still charged
+     'cancelled-free'    – cancelled, learner not charged
+     'noshow'            – learner didn't show, not charged
+   Only 'completed' and 'cancelled-charged' deduct credits.
+   Booking.cancelReason stores the free-text reason for
+   cancellations and no-shows.
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const today = new Date(); today.setHours(0,0,0,0);
+
+const storage = {
+  get(key){ try { return localStorage.getItem(key) } catch(e){ return null } },
+  set(key,value){ try { localStorage.setItem(key,value) } catch(e){ console.warn('Browser storage unavailable',e) } }
+};
+function makeId(){
+  try { if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID() } catch(e){}
+  return 'bsn-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 }
+function readList(key){ try { const v = JSON.parse(storage.get(key)||'[]'); return Array.isArray(v) ? v : [] } catch(e){ return [] } }
+
+let weekStart = mondayOf(today);
+let learners = readList('bsn_demo_learners');
+let bookings = readList('bsn_demo_bookings');
+let dayView = storage.get('bsn_day_view') === '1';
+let activeProgressLearnerId = null;
+let activeLessonDetailsId = null;
+let activeReflectionBookingId = null;
+let activeCreditLearnerId = null;
+let activeHistoryLearnerId = null;
+
+const dvsaSkills = [
+  'Eyesight checks and vehicle safety','Moving off and stopping','Road positioning and lane discipline',
+  'Junctions','Roundabouts','Pedestrian crossings','Mirrors and observations','Reversing manoeuvres',
+  'Independent driving and sat nav','Dual carriageways and higher-speed roads','Meeting, passing and clearance',
+  'Use of signals and anticipation','Emergency stop and controlled stop'
+];
+const progressLevels = ['Not assessed','Needs practice','Developing','Consistent','Test standard'];
+
+function mondayOf(d){ let x = new Date(d); x.setDate(x.getDate() - ((x.getDay()+6)%7)); x.setHours(0,0,0,0); return x; }
+function iso(d){ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); }
+function toMinutes(t){ const p = String(t||'0:0').split(':').map(Number); return (p[0]||0)*60 + (p[1]||0); }
+function learner(id){ return learners.find(x=>x.id===id); }
+function isCharged(b){ return b.status === 'completed' || b.status === 'cancelled-charged'; }
+function isCancelled(b){ return b.status === 'cancelled-charged' || b.status === 'cancelled-free' || b.status === 'noshow'; }
+function statusLabel(b){
+  if (b.status === 'completed') return 'Completed';
+  if (b.status === 'cancelled-charged') return 'Cancelled · charged';
+  if (b.status === 'cancelled-free') return 'Cancelled · not charged';
+  if (b.status === 'noshow') return 'No-show';
+  return 'Booked';
+}
+function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
+function credit(l, delta){ if (!l) return; l.credits = roundHalf((Number(l.credits||0)+delta)); }
+function applyCreditEffect(oldBooking, newBooking){
+  const l = learner(newBooking?.learnerId || oldBooking?.learnerId);
+  if (!l) return;
+  const oldDeduct = oldBooking && isCharged(oldBooking) ? Number(oldBooking.duration||0) : 0;
+  const newDeduct = newBooking && isCharged(newBooking) ? Number(newBooking.duration||0) : 0;
+  const diff = oldDeduct - newDeduct;
+  if (diff !== 0) credit(l, diff);
+}
+
+function save(){
+  storage.set('bsn_demo_learners', JSON.stringify(learners));
+  storage.set('bsn_demo_bookings', JSON.stringify(bookings));
+  render();
+  window.dispatchEvent(new CustomEvent('bsn:save'));
+}
+window.bsnGetLocalData = () => ({ learners: readList('bsn_demo_learners'), bookings: readList('bsn_demo_bookings') });
+window.bsnLoadData = data => {
+  learners = Array.isArray(data.learners) ? data.learners : [];
+  bookings = Array.isArray(data.bookings) ? data.bookings : [];
+  storage.set('bsn_demo_learners', JSON.stringify(learners));
+  storage.set('bsn_demo_bookings', JSON.stringify(bookings));
+  render();
+};
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render(){
+  const end = new Date(weekStart); end.setDate(end.getDate()+6);
+  $('#weekLabel').textContent = weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const days = [];
+  for (let i=0;i<7;i++){ const d = new Date(weekStart); d.setDate(d.getDate()+i); days.push(d); }
+  const daysToShow = dayView ? days.filter(d => iso(d) === iso(today)) : days;
+  const displayDays = dayView && daysToShow.length === 0 ? [new Date(today)] : daysToShow;
+
+  $('#calendar').classList.toggle('day-view', dayView);
+  $('#viewToggle').textContent = dayView ? 'Week view' : 'Day view';
+
+  const conflictIds = new Set();
+  for (let i=0;i<bookings.length;i++){
+    const a = bookings[i];
+    if (isCancelled(a)) continue;
+    const aS = toMinutes(a.start), aE = aS + Number(a.duration||0)*60;
+    for (let j=i+1;j<bookings.length;j++){
+      const b = bookings[j];
+      if (b.date !== a.date || isCancelled(b)) continue;
+      const bS = toMinutes(b.start), bE = bS + Number(b.duration||0)*60;
+      if (aS < bE && bS < aE){ conflictIds.add(a.id); conflictIds.add(b.id); }
+    }
+  }
+
+  $('#calendar').innerHTML = displayDays.map(d => {
+    const key = iso(d);
+    const items = bookings.filter(b => b.date === key).sort((a,b)=>a.start.localeCompare(b.start));
+    return `<div class="day ${key===iso(today)?'today':''}">
+      <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
+      ${items.length ? items.map(b => renderBookingCard(b, conflictIds)).join('') : '<div class="empty">No bookings</div>'}
+    </div>`;
+  }).join('');
+
+  $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
+  $('#statLearners').textContent = learners.length;
+  $('#statCompleted').textContent = bookings.filter(b => b.status === 'completed').length;
+  $('#statUnpaid').textContent = learners.filter(l => Number(l.credits||0) < 0).length;
+
+  const now = new Date();
+  const monthPrefix = iso(now).slice(0,7);
+  const monthBookings = bookings.filter(b => (b.date||'').startsWith(monthPrefix));
+  const hoursMonth = monthBookings.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
+  const testsMonth = monthBookings.filter(b => b.type === 'test').length;
+  let revenue = 0;
+  learners.forEach(l => (l.transactions||[]).forEach(t => { if ((t.date||'').startsWith(monthPrefix)) revenue += Number(t.amount||0); }));
+  $('#dashHoursMonth').textContent = hoursMonth.toFixed(1).replace(/\.0$/,'') + 'h';
+  $('#dashRevenueMonth').textContent = '£' + revenue.toFixed(2);
+  $('#dashTestsMonth').textContent = testsMonth;
+
+  const search = ($('#learnerSearch')?.value || '').toLowerCase().trim();
+  const filteredLearners = search
+    ? learners.filter(l => (l.name+' '+(l.phone||'')+' '+(l.email||'')+' '+(l.postcode||'')+' '+(l.address||'')).toLowerCase().includes(search))
+    : learners;
+
+  $('#learnersTable').innerHTML = filteredLearners.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody>${filteredLearners.map(l=>`
+    <tr>
+      <td><button type="button" class="learner-name-link" onclick="openLearnerHistory('${l.id}')" title="View lesson history for ${esc(l.name)}">${esc(l.name)}</button></td>
+      <td>${esc(l.phone||'—')}<br>${esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td>
+      <td class="credit ${Number(l.credits)<0?'negative':'credit-positive'}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</td>
+      <td><div class="row-actions"><button class="secondary" onclick="openCreditModal('${l.id}')">Add credits / payment</button><button class="secondary" onclick="editLearner('${l.id}')">Edit</button><button class="secondary" onclick="deleteLearner('${l.id}')">Delete</button></div></td>
+    </tr>`).join('')}</tbody></table></div>` : (learners.length ? '<div class="empty">No learners match your search.</div>' : '<div class="empty">No learners yet. Add your first learner to get started.</div>');
+
+  $('#learnerSelect').innerHTML = '<option value="">Choose a learner</option>' + learners.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+}
+
+function renderBookingCard(b, conflictIds){
+  const l = learner(b.learnerId);
+  const unpaid = !!l && Number(l.credits) < 0;
+  const conflict = conflictIds.has(b.id) ? 'conflict' : '';
+  let cls = '';
+  if (b.status === 'completed') cls = 'done';
+  else if (isCancelled(b)) cls = 'cancelled';
+  else if (b.type === 'test') cls = 'test';
+  if (unpaid) cls = 'unpaid';
+  const balance = unpaid ? roundHalf(l.credits).toFixed(1).replace(/\.0$/,'') : '';
+  const statusPill = b.status === 'completed' ? '<span class="pill done">Completed</span>'
+    : b.status === 'cancelled-charged' ? '<span class="pill cancelled">Cancelled</span><span class="pill charged">Charged</span>'
+    : b.status === 'cancelled-free' ? '<span class="pill cancelled">Cancelled · not charged</span>'
+    : b.status === 'noshow' ? '<span class="pill cancelled">No-show · not charged</span>' : '';
+  const reasonBlock = (isCancelled(b) && b.cancelReason)
+    ? `<div class="reason">↳ ${esc(b.cancelReason.length > 90 ? b.cancelReason.slice(0, 90) + '…' : b.cancelReason)}</div>`
+    : '';
+  const buttons = b.status === 'booked'
+    ? `<button class="secondary" onclick="editBooking('${b.id}')">Edit</button>
+       <button class="secondary" onclick="completeBooking('${b.id}')">Complete</button>
+       <button class="secondary" onclick="openReflection('${b.id}')">Reflection</button>
+       <button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button>`
+    : `<button class="secondary" onclick="editBooking('${b.id}')">Edit</button>
+       <button class="secondary" onclick="reopenBooking('${b.id}')">Reopen</button>
+       <button class="secondary" onclick="openReflection('${b.id}')">Reflection</button>
+       <button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button>`;
+  return `<div class="booking ${cls} ${conflict}">
+    <b>${esc(b.start)} · <button type="button" class="learner-name-link" onclick="openLearnerHistory('${b.learnerId}')">${esc(l?.name||'Unknown learner')}</button></b>
+    <div class="meta">${b.duration}h ${b.type==='test'?'· Test':'· Lesson'}${b.testTime?' · DVSA '+esc(b.testTime):''}${b.pickupLocation?' · '+esc(b.pickupLocation):''}</div>
+    ${l && (l.address||l.postcode) ? `<div class="meta"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving" target="_blank" rel="noopener">Navigate · ${esc(l.postcode||l.address)}</a></div>` : ''}
+    ${unpaid ? `<span class="pill unpaid">UNPAID · ${balance}h</span>` : ''}
+    ${statusPill}
+    ${reasonBlock}
+    <div class="row-actions">${buttons}</div>
+    ${(b.instructorReflection||b.learnerReflection) ? '<div class="reflection-status">✓ Reflection saved</div>' : ''}
+  </div>`;
+}
+
 function openLearnerHistory(id){
-  const l=learner(id);if(!l)return;
-  const history=bookings.filter(b=>b.learnerId===id).slice().sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));
-  const completed=history.filter(b=>b.completed).length;
-  const totalHours=history.filter(b=>b.completed).reduce((sum,b)=>sum+Number(b.duration||0),0);
-  $('#learnerHistoryTitle').textContent='Lesson history · '+l.name;
-  $('#learnerHistorySummary').innerHTML=`<div class="history-stat"><small>Contact and home address</small><strong style="font-size:13px">${esc(l.phone||'No phone')}<br>${esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>`+`<div class="history-stat"><small>Current credit balance</small><strong class="${Number(l.credits)<0?'credit negative':''}">${Number(l.credits||0).toFixed(1).replace(/\.0$/,'')}h</strong></div><div class="history-stat"><small>Completed lessons</small><strong>${completed}</strong></div><div class="history-stat"><small>Hours completed</small><strong>${totalHours.toFixed(1).replace(/\.0$/,'')}h</strong></div>`;
+  const l = learner(id); if (!l) return;
+  activeHistoryLearnerId = id;
+  const history = bookings.filter(b => b.learnerId === id).slice().sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));
+  const completed = history.filter(b => b.status === 'completed').length;
+  const totalHours = history.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
+  $('#learnerHistoryTitle').textContent = 'Lesson history · ' + l.name;
+  $('#learnerHistorySummary').innerHTML =
+    `<div class="history-stat"><small>Contact and home address</small><strong style="font-size:13px">${esc(l.phone||'No phone')}<br>${esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>` +
+    `<div class="history-stat"><small>Current credit balance</small><strong class="${Number(l.credits)<0?'credit negative':''}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</strong></div>` +
+    `<div class="history-stat"><small>Completed lessons</small><strong>${completed}</strong></div>` +
+    `<div class="history-stat"><small>Hours completed</small><strong>${totalHours.toFixed(1).replace(/\.0$/,'')}h</strong></div>`;
+
   renderLearnerProgress(l);
-  $('#learnerLessonHistory').innerHTML=history.length?`<div class="lesson-history-list">${history.map(b=>`<button type="button" class="lesson-history-card" onclick="openLessonDetails('${b.id}')"><span class="lesson-history-main"><strong>${esc(b.date||'Date not set')} · ${esc(b.start||'Time not set')}</strong><span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)} hour${Number(b.duration||0)===1?'':'s'} · ${b.completed?'Completed':'Booked'}${b.testTime?' · DVSA test '+esc(b.testTime):''}</span></span><span class="history-arrow">›</span></button>`).join('')}</div>`:'<div class="empty">No lessons recorded for this learner yet.</div>';
-  const payments=Array.isArray(l.transactions)?l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')):[];
-  $('#learnerPaymentHistory').innerHTML=payments.length?`<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits added</th><th>Amount received</th><th>Note</th></tr></thead><tbody>${payments.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No credit or payment entries recorded yet.</div>';
-  activeProgressLearnerId=id;
+  renderLearnerCancellations(l, history);
+  $('#learnerLessonHistory').innerHTML = history.length ? `<div class="lesson-history-list">${history.map(b => `
+    <button type="button" class="lesson-history-card" onclick="openLessonDetails('${b.id}')">
+      <span class="lesson-history-main">
+        <strong>${esc(b.date||'Date not set')} · ${esc(b.start||'Time not set')}</strong>
+        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)} hour${Number(b.duration||0)===1?'':'s'} · ${statusLabel(b)}${b.testTime?' · DVSA test '+esc(b.testTime):''}</span>
+      </span>
+      <span class="history-arrow">›</span>
+    </button>`).join('')}</div>` : '<div class="empty">No lessons recorded for this learner yet.</div>';
+  renderTransactions(l);
   show('learnerHistoryModal');
 }
 
-let activeLessonDetailsId=null;
+function renderLearnerCancellations(l, history){
+  const cancels = history.filter(b => isCancelled(b));
+  const container = $('#learnerCancellations');
+  if (!cancels.length){
+    container.innerHTML = '<div class="empty">No cancellations or no-shows recorded for this learner.</div>';
+    return;
+  }
+  // Summary banner
+  const chargedCount = cancels.filter(b => b.status === 'cancelled-charged').length;
+  const freeCount = cancels.filter(b => b.status === 'cancelled-free' || b.status === 'noshow').length;
+  const summary = `<div class="helper" style="margin-bottom:8px">${cancels.length} cancellation${cancels.length===1?'':'s'} recorded · ${chargedCount} charged · ${freeCount} not charged</div>`;
+  const items = cancels.map(b => `
+    <div class="cancel-history-item">
+      <div class="cancel-history-head">
+        <span>${esc(b.date||'—')} at ${esc(b.start||'—')} · ${b.duration}h</span>
+        <span>${statusLabel(b)}</span>
+      </div>
+      <div class="cancel-history-reason ${b.cancelReason ? '' : 'empty'}">${b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>
+    </div>
+  `).join('');
+  container.innerHTML = summary + `<div class="cancel-history-list">${items}</div>`;
+}
+
+function renderTransactions(l){
+  const payments = Array.isArray(l.transactions) ? l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
+  $('#learnerPaymentHistory').innerHTML = payments.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits added</th><th>Amount received</th><th>Note</th><th></th></tr></thead><tbody>${payments.map(t=>`
+    <tr>
+      <td>${esc(t.date||'')}</td>
+      <td>${Number(t.hours||0)}h</td>
+      <td>£${Number(t.amount||0).toFixed(2)}</td>
+      <td>${esc(t.note||'—')}</td>
+      <td><button class="secondary danger" onclick="deleteTransaction('${l.id}','${t.id}')" title="Delete this entry">✕</button></td>
+    </tr>`).join('')}</tbody></table></div>` : '<div class="empty">No credit or payment entries recorded yet.</div>';
+}
+
+function deleteTransaction(learnerId, txnId){
+  const l = learner(learnerId); if (!l) return;
+  const t = (l.transactions||[]).find(x=>x.id===txnId); if (!t) return;
+  if (!confirm(`Delete this entry?\n\n${t.date} · ${Number(t.hours||0)}h · £${Number(t.amount||0).toFixed(2)}\n${t.note||''}\n\nThe ${Number(t.hours||0)}h will be removed from the learner's credit balance.`)) return;
+  l.transactions = l.transactions.filter(x=>x.id!==txnId);
+  credit(l, -Number(t.hours||0));
+  save();
+  if (activeHistoryLearnerId === learnerId) openLearnerHistory(learnerId);
+}
+
 function openLessonDetails(id){
-  const b=bookings.find(x=>x.id===id);if(!b)return;
-  activeLessonDetailsId=id;
-  const l=learner(b.learnerId);
-  $('#lessonDetailsTitle').textContent=(l?.name||'Learner')+' · Lesson details';
-  $('#lessonDetailsMeta').innerHTML=`<div class="lesson-detail-stat"><small>Date</small><strong>${esc(b.date||'—')}</strong></div><div class="lesson-detail-stat"><small>Start time</small><strong>${esc(b.start||'—')}${b.testTime?' · Test '+esc(b.testTime):''}</strong></div><div class="lesson-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)} hour${Number(b.duration||0)===1?'':'s'}</strong></div><div class="lesson-detail-stat"><small>Lesson type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div><div class="lesson-detail-stat"><small>Status</small><strong>${b.completed?'Completed':'Booked'}</strong></div><div class="lesson-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>`;
-  const fill=(selector,value,empty)=>{const el=$(selector);el.textContent=value||empty;el.classList.toggle('empty-reflection',!value)};
-  fill('#lessonDetailsNotes',b.notes,'No additional lesson notes recorded.');
-  fill('#lessonDetailsInstructorReflection',b.instructorReflection,'No instructor reflection recorded for this lesson.');
-  fill('#lessonDetailsLearnerReflection',b.learnerReflection,'No learner reflection recorded for this lesson.');
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  activeLessonDetailsId = id;
+  const l = learner(b.learnerId);
+  $('#lessonDetailsTitle').textContent = (l?.name||'Learner') + ' · Lesson details';
+  $('#lessonDetailsMeta').innerHTML = `
+    <div class="lesson-detail-stat"><small>Date</small><strong>${esc(b.date||'—')}</strong></div>
+    <div class="lesson-detail-stat"><small>Start time</small><strong>${esc(b.start||'—')}${b.testTime?' · Test '+esc(b.testTime):''}</strong></div>
+    <div class="lesson-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)} hour${Number(b.duration||0)===1?'':'s'}</strong></div>
+    <div class="lesson-detail-stat"><small>Lesson type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
+    <div class="lesson-detail-stat"><small>Status</small><strong>${statusLabel(b)}</strong></div>
+    <div class="lesson-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>`;
+  // Cancellation reason block
+  const cancelBlock = $('#lessonDetailsCancelBlock');
+  if (isCancelled(b)){
+    cancelBlock.innerHTML = `<h2>Cancellation reason</h2><div class="cancel-reason-display ${b.cancelReason?'':'empty-reflection'}">${b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>`;
+  } else {
+    cancelBlock.innerHTML = '';
+  }
+  const fill = (sel,val,empty) => { const el=$(sel); el.textContent = val || empty; el.classList.toggle('empty-reflection', !val); };
+  fill('#lessonDetailsNotes', b.notes, 'No additional lesson notes recorded.');
+  fill('#lessonDetailsInstructorReflection', b.instructorReflection, 'No instructor reflection recorded for this lesson.');
+  fill('#lessonDetailsLearnerReflection', b.learnerReflection, 'No learner reflection recorded for this lesson.');
   show('lessonDetailsModal');
 }
-$('#editLessonReflectionBtn').addEventListener('click',()=>{if(!activeLessonDetailsId)return;hide('lessonDetailsModal');openReflection(activeLessonDetailsId)});
 
 function renderLearnerProgress(l){
-  const progress=l.progress||{};
-  const assessed=dvsaSkills.filter(skill=>progress[skill]&&progress[skill].level&&progress[skill].level!=='Not assessed');
-  const ready=dvsaSkills.filter(skill=>progress[skill]?.level==='Test standard').length;
-  const needs=dvsaSkills.filter(skill=>progress[skill]?.level==='Needs practice').length;
-  $('#learnerProgressSummary').innerHTML=`<div style="margin-top:9px"><b>${assessed.length} of ${dvsaSkills.length}</b> areas assessed · <b>${ready}</b> marked test standard${needs?` · <b style="color:#b42318">${needs}</b> need practice`:''}</div>`+(assessed.length?dvsaSkills.filter(skill=>progress[skill]?.level&&progress[skill].level!=='Not assessed').map(skill=>`<span class="progress-tag ${progress[skill].level==='Test standard'?'good':progress[skill].level==='Needs practice'?'work':''}">${esc(skill)}: ${esc(progress[skill].level)}</span>`).join(''):'<div class="helper">No skills assessed yet. Select Update progress to get started.</div>');
-}
-function openProgressEditor(){
-  const l=learner(activeProgressLearnerId);if(!l)return;
-  $('#progressTitle').textContent='DVSA skills progress · '+l.name;
-  const progress=l.progress||{};
-  $('#progressFields').innerHTML=dvsaSkills.map((skill,i)=>{const item=progress[skill]||{};return `<div class="progress-item"><label for="progressLevel${i}">${esc(skill)}</label><select id="progressLevel${i}">${progressLevels.map(level=>`<option value="${esc(level)}" ${((item.level||'Not assessed')===level)?'selected':''}>${esc(level)}</option>`).join('')}</select><textarea id="progressNote${i}" rows="2" placeholder="Optional note / next step">${esc(item.note||'')}</textarea></div>`}).join('');
-  show('progressModal');
-}
-function saveLearnerProgress(){
-  const l=learner(activeProgressLearnerId);if(!l)return;
-  const progress={};dvsaSkills.forEach((skill,i)=>{const level=$('#progressLevel'+i).value,note=$('#progressNote'+i).value.trim();if(level!=='Not assessed'||note)progress[skill]={level,note}});
-  l.progress=progress;save();hide('progressModal');openLearnerHistory(l.id);
+  const progress = l.progress || {};
+  const assessed = dvsaSkills.filter(s => progress[s] && progress[s].level && progress[s].level !== 'Not assessed');
+  const ready = dvsaSkills.filter(s => progress[s]?.level === 'Test standard').length;
+  const needs = dvsaSkills.filter(s => progress[s]?.level === 'Needs practice').length;
+  $('#learnerProgressSummary').innerHTML =
+    `<div style="margin-top:9px"><b>${assessed.length} of ${dvsaSkills.length}</b> areas assessed · <b>${ready}</b> marked test standard${needs?` · <b style="color:#b42318">${needs}</b> need practice`:''}</div>` +
+    (assessed.length ? dvsaSkills.filter(s=>progress[s]?.level && progress[s].level!=='Not assessed').map(s=>`<span class="progress-tag ${progress[s].level==='Test standard'?'good':progress[s].level==='Needs practice'?'work':''}">${esc(s)}: ${esc(progress[s].level)}</span>`).join('') : '<div class="helper">No skills assessed yet. Select Update progress to get started.</div>');
 }
 
-function show(id){$('#'+id).classList.remove('hidden')}function hide(id){$('#'+id).classList.add('hidden')}
-function newBooking(){if(!learners.length){alert('Please add a learner first.');return}$('#bookingForm').reset();$('#bookingId').value='';$('#bookingTitle').textContent='Add booking';$('#bookingDate').value=iso(today);$('#testTimeField').classList.add('hidden');show('bookingModal')}
-function editBooking(id){let b=bookings.find(x=>x.id===id);if(!b)return;$('#bookingForm').reset();$('#bookingId').value=b.id;$('#bookingTitle').textContent='Edit booking';$('#learnerSelect').value=b.learnerId;$('#bookingType').value=b.type;$('#bookingDate').value=b.date;$('#startTime').value=b.start;$('#duration').value=String(b.duration);$('#testTime').value=b.testTime||'';$('#bookingNotes').value=b.notes||'';$('#pickupLocation').value=b.pickupLocation||'';$('#testTimeField').classList.toggle('hidden',b.type!=='test');show('bookingModal')}
-function toggleDone(id){let b=bookings.find(x=>x.id===id);if(!b)return;b.completed=!b.completed;let l=learner(b.learnerId);if(l){l.credits=Math.round((Number(l.credits||0)+(b.completed?-Number(b.duration):Number(b.duration)))*2)/2}save()}
-function addLearner(){ $('#learnerForm').reset();$('#learnerId').value='';$('#learnerTitle').textContent='Add learner';$('#learnerCredits').value='0';show('learnerModal')}
-function editLearner(id){let l=learner(id);if(!l)return;$('#learnerId').value=id;$('#learnerTitle').textContent='Edit learner';$('#learnerName').value=l.name;$('#learnerPhone').value=l.phone||'';$('#learnerEmail').value=l.email||'';$('#learnerAddress').value=l.address||'';$('#learnerPostcode').value=l.postcode||'';$('#learnerCredits').value=l.credits;show('learnerModal')}
+function show(id){ $('#'+id).classList.remove('hidden'); }
+function hide(id){ $('#'+id).classList.add('hidden'); }
+
+/* ---- Booking form ---- */
+function syncBookingTypeFields(){
+  const isTest = $('#bookingType').value === 'test';
+  $('#testTimeField').classList.toggle('hidden', !isTest);
+}
+function syncBookingStatusFields(){
+  const s = $('#bookingStatus').value;
+  $('#cancelOptions').classList.toggle('hidden', s !== 'cancelled');
+  $('#noshowReasonField').classList.toggle('hidden', s !== 'noshow');
+}
+$('#bookingType').addEventListener('change', syncBookingTypeFields);
+$('#bookingStatus').addEventListener('change', syncBookingStatusFields);
+
+function newBooking(){
+  if (!learners.length){ alert('Please add a learner first.'); return; }
+  $('#bookingForm').reset();
+  $('#bookingId').value = '';
+  $('#bookingTitle').textContent = 'Add booking';
+  $('#bookingDate').value = iso(today);
+  $('#bookingStatus').value = 'booked';
+  $('#testTimeField').classList.add('hidden');
+  $('#cancelOptions').classList.add('hidden');
+  $('#noshowReasonField').classList.add('hidden');
+  $('#cancelReason').value = '';
+  $('#noshowReason').value = '';
+  show('bookingModal');
+}
+function editBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  $('#bookingForm').reset();
+  $('#bookingId').value = b.id;
+  $('#bookingTitle').textContent = 'Edit booking';
+  $('#learnerSelect').value = b.learnerId;
+  $('#bookingType').value = b.type;
+  $('#bookingDate').value = b.date;
+  $('#startTime').value = b.start;
+  $('#duration').value = String(b.duration);
+  $('#testTime').value = b.testTime || '';
+  $('#bookingNotes').value = b.notes || '';
+  $('#pickupLocation').value = b.pickupLocation || '';
+  const isCancelStatus = b.status === 'cancelled-charged' || b.status === 'cancelled-free';
+  $('#bookingStatus').value = isCancelStatus ? 'cancelled' : (b.status || 'booked');
+  document.querySelector(`input[name="chargeOnCancel"][value="${b.status==='cancelled-charged'?'charge':'free'}"]`).checked = true;
+  $('#cancelReason').value = isCancelStatus ? (b.cancelReason || '') : '';
+  $('#noshowReason').value = (b.status === 'noshow') ? (b.cancelReason || '') : '';
+  $('#testTimeField').classList.toggle('hidden', b.type !== 'test');
+  $('#cancelOptions').classList.toggle('hidden', $('#bookingStatus').value !== 'cancelled');
+  $('#noshowReasonField').classList.toggle('hidden', $('#bookingStatus').value !== 'noshow');
+  show('bookingModal');
+}
+
+function completeBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  applyCreditEffect(b, {...b, status:'completed'});
+  b.status = 'completed';
+  save();
+}
+function reopenBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  applyCreditEffect(b, {...b, status:'booked'});
+  b.status = 'booked';
+  save();
+}
 
 function deleteBooking(id){
-  const b=bookings.find(x=>x.id===id);if(!b)return;
-  const l=learner(b.learnerId);const label=(l?.name||'this learner')+' · '+b.date+' at '+b.start;
-  if(!confirm('Delete this booking?\n\n'+label+'\n\nThis cannot be undone.'))return;
-  // If a completed booking is deleted, restore the lesson credits previously deducted.
-  if(b.completed&&l){l.credits=Math.round((Number(l.credits||0)+Number(b.duration||0))*2)/2}
-  bookings=bookings.filter(x=>x.id!==id);save();
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  const l = learner(b.learnerId);
+  const label = (l?.name||'this learner') + ' · ' + b.date + ' at ' + b.start;
+  if (!confirm(`Delete this booking?\n\n${label}\n\n${isCharged(b)?'Credits previously deducted will be restored. ':''}This cannot be undone.`)) return;
+  applyCreditEffect(b, null);
+  bookings = bookings.filter(x=>x.id!==id);
+  save();
 }
 function deleteLearner(id){
-  const l=learner(id);if(!l)return;
-  const linked=bookings.filter(b=>b.learnerId===id);const completed=linked.filter(b=>b.completed).length;
-  const message='Delete learner '+l.name+'?\n\n'+linked.length+' linked booking(s) will also be deleted'+(completed?' (including '+completed+' completed booking(s))':'')+'.\n\nThis cannot be undone.';
-  if(!confirm(message))return;
-  learners=learners.filter(x=>x.id!==id);bookings=bookings.filter(b=>b.learnerId!==id);save();
+  const l = learner(id); if (!l) return;
+  const linked = bookings.filter(b => b.learnerId === id);
+  const message = `Delete learner ${l.name}?\n\n${linked.length} linked booking(s) will also be deleted.\n\nThis cannot be undone.`;
+  if (!confirm(message)) return;
+  learners = learners.filter(x=>x.id!==id);
+  bookings = bookings.filter(b => b.learnerId !== id);
+  save();
 }
-let activeReflectionBookingId=null;
+
+/* ---- Reflection ---- */
 function openReflection(id){
-  const b=bookings.find(x=>x.id===id);if(!b)return;
-  activeReflectionBookingId=id;
-  const l=learner(b.learnerId);
-  $('#reflectionTitle').textContent='Reflection · '+(l?.name||'Learner')+' · '+b.date;
-  $('#instructorReflection').value=b.instructorReflection||'';
-  $('#learnerReflection').value=b.learnerReflection||'';
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  activeReflectionBookingId = id;
+  const l = learner(b.learnerId);
+  $('#reflectionTitle').textContent = 'Reflection · ' + (l?.name||'Learner') + ' · ' + b.date;
+  $('#instructorReflection').value = b.instructorReflection || '';
+  $('#learnerReflection').value = b.learnerReflection || '';
   show('reflectionModal');
 }
 function saveReflection(){
-  const b=bookings.find(x=>x.id===activeReflectionBookingId);if(!b)return;
-  b.instructorReflection=$('#instructorReflection').value.trim();
-  b.learnerReflection=$('#learnerReflection').value.trim();
-  save();hide('reflectionModal');
-  if(activeLessonDetailsId===b.id)openLessonDetails(b.id);
+  const b = bookings.find(x=>x.id===activeReflectionBookingId); if (!b) return;
+  b.instructorReflection = $('#instructorReflection').value.trim();
+  b.learnerReflection = $('#learnerReflection').value.trim();
+  save(); hide('reflectionModal');
+  if (activeLessonDetailsId === b.id) openLessonDetails(b.id);
 }
-$('#saveReflectionBtn').addEventListener('click',saveReflection);
-let activeCreditLearnerId=null;
+
+/* ---- Credit modal ---- */
 function openCreditModal(id){
-  const l=learner(id);if(!l)return;activeCreditLearnerId=id;
-  $('#creditLearnerLabel').textContent='Learner: '+l.name+' · Current balance: '+Number(l.credits||0)+'h';
-  $('#creditHours').value='0';$('#paymentAmount').value='0';$('#creditNote').value='';
-  renderCreditHistory(l);show('creditModal');
+  const l = learner(id); if (!l) return;
+  activeCreditLearnerId = id;
+  $('#creditLearnerLabel').textContent = 'Learner: ' + l.name + ' · Current balance: ' + roundHalf(l.credits) + 'h';
+  $('#creditHours').value = '0';
+  $('#paymentAmount').value = '0';
+  $('#creditNote').value = '';
+  renderCreditHistory(l);
+  show('creditModal');
 }
 function renderCreditHistory(l){
-  const entries=Array.isArray(l.transactions)?l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')):[];
-  $('#creditHistory').innerHTML=entries.length?`<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits added</th><th>Paid</th><th>Note</th></tr></thead><tbody>${entries.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No credit or payment entries recorded yet.</div>';
+  const entries = Array.isArray(l.transactions) ? l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
+  $('#creditHistory').innerHTML = entries.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits added</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody>${entries.map(t=>`
+    <tr>
+      <td>${esc(t.date||'')}</td>
+      <td>${Number(t.hours||0)}h</td>
+      <td>£${Number(t.amount||0).toFixed(2)}</td>
+      <td>${esc(t.note||'—')}</td>
+      <td><button class="secondary danger" onclick="deleteTransaction('${l.id}','${t.id}')" title="Delete this entry">✕</button></td>
+    </tr>`).join('')}</tbody></table></div>` : '<div class="empty">No credit or payment entries recorded yet.</div>';
 }
 function saveCreditEntry(){
-  const l=learner(activeCreditLearnerId);if(!l)return;
-  const hoursRaw=$('#creditHours').value,amountRaw=$('#paymentAmount').value;
-  const hours=Number(hoursRaw),amount=Number(amountRaw);
-  if(hoursRaw===''||!Number.isFinite(hours)||hours<0||amountRaw===''||!Number.isFinite(amount)||amount<0){alert('Enter valid non-negative amounts for credits and payment.');return}
-  if(hours===0&&amount===0){alert('Enter credits to add or an amount received.');return}
-  const entry={id:makeId(),date:iso(new Date()),createdAt:new Date().toISOString(),hours,amount,note:$('#creditNote').value.trim()};
-  if(!Array.isArray(l.transactions))l.transactions=[];
-  l.transactions.push(entry);l.credits=Math.round((Number(l.credits||0)+hours)*2)/2;
-  save();$('#creditLearnerLabel').textContent='Learner: '+l.name+' · Current balance: '+Number(l.credits||0)+'h';
-  $('#creditHours').value='0';$('#paymentAmount').value='0';$('#creditNote').value='';renderCreditHistory(l);
+  const l = learner(activeCreditLearnerId); if (!l) return;
+  const hoursRaw = $('#creditHours').value, amountRaw = $('#paymentAmount').value;
+  const hours = Number(hoursRaw), amount = Number(amountRaw);
+  if (hoursRaw==='' || !Number.isFinite(hours) || hours<0 || amountRaw==='' || !Number.isFinite(amount) || amount<0){
+    alert('Enter valid non-negative amounts for credits and payment.'); return;
+  }
+  if (hours === 0 && amount === 0){ alert('Enter credits to add or an amount received.'); return; }
+  const entry = { id: makeId(), date: iso(new Date()), createdAt: new Date().toISOString(), hours, amount, note: $('#creditNote').value.trim() };
+  if (!Array.isArray(l.transactions)) l.transactions = [];
+  l.transactions.push(entry);
+  credit(l, hours);
+  save();
+  $('#creditLearnerLabel').textContent = 'Learner: ' + l.name + ' · Current balance: ' + roundHalf(l.credits) + 'h';
+  $('#creditHours').value = '0';
+  $('#paymentAmount').value = '0';
+  $('#creditNote').value = '';
+  renderCreditHistory(l);
 }
-$('#saveCreditBtn').addEventListener('click',saveCreditEntry);
-function adjustCredits(id){let l=learner(id);if(!l)return;let v=prompt(`Current balance: ${l.credits} hours. Enter the new total credit balance:`);if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<0){alert('Enter a valid non-negative number.');return}l.credits=n;save()}
-$('#bookingType').addEventListener('change',()=>$('#testTimeField').classList.toggle('hidden',$('#bookingType').value!=='test'));
+
+/* ---- Progress ---- */
+function openProgressEditor(){
+  const l = learner(activeProgressLearnerId); if (!l) return;
+  $('#progressTitle').textContent = 'DVSA skills progress · ' + l.name;
+  const progress = l.progress || {};
+  $('#progressFields').innerHTML = dvsaSkills.map((skill,i)=>{
+    const item = progress[skill] || {};
+    return `<div class="progress-item">
+      <label for="progressLevel${i}">${esc(skill)}</label>
+      <select id="progressLevel${i}">${progressLevels.map(level=>`<option value="${esc(level)}" ${((item.level||'Not assessed')===level)?'selected':''}>${esc(level)}</option>`).join('')}</select>
+      <textarea id="progressNote${i}" rows="2" placeholder="Optional note / next step">${esc(item.note||'')}</textarea>
+    </div>`;
+  }).join('');
+  show('progressModal');
+}
+function saveLearnerProgress(){
+  const l = learner(activeProgressLearnerId); if (!l) return;
+  const progress = {};
+  dvsaSkills.forEach((skill,i)=>{
+    const level = $('#progressLevel'+i).value;
+    const note = $('#progressNote'+i).value.trim();
+    if (level !== 'Not assessed' || note) progress[skill] = { level, note };
+  });
+  l.progress = progress;
+  save();
+  hide('progressModal');
+  openLearnerHistory(l.id);
+}
+
+/* ---- Booking save ---- */
 function saveBooking(){
-  const id=$('#bookingId').value;const old=bookings.find(b=>b.id===id);
-  const b={id:id||makeId(),learnerId:$('#learnerSelect').value,type:$('#bookingType').value,date:$('#bookingDate').value,start:$('#startTime').value,duration:Number($('#duration').value),testTime:$('#bookingType').value==='test'?$('#testTime').value:'',notes:$('#bookingNotes').value,pickupLocation:$('#pickupLocation').value.trim(),completed:old?.completed||false};
-  if(!b.learnerId){alert('Please choose a learner.');return}
-  if(!b.date || !b.start){alert('Please enter the date and lesson start time.');return}
-  if(!Number.isFinite(b.duration)||b.duration<0.5){alert('Please enter a valid booking duration of at least 0.5 hours.');return}
-  if(b.type==='test'&&!b.testTime){alert('Please enter the actual DVSA test time.');return}
-  const toMinutes=t=>{const parts=t.split(':').map(Number);return parts[0]*60+parts[1]};
-  const start=toMinutes(b.start),end=start+b.duration*60;
-  const clashes=bookings.filter(x=>x.id!==b.id&&x.date===b.date).filter(x=>{const xs=toMinutes(x.start),xe=xs+Number(x.duration||0)*60;return start<xe&&xs<end;});
-  if(clashes.length){const names=clashes.map(x=>(learner(x.learnerId)?.name||'Another learner')+' ('+x.start+', '+x.duration+'h)').join('\n');if(!confirm('This booking overlaps with another booking:\n\n'+names+'\n\nSave anyway?'))return}
-  if(old){Object.assign(old,b)}else{bookings.push(b)}
-  save();hide('bookingModal');
+  const id = $('#bookingId').value;
+  const old = bookings.find(b=>b.id===id);
+  const statusRaw = $('#bookingStatus').value;
+  let status = statusRaw;
+  let cancelReason = '';
+  if (statusRaw === 'cancelled'){
+    const charge = document.querySelector('input[name="chargeOnCancel"]:checked')?.value === 'charge';
+    status = charge ? 'cancelled-charged' : 'cancelled-free';
+    cancelReason = $('#cancelReason').value.trim();
+  } else if (statusRaw === 'noshow'){
+    cancelReason = $('#noshowReason').value.trim();
+  }
+  const b = {
+    id: id || makeId(),
+    learnerId: $('#learnerSelect').value,
+    type: $('#bookingType').value,
+    date: $('#bookingDate').value,
+    start: $('#startTime').value,
+    duration: Number($('#duration').value),
+    testTime: $('#bookingType').value === 'test' ? $('#testTime').value : '',
+    notes: $('#bookingNotes').value,
+    pickupLocation: $('#pickupLocation').value.trim(),
+    status,
+    cancelReason
+  };
+  if (!b.learnerId){ alert('Please choose a learner.'); return; }
+  if (!b.date || !b.start){ alert('Please enter the date and lesson start time.'); return; }
+  if (!Number.isFinite(b.duration) || b.duration < 0.5){ alert('Please enter a valid booking duration of at least 0.5 hours.'); return; }
+  if (b.type === 'test' && !b.testTime){ alert('Please enter the actual DVSA test time.'); return; }
+  if (isCancelled(b) && !cancelReason){
+    const proceed = confirm('You have not entered a cancellation reason. Save without a reason?');
+    if (!proceed) return;
+  }
+  if (status === 'booked'){
+    const start = toMinutes(b.start), end = start + b.duration*60;
+    const clashes = bookings.filter(x => x.id !== b.id && x.date === b.date && !isCancelled(x))
+      .filter(x => {
+        const xs = toMinutes(x.start), xe = xs + Number(x.duration||0)*60;
+        return start < xe && xs < end;
+      });
+    if (clashes.length){
+      const names = clashes.map(x => (learner(x.learnerId)?.name||'Another learner') + ' (' + x.start + ', ' + x.duration + 'h)').join('\n');
+      if (!confirm('This booking overlaps with another booking:\n\n' + names + '\n\nSave anyway?')) return;
+    }
+  }
+  if (old){
+    applyCreditEffect(old, b);
+    Object.assign(old, b);
+  } else {
+    bookings.push(b);
+    if (isCharged(b)) applyCreditEffect(null, b);
+  }
+  save();
+  hide('bookingModal');
 }
-$('#saveBookingBtn').addEventListener('click',saveBooking);
-$('#bookingForm').addEventListener('submit',e=>{e.preventDefault();saveBooking()});
+
+/* ---- Learner save ---- */
+function addLearner(){
+  $('#learnerForm').reset();
+  $('#learnerId').value = '';
+  $('#learnerTitle').textContent = 'Add learner';
+  $('#learnerCredits').value = '0';
+  show('learnerModal');
+}
+function editLearner(id){
+  const l = learner(id); if (!l) return;
+  $('#learnerId').value = id;
+  $('#learnerTitle').textContent = 'Edit learner';
+  $('#learnerName').value = l.name;
+  $('#learnerPhone').value = l.phone || '';
+  $('#learnerEmail').value = l.email || '';
+  $('#learnerAddress').value = l.address || '';
+  $('#learnerPostcode').value = l.postcode || '';
+  $('#learnerCredits').value = l.credits;
+  show('learnerModal');
+}
 function saveLearner(){
-  const name=$('#learnerName').value.trim();
-  const creditsValue=$('#learnerCredits').value;
-  if(!name){alert('Please enter the learner name.');$('#learnerName').focus();return}
-  if(creditsValue==='' || !Number.isFinite(Number(creditsValue)) || Number(creditsValue)<0){alert('Please enter a valid credit balance (0 or more).');$('#learnerCredits').focus();return}
-  const id=$('#learnerId').value;
-  const existing=id?learner(id):null;
-  const l={...(existing||{}),id:id||makeId(),name,phone:$('#learnerPhone').value.trim(),email:$('#learnerEmail').value.trim(),address:$('#learnerAddress').value.trim(),postcode:$('#learnerPostcode').value.trim().toUpperCase(),credits:Number(creditsValue)};
-  if(existing){Object.assign(existing,l)}else{learners.push(l)}
-  save();hide('learnerModal');
+  const name = $('#learnerName').value.trim();
+  const creditsValue = $('#learnerCredits').value;
+  if (!name){ alert('Please enter the learner name.'); $('#learnerName').focus(); return; }
+  if (creditsValue === '' || !Number.isFinite(Number(creditsValue))){ alert('Please enter a valid credit balance.'); $('#learnerCredits').focus(); return; }
+  const id = $('#learnerId').value;
+  const existing = id ? learner(id) : null;
+  const l = {
+    ...(existing || {}),
+    id: id || makeId(),
+    name,
+    phone: $('#learnerPhone').value.trim(),
+    email: $('#learnerEmail').value.trim(),
+    address: $('#learnerAddress').value.trim(),
+    postcode: $('#learnerPostcode').value.trim().toUpperCase(),
+    credits: roundHalf(creditsValue)
+  };
+  if (existing) Object.assign(existing, l); else learners.push(l);
+  save();
+  hide('learnerModal');
 }
-$('#saveLearnerBtn').addEventListener('click',saveLearner);
-$('#editProgressBtn').addEventListener('click',openProgressEditor);
-$('#saveProgressBtn').addEventListener('click',saveLearnerProgress);
-$('#learnerForm').addEventListener('submit',e=>{e.preventDefault();saveLearner()});
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('#plannerView').classList.toggle('hidden',b.dataset.tab!=='planner');$('#learnersView').classList.toggle('hidden',b.dataset.tab!=='learners')}));
-$('#addBookingBtn').onclick=newBooking;$('#addLearnerBtn').onclick=addLearner;$('#addLearnerBtn2').onclick=addLearner;
-function openLearnersTab(){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='learners'));$('#plannerView').classList.add('hidden');$('#learnersView').classList.remove('hidden');$('#learnersView').scrollIntoView({behavior:'smooth',block:'start'})}
-function openPlannerTab(){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='planner'));$('#learnersView').classList.add('hidden');$('#plannerView').classList.remove('hidden');$('#plannerView').scrollIntoView({behavior:'smooth',block:'start'})}
-function makeCardClickable(id,action){const card=$('#'+id);card.addEventListener('click',action);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}})}
-makeCardClickable('bookingsCard',openPlannerTab);
-makeCardClickable('activeLearnersCard',openLearnersTab);
-makeCardClickable('completedCard',openPlannerTab);
-makeCardClickable('unpaidLearnersCard',openLearnersTab);
+
+/* ---- Tabs & navigation ---- */
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x===b));
+  $('#plannerView').classList.toggle('hidden', b.dataset.tab !== 'planner');
+  $('#learnersView').classList.toggle('hidden', b.dataset.tab !== 'learners');
+}));
+function openLearnersTab(){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === 'learners'));
+  $('#plannerView').classList.add('hidden');
+  $('#learnersView').classList.remove('hidden');
+  $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openPlannerTab(){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === 'planner'));
+  $('#learnersView').classList.add('hidden');
+  $('#plannerView').classList.remove('hidden');
+  $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function makeCardClickable(id, action){
+  const card = $('#'+id);
+  card.addEventListener('click', action);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); action(); } });
+}
+makeCardClickable('bookingsCard', openPlannerTab);
+makeCardClickable('activeLearnersCard', openLearnersTab);
+makeCardClickable('completedCard', openPlannerTab);
+makeCardClickable('unpaidLearnersCard', openLearnersTab);
+
+/* ---- Export / Import ---- */
 function exportBackup(){
-  const payload={app:'BSN Driving School',exportedAt:new Date().toISOString(),learners,bookings};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='BSN-Driving-School-backup-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const payload = { app: 'BSN Driving School', exportedAt: new Date().toISOString(), learners, bookings };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BSN-Driving-School-backup-' + iso(new Date()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
   alert('Backup downloaded. Keep this file somewhere safe.');
 }
-$('#exportBackupBtn').addEventListener('click',exportBackup);
-$('#prevWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()-7);render()};$('#nextWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()+7);render()};$('#thisWeek').onclick=()=>{weekStart=mondayOf(today);render()};
+function importBackup(){
+  $('#importBackupFile').value = '';
+  $('#importBackupFile').click();
+}
+function handleImportFile(file){
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data.learners) || !Array.isArray(data.bookings)){
+        alert('This file does not look like a valid BSN backup.'); return;
+      }
+      if (!confirm(`Import ${data.learners.length} learners and ${data.bookings.length} bookings?\n\nThis will REPLACE your current data.`)) return;
+      learners = data.learners;
+      bookings = data.bookings;
+      save();
+      alert('Backup imported.');
+    } catch(err){
+      alert('Could not read this file: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+$('#exportBackupBtn').addEventListener('click', exportBackup);
+$('#importBackupBtn').addEventListener('click', importBackup);
+$('#importBackupFile').addEventListener('change', e => handleImportFile(e.target.files[0]));
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'learnerSearch') render();
+});
+
+function exportLearnerData(){
+  const l = learner(activeHistoryLearnerId); if (!l) return;
+  const learnerBookings = bookings.filter(b => b.learnerId === l.id);
+  const payload = { app:'BSN Driving School', exportedAt:new Date().toISOString(), learner:l, bookings:learnerBookings };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BSN-' + (l.name||'learner').replace(/\s+/g,'-') + '-' + iso(new Date()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function exportICSForBooking(){
+  const b = bookings.find(x => x.id === activeLessonDetailsId); if (!b) return;
+  const l = learner(b.learnerId);
+  const startDate = b.date.replace(/-/g,'');
+  const [hh,mm] = (b.start||'09:00').split(':');
+  const start = `${startDate}T${hh}${mm}00`;
+  const durMin = Number(b.duration||0)*60;
+  const endMs = new Date(`${b.date}T${b.start||'09:00'}:00`).getTime() + durMin*60000;
+  const e = new Date(endMs);
+  const end = `${e.getFullYear()}${String(e.getMonth()+1).padStart(2,'0')}${String(e.getDate()).padStart(2,'0')}T${String(e.getHours()).padStart(2,'0')}${String(e.getMinutes()).padStart(2,'0')}00`;
+  const dtstamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const summary = (b.type==='test'?'DVSA Driving Test':'Driving Lesson') + ' · ' + (l?.name||'Learner');
+  const location = [b.pickupLocation, l?.address, l?.postcode].filter(Boolean).join(', ');
+  const description = (b.notes||'').replace(/\n/g,'\\n');
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BSN Driving School//Instructor App//EN',
+    'BEGIN:VEVENT',
+    `UID:${b.id}@bsn-driving-school`,
+    `DTSTAMP:${dtstamp}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `SUMMARY:${summary}`,
+    location ? `LOCATION:${location}` : '',
+    description ? `DESCRIPTION:${description}` : '',
+    'END:VEVENT','END:VCALENDAR'
+  ].filter(Boolean).join('\r\n');
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (l?.name||'lesson').replace(/\s+/g,'-') + '-' + b.date + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+$('#prevWeek').onclick = () => { weekStart.setDate(weekStart.getDate()-7); render(); };
+$('#nextWeek').onclick = () => { weekStart.setDate(weekStart.getDate()+7); render(); };
+$('#thisWeek').onclick = () => { weekStart = mondayOf(today); render(); };
+$('#viewToggle').onclick = () => {
+  dayView = !dayView;
+  storage.set('bsn_day_view', dayView ? '1' : '0');
+  render();
+};
+
+$('#addBookingBtn').onclick = newBooking;
+$('#addLearnerBtn').onclick = addLearner;
+$('#addLearnerBtn2').onclick = addLearner;
+$('#saveBookingBtn').addEventListener('click', saveBooking);
+$('#saveLearnerBtn').addEventListener('click', saveLearner);
+$('#saveCreditBtn').addEventListener('click', saveCreditEntry);
+$('#saveReflectionBtn').addEventListener('click', saveReflection);
+$('#saveProgressBtn').addEventListener('click', saveLearnerProgress);
+$('#editProgressBtn').addEventListener('click', openProgressEditor);
+$('#editLessonReflectionBtn').addEventListener('click', () => {
+  if (!activeLessonDetailsId) return;
+  hide('lessonDetailsModal');
+  openReflection(activeLessonDetailsId);
+});
+$('#exportLearnerBtn').addEventListener('click', exportLearnerData);
+$('#addToCalendarBtn').addEventListener('click', exportICSForBooking);
+
+$('#bookingForm').addEventListener('submit', e => { e.preventDefault(); saveBooking(); });
+$('#learnerForm').addEventListener('submit', e => { e.preventDefault(); saveLearner(); });
+
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hide(b.dataset.close)));
+
+if (storage.get('bsn_notice_dismissed') === '1') $('#noticeBar').style.display = 'none';
+$('#dismissNotice').addEventListener('click', () => {
+  storage.set('bsn_notice_dismissed','1');
+  $('#noticeBar').style.display = 'none';
+});
+
+window.addEventListener('storage', e => {
+  if (e.key === 'bsn_demo_learners' || e.key === 'bsn_demo_bookings'){
+    learners = readList('bsn_demo_learners');
+    bookings = readList('bsn_demo_bookings');
+    render();
+  }
+});
+
+render();
 </script>
 
 <script type="module">
+/* ============================================================
+   Firebase auth + Firestore sync (module)
+   ============================================================ */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAeB5Egmmo4orJqDAu6WEYxTDXzlUsTw-E",
@@ -361,25 +1048,34 @@ const firebaseConfig = {
   messagingSenderId: "333048685802",
   appId: "1:333048685802:web:8fdb147f5301ec0f066393"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const $ = selector => document.querySelector(selector);
+
+enableIndexedDbPersistence(db).catch(err => {
+  if (err.code === 'failed-precondition') console.warn('Offline persistence: multiple tabs open.');
+  else if (err.code === 'unimplemented') console.warn('Offline persistence: browser not supported.');
+});
+
+const $ = s => document.querySelector(s);
 let currentUser = null;
 let saveQueue = Promise.resolve();
+let unsubscribeSnapshot = null;
+let ignoreNextSnapshot = false;
 const main = $('#appMain');
 const loginPanel = $('#loginPanel');
 const loginStatus = $('#loginStatus');
 const cloudStatus = $('#cloudStatus');
 
-function showLogin(message='') {
+function showLogin(message=''){
   main.style.display = 'none';
   loginPanel.style.display = 'block';
   $('#signOutBtn').style.display = 'none';
   loginStatus.textContent = message;
   cloudStatus.textContent = 'Secure instructor workspace';
 }
-function showApp() {
+function showApp(){
   loginPanel.style.display = 'none';
   main.style.display = 'block';
   $('#signOutBtn').style.display = 'inline-block';
@@ -405,30 +1101,44 @@ $('#loginForm').addEventListener('submit', async event => {
 });
 
 $('#signOutBtn').addEventListener('click', async () => {
+  if (unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
   await signOut(auth);
 });
 
-window.bsnFirebase = {
-  saveData(learners, bookings) {
-    if (!currentUser) return;
-    const target = doc(db, 'instructors', currentUser.uid, 'appData', 'main');
-    saveQueue = saveQueue.then(() => setDoc(target, {
-      learners,
-      bookings,
-      updatedAt: serverTimestamp()
-    })).then(() => {
-      if (currentUser) cloudStatus.textContent = 'Connected · all changes saved';
-    }).catch(error => {
-      console.error('Cloud save failed:', error);
-      cloudStatus.textContent = 'Save problem · check your connection';
-      alert('Your latest changes could not be saved to the cloud. Please check your internet connection and try again. Export a backup before closing the app.');
-    });
+$('#forgotPasswordLink').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const email = $('#loginEmail').value.trim();
+  if (!email){ loginStatus.textContent = 'Enter your email above, then click “Forgot password?”'; return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    loginStatus.textContent = 'Password reset email sent to ' + email;
+  } catch (error){
+    loginStatus.textContent = 'Could not send reset email: ' + (error.message || error.code);
   }
-};
+});
+
+window.addEventListener('bsn:save', () => {
+  if (!currentUser) return;
+  const data = window.bsnGetLocalData();
+  const target = doc(db, 'instructors', currentUser.uid, 'appData', 'main');
+  ignoreNextSnapshot = true;
+  saveQueue = saveQueue.then(() => setDoc(target, {
+    learners: data.learners,
+    bookings: data.bookings,
+    updatedAt: serverTimestamp()
+  })).then(() => {
+    if (currentUser) cloudStatus.textContent = 'Connected · all changes saved';
+  }).catch(error => {
+    console.error('Cloud save failed:', error);
+    cloudStatus.textContent = 'Save problem · check your connection';
+    alert('Your latest changes could not be saved to the cloud. Please check your internet connection and try again. Export a backup before closing the app.');
+  });
+});
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
-  if (!user) {
+  if (!user){
+    if (unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
     showLogin();
     return;
   }
@@ -437,14 +1147,23 @@ onAuthStateChanged(auth, async user => {
   const target = doc(db, 'instructors', user.uid, 'appData', 'main');
   try {
     const snapshot = await getDoc(target);
-    if (snapshot.exists()) {
+    if (snapshot.exists()){
       window.bsnLoadData(snapshot.data());
     } else {
-      // First sign-in: carry across any records already stored in this browser.
       const localData = window.bsnGetLocalData();
       await setDoc(target, { ...localData, updatedAt: serverTimestamp() });
       window.bsnLoadData(localData);
     }
+    if (unsubscribeSnapshot) unsubscribeSnapshot();
+    unsubscribeSnapshot = onSnapshot(target, snap => {
+      if (!snap.exists()) return;
+      if (ignoreNextSnapshot){ ignoreNextSnapshot = false; return; }
+      window.bsnLoadData(snap.data());
+      cloudStatus.textContent = 'Synced · updated from another device';
+    }, err => {
+      console.error('Snapshot error:', err);
+      cloudStatus.textContent = 'Live sync error';
+    });
     showApp();
   } catch (error) {
     console.error('Could not load Firestore data:', error);
