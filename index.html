@@ -122,18 +122,23 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
 .dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
 
-.booking{border-radius:8px;padding:8px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px;transition:transform .1s,box-shadow .12s}
-.booking:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+/* CLEAN BOOKING CARD — compact, tappable */
+.booking{border-radius:8px;padding:8px 9px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px;transition:transform .1s,box-shadow .12s;cursor:pointer;position:relative}
+.booking:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.booking:active{transform:translateY(0)}
 .booking.test{background:var(--purple-bg);border-left-color:var(--purple)}
 .booking.done{background:var(--green-bg);border-left-color:var(--green)}
 .booking.cancelled{background:#f1f2f4;border-left-color:#999;opacity:.85}
-.booking.cancelled b{text-decoration:line-through;text-decoration-color:#999}
+.booking.cancelled .booking-name{text-decoration:line-through;text-decoration-color:#999}
 .booking.conflict{outline:2px dashed var(--red);outline-offset:1px}
-.booking .reason{font-style:italic;color:#6b4f00;background:#fff8e1;padding:3px 6px;border-radius:5px;margin-top:4px;font-size:11px;line-height:1.35}
-.booking b{display:block;font-size:13px;margin-bottom:3px;color:var(--primary-dark)}
-.booking .meta{color:#536273}
-.booking button{padding:4px 7px;font-size:11px;margin-top:6px}
-.row-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.booking-time{font-weight:800;color:var(--primary-dark);font-size:14px;letter-spacing:-.2px}
+.booking-name{font-size:13px;font-weight:650;color:var(--dark);margin-top:1px;word-break:break-word}
+.booking-meta{color:var(--muted);font-size:11px;margin-top:2px}
+.booking-nav{display:inline-block;color:var(--blue);font-weight:700;text-decoration:underline;font-size:11px;margin-top:4px;padding:2px 0}
+.booking-nav:hover{color:var(--secondary)}
+.booking .status-row{margin-top:4px}
+.booking-tap-hint{position:absolute;top:6px;right:8px;color:var(--muted);font-size:14px;opacity:.4}
+.booking:hover .booking-tap-hint{opacity:.9;color:var(--primary)}
 
 .map-link{display:inline-block;color:var(--blue);font-weight:700;text-decoration:underline;padding:2px 0;font-size:11px}
 .map-link:hover{color:var(--secondary)}
@@ -164,7 +169,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .field{margin-bottom:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
 .helper{font-size:12px;color:var(--muted);margin-top:4px}
 .hidden{display:none!important}
 .empty{color:var(--muted);padding:22px;text-align:center;font-size:13px}
@@ -197,6 +202,20 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .lesson-history-main strong{display:block;color:var(--primary);font-size:14px}
 .lesson-history-meta{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .history-arrow{font-size:20px;color:var(--primary);flex-shrink:0}
+
+/* Booking Detail Modal */
+.booking-detail-dialog{width:min(680px,100%)}
+.booking-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.booking-detail-title{font-size:20px;font-weight:800;color:var(--primary-dark);margin:0}
+.booking-detail-sub{color:var(--muted);font-size:13px;margin-top:4px}
+.booking-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.booking-detail-stat{background:var(--primary-light);border:1px solid var(--line);border-radius:9px;padding:12px}
+.booking-detail-stat small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.booking-detail-stat strong{display:block;color:var(--primary-dark);font-size:15px;margin-top:3px}
+.booking-detail-notes{border:1px solid var(--line);background:#fbfcfd;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap;line-height:1.5;font-size:14px;min-height:40px}
+.booking-detail-notes.empty-notes{color:var(--muted);font-style:italic}
+.booking-detail-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px}
+.booking-detail-actions button{width:100%}
 
 .lesson-detail-dialog{width:min(760px,100%)}
 .lesson-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}
@@ -286,7 +305,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   .calendar{padding-bottom:5px}
   .grid2,.grid3{grid-template-columns:1fr}
   .history-summary{grid-template-columns:1fr 1fr}
-  .lesson-detail-meta{grid-template-columns:1fr 1fr}
+  .lesson-detail-meta,.booking-detail-meta{grid-template-columns:1fr 1fr}
   .reflection-reading{min-height:120px;max-height:38vh}
   .progress-grid{grid-template-columns:1fr}
 }
@@ -348,10 +367,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <button class="tab" data-tab="learners">👥 Learners</button>
   </div>
 
-  <!-- PLANNER -->
   <section id="plannerView" class="panel">
     <div class="calendar-head">
-      <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday</small></div>
+      <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday · tap a booking for options</small></div>
       <div class="actions">
         <button class="secondary" id="viewToggle">Day view</button>
         <button class="secondary" id="prevWeek">← Previous</button>
@@ -375,7 +393,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </div>
   </section>
 
-  <!-- OVERVIEW -->
   <section id="overviewView" class="panel hidden">
     <div class="today-strip" id="todayStrip">
       <h3>📅 Today's schedule <span class="date" id="todayDate"></span></h3>
@@ -403,7 +420,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </div>
   </section>
 
-  <!-- TESTS -->
   <section id="testsView" class="panel hidden">
     <div class="calendar-head">
       <div><h2 style="margin:0">Practical test tracker</h2><small style="color:var(--muted)">Last 12 months analytics</small></div>
@@ -414,7 +430,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="test-list" id="testList"></div>
   </section>
 
-  <!-- LEARNERS -->
   <section id="learnersView" class="panel hidden">
     <div class="calendar-head">
       <h2>Learners &amp; credit balances</h2>
@@ -433,7 +448,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <button class="secondary" onclick="newTestResult()">＋ Test</button>
 </div>
 
-<!-- Booking Modal -->
+<!-- ============== Booking Detail Modal (new) ============== -->
+<div class="modal hidden" id="bookingDetailModal"><div class="dialog booking-detail-dialog">
+  <button class="close" data-close="bookingDetailModal">✕</button>
+  <div class="booking-detail-head">
+    <div>
+      <h2 class="booking-detail-title" id="bdTitle">Booking details</h2>
+      <div class="booking-detail-sub" id="bdSub"></div>
+    </div>
+    <div id="bdStatusPills"></div>
+  </div>
+  <div class="booking-detail-meta" id="bdMeta"></div>
+  <div id="bdExtras"></div>
+  <h3 style="font-size:14px;color:var(--primary-dark);margin:14px 0 6px">Notes</h3>
+  <div class="booking-detail-notes" id="bdNotes"></div>
+  <div class="booking-detail-actions" id="bdActions"></div>
+  <div class="form-actions">
+    <button type="button" class="secondary" data-close="bookingDetailModal">Close</button>
+  </div>
+</div></div>
+
+<!-- Booking Form Modal -->
 <div class="modal hidden" id="bookingModal"><div class="dialog">
   <button class="close" data-close="bookingModal">✕</button><h2 id="bookingTitle">Add booking</h2>
   <form id="bookingForm">
@@ -451,7 +486,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <datalist id="durationOptions">
           <option value="1"></option><option value="1.5"></option><option value="2"></option><option value="2.5"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="5.5"></option>
         </datalist>
-        <div class="helper">Half-hour steps.</div>
       </div>
       <div class="field hidden" id="testTimeField"><label for="testTime">Actual DVSA test time</label><input id="testTime" type="time"></div>
     </div>
@@ -469,7 +503,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <label><input type="radio" name="chargeOnCancel" value="free"><span>Don't charge<br><span class="helper">No deduction (illness/weather etc.).</span></span></label>
       <div class="cancel-reason-field">
         <label for="cancelReason">Cancellation reason</label>
-        <textarea id="cancelReason" rows="2" placeholder="e.g. Learner ill, will rebook. Or: Late cancel with no warning."></textarea>
+        <textarea id="cancelReason" rows="2" placeholder="e.g. Learner ill, will rebook."></textarea>
       </div>
     </div>
     <div class="field hidden" id="noshowReasonField">
@@ -482,7 +516,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </form>
 </div></div>
 
-<!-- Learner Modal -->
+<!-- Learner Form Modal -->
 <div class="modal hidden" id="learnerModal"><div class="dialog">
   <button class="close" data-close="learnerModal">✕</button><h2 id="learnerTitle">Add learner</h2>
   <form id="learnerForm"><input type="hidden" id="learnerId">
@@ -517,7 +551,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
 </div></div>
 
-<!-- Lesson Details Modal -->
+<!-- Lesson Details Modal (used for history/reflections) -->
 <div class="modal hidden" id="lessonDetailsModal"><div class="dialog lesson-detail-dialog">
   <button class="close" data-close="lessonDetailsModal">✕</button><h2 id="lessonDetailsTitle">Lesson details</h2>
   <div id="lessonDetailsMeta" class="lesson-detail-meta"></div>
@@ -533,7 +567,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
 </div></div>
 
-<!-- Progress Modal -->
 <div class="modal hidden" id="progressModal"><div class="dialog" style="width:min(760px,100%)">
   <button class="close" data-close="progressModal">✕</button><h2 id="progressTitle">DVSA skills progress</h2>
   <div class="helper" style="margin-bottom:14px">Instructor tracking notes, not an official DVSA assessment.</div>
@@ -541,7 +574,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <div class="form-actions"><button type="button" class="secondary" data-close="progressModal">Cancel</button><button type="button" id="saveProgressBtn">Save progress</button></div>
 </div></div>
 
-<!-- Credit Modal -->
 <div class="modal hidden" id="creditModal"><div class="dialog">
   <button class="close" data-close="creditModal">✕</button><h2 id="creditTitle">Add credits / record payment</h2>
   <div class="helper" id="creditLearnerLabel"></div>
@@ -553,7 +585,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <h2 style="margin-bottom:8px">History</h2><div id="creditHistory"></div>
 </div></div>
 
-<!-- Reflection Modal -->
 <div class="modal hidden" id="reflectionModal"><div class="dialog">
   <button class="close" data-close="reflectionModal">✕</button><h2 id="reflectionTitle">Lesson reflection</h2>
   <div class="field"><label for="instructorReflection">My reflection (private)</label><textarea id="instructorReflection" class="reflection-entry" rows="9"></textarea></div>
@@ -561,7 +592,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <div class="form-actions"><button type="button" class="secondary" data-close="reflectionModal">Cancel</button><button type="button" id="saveReflectionBtn">Save reflections</button></div>
 </div></div>
 
-<!-- Test Result Modal -->
 <div class="modal hidden" id="testModal"><div class="dialog">
   <button class="close" data-close="testModal">✕</button><h2 id="testTitle">Record test result</h2>
   <form id="testForm">
@@ -597,13 +627,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <script>
 /* ============================================================
    BSN Driving School – core app
-   Credit accounting model (idempotent):
-     - learner.credits = sum of all transaction.hours
-                        + learner.openingCredits (initial value at creation)
-                        - sum of hours for bookings where booking has "creditApplied"
-   Each booking tracks its own creditApplied so complete/edit/reopen
-   is always safe to re-run. On load, all learners are rebalanced
-   from scratch using this formula.
+   Credit model: idempotent ledger
+     credits = openingCredits + sum(tx.hours) − sum(booking.creditApplied)
    ============================================================ */
 const $ = s => document.querySelector(s);
 const today = new Date(); today.setHours(0,0,0,0);
@@ -629,6 +654,7 @@ let activeLessonDetailsId = null;
 let activeReflectionBookingId = null;
 let activeCreditLearnerId = null;
 let activeHistoryLearnerId = null;
+let activeBookingDetailId = null;
 
 const dvsaSkills = [
   'Eyesight checks and vehicle safety','Moving off and stopping','Road positioning and lane discipline',
@@ -653,24 +679,13 @@ function statusLabel(b){
 }
 function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
 
-/* ============================================================
-   CREDIT RECONCILIATION
-   Rebuilds every learner's credit balance from first principles:
-     openingCredits  (stored once at learner creation)
-     + sum(transaction.hours)
-     - sum(booking.duration where booking.creditApplied)
-   Safe to run any time.
-   ============================================================ */
 function recomputeAllCredits(){
-  // Ensure every learner has an openingCredits value (migration)
   learners.forEach(l => {
     if (typeof l.openingCredits !== 'number'){
-      // Backwards compat: assume current balance is opening if no transactions/history exist
       const hasHistory = (l.transactions && l.transactions.length) || bookings.some(b => b.learnerId === l.id && b.creditApplied);
       l.openingCredits = hasHistory ? 0 : Number(l.credits || 0);
     }
   });
-  // Compute expected balances
   learners.forEach(l => {
     const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0), 0);
     const deducted = bookings
@@ -679,15 +694,12 @@ function recomputeAllCredits(){
     l.credits = roundHalf(Number(l.openingCredits||0) + txSum - deducted);
   });
 }
-
-/* Sets the booking's creditApplied flag to match its current status,
-   and returns the net delta applied to the learner's raw balance (not
-   needed by callers because recomputeAllCredits is the source of truth). */
 function syncBookingCreditFlag(b){
   const shouldBe = isCharged(b) ? roundHalf(Number(b.duration||0)) : 0;
   b.creditApplied = shouldBe || undefined;
   if (!shouldBe) delete b.creditApplied;
 }
+function syncAllBookingFlags(){ bookings.forEach(syncBookingCreditFlag); }
 
 function save(){
   syncAllBookingFlags();
@@ -697,9 +709,6 @@ function save(){
   storage.set('bsn_demo_testresults', JSON.stringify(testResults));
   render();
   window.dispatchEvent(new CustomEvent('bsn:save'));
-}
-function syncAllBookingFlags(){
-  bookings.forEach(syncBookingCreditFlag);
 }
 window.bsnGetLocalData = () => ({
   learners: readList('bsn_demo_learners'),
@@ -742,7 +751,7 @@ function renderTodayStrip(){
   $('#todayItems').innerHTML = items.map(b => {
     const l = learner(b.learnerId);
     const cls = b.status === 'completed' ? 'done' : isCancelled(b) ? 'cancelled' : '';
-    return `<div class="today-item ${cls}" onclick="openLearnerHistory('${b.learnerId}')">
+    return `<div class="today-item ${cls}" onclick="openBookingDetail('${b.id}')">
       <div class="ti-time">${esc(b.start)}</div>
       <div class="ti-name">${esc(l?.name||'Unknown')}</div>
       <div class="ti-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'} · ${esc(statusLabel(b))}</div>
@@ -824,6 +833,7 @@ function renderPlanner(){
   }).join('');
 }
 
+/* COMPACT card — only time, name, duration/type, postcode link, minimal status pill */
 function renderBookingCard(b, conflictIds){
   const l = learner(b.learnerId);
   const conflict = conflictIds.has(b.id) ? 'conflict' : '';
@@ -833,50 +843,147 @@ function renderBookingCard(b, conflictIds){
   else if (b.type === 'test') cls = 'test';
 
   const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
-  const testResultPill = tr
-    ? (tr.result === 'pass' ? '<span class="pill pass">PASS</span>'
-      : tr.result === 'fail' ? '<span class="pill fail">FAIL</span>'
-      : '<span class="pill cancelled">Not taken</span>')
+  let statusPillHtml = '';
+  if (b.status === 'completed') statusPillHtml = '<span class="pill done">Done</span>';
+  else if (b.status === 'cancelled-charged') statusPillHtml = '<span class="pill cancelled">Cancelled</span>';
+  else if (b.status === 'cancelled-free') statusPillHtml = '<span class="pill cancelled">Cancelled</span>';
+  else if (b.status === 'noshow') statusPillHtml = '<span class="pill cancelled">No-show</span>';
+  if (tr){
+    if (tr.result === 'pass') statusPillHtml += '<span class="pill pass">PASS</span>';
+    else if (tr.result === 'fail') statusPillHtml += '<span class="pill fail">FAIL</span>';
+  }
+
+  const postcode = l?.postcode || '';
+  const navUrl = l && (l.address || l.postcode)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving`
     : '';
 
-  const statusPill = b.status === 'completed' ? '<span class="pill done">Completed</span>'
-    : b.status === 'cancelled-charged' ? '<span class="pill cancelled">Cancelled</span>'
-    : b.status === 'cancelled-free' ? '<span class="pill cancelled">Cancelled</span>'
-    : b.status === 'noshow' ? '<span class="pill cancelled">No-show</span>'
-    : '';
-
-  const reasonBlock = (isCancelled(b) && b.cancelReason)
-    ? `<div class="reason">↳ ${esc(b.cancelReason.length > 90 ? b.cancelReason.slice(0, 90) + '…' : b.cancelReason)}</div>`
-    : '';
-
-  const buttons = b.status === 'booked'
-    ? `<button class="secondary" onclick="editBooking('${b.id}')">Edit</button>
-       <button class="secondary" onclick="completeBooking('${b.id}')">Complete</button>
-       <button class="secondary" onclick="openReflection('${b.id}')">Reflection</button>
-       <button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button>`
-    : `<button class="secondary" onclick="editBooking('${b.id}')">Edit</button>
-       <button class="secondary" onclick="reopenBooking('${b.id}')">Reopen</button>
-       <button class="secondary" onclick="openReflection('${b.id}')">Reflection</button>
-       <button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button>`;
-
-  return `<div class="booking ${cls} ${conflict}">
-    <b>${esc(b.start)} · <button type="button" class="learner-name-link" onclick="openLearnerHistory('${b.learnerId}')">${esc(l?.name||'Unknown learner')}</button></b>
-    <div class="meta">${b.duration}h ${b.type==='test'?'· Test':'· Lesson'}${b.testTime?' · DVSA '+esc(b.testTime):''}${b.pickupLocation?' · '+esc(b.pickupLocation):''}</div>
-    ${l && (l.address||l.postcode) ? `<div class="meta"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving" target="_blank" rel="noopener">Navigate · ${esc(l.postcode||l.address)}</a></div>` : ''}
-    ${statusPill}
-    ${testResultPill}
-    ${reasonBlock}
-    <div class="row-actions">${buttons}</div>
-    ${(b.instructorReflection||b.learnerReflection) ? '<div class="reflection-status">✓ Reflection saved</div>' : ''}
+  return `<div class="booking ${cls} ${conflict}" onclick="openBookingDetail('${b.id}')" title="Tap for options">
+    <div class="booking-tap-hint">⋯</div>
+    <div class="booking-time">${esc(b.start)}</div>
+    <div class="booking-name">${esc(l?.name||'Unknown learner')}</div>
+    <div class="booking-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'}</div>
+    ${postcode ? `<a class="booking-nav" href="${navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 ${esc(postcode)}</a>` : ''}
+    ${statusPillHtml ? `<div class="status-row">${statusPillHtml}</div>` : ''}
   </div>`;
 }
 
+/* ============== Booking Detail Modal ============== */
+function openBookingDetail(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  activeBookingDetailId = id;
+  const l = learner(b.learnerId);
+  const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
+
+  $('#bdTitle').textContent = l?.name || 'Unknown learner';
+  const dateObj = new Date(b.date + 'T00:00:00');
+  $('#bdSub').textContent = dateObj.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · ' + b.start;
+
+  let pills = '';
+  if (b.status === 'completed') pills = '<span class="pill done">Completed</span>';
+  else if (b.status === 'cancelled-charged') pills = '<span class="pill cancelled">Cancelled</span><span class="pill charged">Charged</span>';
+  else if (b.status === 'cancelled-free') pills = '<span class="pill cancelled">Cancelled · not charged</span>';
+  else if (b.status === 'noshow') pills = '<span class="pill cancelled">No-show</span>';
+  else pills = '<span class="pill" style="background:var(--primary-light);color:var(--primary-dark)">Booked</span>';
+  if (b.type === 'test') pills += '<span class="pill test">Test</span>';
+  $('#bdStatusPills').innerHTML = pills;
+
+  $('#bdMeta').innerHTML = `
+    <div class="booking-detail-stat"><small>Start time</small><strong>${esc(b.start)}</strong></div>
+    <div class="booking-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
+    <div class="booking-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
+    ${b.testTime ? `<div class="booking-detail-stat"><small>DVSA test time</small><strong>${esc(b.testTime)}</strong></div>` : ''}
+    <div class="booking-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>
+    <div class="booking-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>
+  `;
+
+  let extras = '';
+  if (l && (l.address || l.postcode)){
+    const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving`;
+    extras += `<a href="${navUrl}" target="_blank" rel="noopener" class="map-link" style="font-size:13px">🧭 Navigate to ${esc(l.postcode || l.address)}</a>`;
+  }
+  if (isCancelled(b) && b.cancelReason){
+    extras += `<div style="margin-top:10px"><strong style="font-size:13px;color:var(--amber)">Cancellation reason</strong><div class="cancel-reason-display">${esc(b.cancelReason)}</div></div>`;
+  }
+  if (tr){
+    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : '— Not taken';
+    extras += `<div style="margin-top:10px"><strong style="font-size:13px;color:var(--purple)">Test result: ${resultLabel}</strong>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">Minor ${Number(tr.minor||0)} · Serious ${Number(tr.serious||0)} · Dangerous ${Number(tr.dangerous||0)} · Examiner action ${tr.examinerAction==='yes'?'Yes':'No'}</div></div>`;
+  }
+  if (b.instructorReflection || b.learnerReflection){
+    extras += `<div style="margin-top:10px;font-size:12px;color:var(--green);font-weight:600">✓ Reflections saved</div>`;
+  }
+  $('#bdExtras').innerHTML = extras;
+
+  const notesText = b.notes || 'No notes recorded.';
+  const nd = $('#bdNotes');
+  nd.textContent = notesText;
+  nd.classList.toggle('empty-notes', !b.notes);
+
+  // Actions
+  let actionHtml = '';
+  if (b.status === 'booked'){
+    actionHtml += `<button class="secondary" onclick="bookingDetailComplete()">✓ Complete</button>`;
+  } else {
+    actionHtml += `<button class="secondary" onclick="bookingDetailReopen()">↺ Reopen</button>`;
+  }
+  actionHtml += `<button class="secondary" onclick="bookingDetailEdit()">✎ Edit</button>`;
+  actionHtml += `<button class="secondary" onclick="bookingDetailReflection()">💬 Reflection</button>`;
+  if (b.type === 'test' && !tr){
+    actionHtml += `<button class="secondary" onclick="bookingDetailAddTestResult()">🎯 Test result</button>`;
+  }
+  if (l){
+    actionHtml += `<button class="secondary" onclick="bookingDetailLearner()">👤 Learner</button>`;
+  }
+  actionHtml += `<button class="danger" onclick="bookingDetailDelete()">✕ Delete</button>`;
+  $('#bdActions').innerHTML = actionHtml;
+
+  show('bookingDetailModal');
+}
+function bookingDetailComplete(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  b.status = 'completed'; save(); hide('bookingDetailModal');
+}
+function bookingDetailReopen(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  b.status = 'booked'; save(); hide('bookingDetailModal');
+}
+function bookingDetailEdit(){
+  const id = activeBookingDetailId;
+  hide('bookingDetailModal');
+  editBooking(id);
+}
+function bookingDetailReflection(){
+  const id = activeBookingDetailId;
+  hide('bookingDetailModal');
+  openReflection(id);
+}
+function bookingDetailAddTestResult(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  hide('bookingDetailModal');
+  newTestResult();
+  setTimeout(() => {
+    $('#testLearnerSelect').value = b.learnerId;
+    $('#testDate').value = b.date;
+  }, 50);
+}
+function bookingDetailLearner(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  hide('bookingDetailModal');
+  openLearnerHistory(b.learnerId);
+}
+function bookingDetailDelete(){
+  const id = activeBookingDetailId;
+  hide('bookingDetailModal');
+  deleteBooking(id);
+}
+
+/* ---- Stats ---- */
 function renderStats(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
   $('#statLearners').textContent = learners.length;
 
-  // Hours taught
   const totalHours = bookings.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
   $('#statHoursTaught').textContent = totalHours.toFixed(1).replace(/\.0$/,'') + 'h';
   const monthPrefix = iso(today).slice(0,7);
@@ -884,7 +991,6 @@ function renderStats(){
     .reduce((s,b)=>s+Number(b.duration||0),0);
   $('#statHoursTaughtSub').textContent = `${monthHours.toFixed(1).replace(/\.0$/,'')}h this month`;
 
-  // Credit hours left across all learners
   const sumCredits = learners.reduce((s,l)=>s+Number(l.credits||0),0);
   const owesCount = learners.filter(l=>Number(l.credits||0)<0).length;
   $('#statCreditsLeft').textContent = sumCredits.toFixed(1).replace(/\.0$/,'') + 'h';
@@ -1029,7 +1135,6 @@ function deleteTest(id){
   save();
 }
 
-/* ---- Learner history ---- */
 function openLearnerHistory(id){
   const l = learner(id); if (!l) return;
   activeHistoryLearnerId = id;
@@ -1047,7 +1152,6 @@ function openLearnerHistory(id){
     `<div class="history-stat"><small>Lessons completed</small><strong>${completed.length} (${completedHours.toFixed(1).replace(/\.0$/,'')}h)</strong></div>` +
     `<div class="history-stat"><small>Tests · P / F</small><strong>${passes} ✓ · ${fails} ✗</strong></div>`;
 
-  // Balance breakdown
   const opening = Number(l.openingCredits||0);
   const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0),0);
   const deducted = bookings.filter(b=>b.learnerId===id && b.creditApplied).reduce((s,b)=>s+Number(b.duration||0),0);
@@ -1138,12 +1242,10 @@ function openLessonDetails(id){
     <div class="lesson-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
     <div class="lesson-detail-stat"><small>Status</small><strong>${statusLabel(b)}</strong></div>
     <div class="lesson-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>`;
-
   const cancelBlock = $('#lessonDetailsCancelBlock');
   cancelBlock.innerHTML = isCancelled(b)
     ? `<h2>Cancellation reason</h2><div class="cancel-reason-display ${b.cancelReason?'':'empty-reflection'}">${b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>`
     : '';
-
   const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
   const testBlock = $('#lessonDetailsTestBlock');
   if (tr){
@@ -1158,10 +1260,7 @@ function openLessonDetails(id){
         <div class="lesson-detail-stat"><small>Test date</small><strong>${esc(tr.date)}</strong></div>
       </div>
       ${tr.notes ? `<div class="reflection-reading">${esc(tr.notes)}</div>` : ''}`;
-  } else {
-    testBlock.innerHTML = '';
-  }
-
+  } else testBlock.innerHTML = '';
   const fill = (sel,val,empty) => { const el=$(sel); el.textContent = val || empty; el.classList.toggle('empty-reflection', !val); };
   fill('#lessonDetailsNotes', b.notes, 'No additional lesson notes recorded.');
   fill('#lessonDetailsInstructorReflection', b.instructorReflection, 'No instructor reflection recorded.');
@@ -1231,15 +1330,12 @@ function editBooking(id){
 
 function completeBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
-  b.status = 'completed';
-  save();
+  b.status = 'completed'; save();
 }
 function reopenBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
-  b.status = 'booked';
-  save();
+  b.status = 'booked'; save();
 }
-
 function deleteBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
   const l = learner(b.learnerId);
@@ -1378,7 +1474,6 @@ function saveBooking(){
     }
   }
   if (old){
-    // Preserve creditApplied if not changing learner; if learner changed, clear it (will be re-added below on save()).
     if (old.learnerId !== b.learnerId) delete old.creditApplied;
     Object.assign(old, b);
   } else {
@@ -1414,7 +1509,6 @@ function saveLearner(){
   if (creditsValue === '' || !Number.isFinite(Number(creditsValue))){ alert('Please enter a valid credit balance.'); return; }
   const id = $('#learnerId').value;
   const existing = id ? learner(id) : null;
-  // When editing, keep the ledger consistent: set openingCredits so balance lands on the entered value
   let openingCredits;
   if (existing){
     const txSum = (existing.transactions||[]).reduce((s,t)=>s+Number(t.hours||0),0);
@@ -1593,7 +1687,6 @@ window.addEventListener('storage', e => {
   }
 });
 
-/* Initial reconcile + render */
 syncAllBookingFlags();
 recomputeAllCredits();
 render();
