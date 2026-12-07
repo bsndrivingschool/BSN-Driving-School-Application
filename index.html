@@ -684,6 +684,34 @@ function statusLabel(b){
 }
 function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
 
+/* ============================================================
+   AUTO-COMPLETE LOGIC
+   Checks every booking. If it's 'booked' and the end time has
+   passed, it marks it as 'completed' and deducts credits.
+   ============================================================ */
+function autoCompletePastLessons() {
+  let changed = false;
+  const now = new Date();
+  
+  bookings.forEach(b => {
+    if (b.status === 'booked' && b.date && b.start && b.duration) {
+      // Calculate the exact end time of the lesson
+      const endTime = new Date(`${b.date}T${b.start}:00`);
+      endTime.setMinutes(endTime.getMinutes() + (Number(b.duration) * 60));
+      
+      // If the current time is past the end time, auto-complete it
+      if (now > endTime) {
+        b.status = 'completed';
+        changed = true;
+      }
+    }
+  });
+
+  if (changed) {
+    save();
+  }
+}
+
 function recomputeAllCredits(){
   learners.forEach(l => {
     if (typeof l.openingCredits !== 'number'){
@@ -734,6 +762,7 @@ window.bsnLoadData = data => {
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function render(){
+  autoCompletePastLessons(); // <--- Runs every time the app renders!
   renderTodayStrip();
   renderWeekBars();
   renderPlanner();
@@ -967,7 +996,6 @@ function bookingDetailAddTestResult(){
   const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
   hide('bookingDetailModal');
   
-  // Find existing test result or create a new one linked to this booking
   let tr = testResults.find(t => t.bookingId === b.id);
   if (!tr) {
     tr = { id: makeId(), bookingId: b.id, learnerId: b.learnerId, date: b.date, result: 'pending', minor: 0, serious: 0, dangerous: 0, examinerAction: 'no', notes: '', createdAt: new Date().toISOString() };
@@ -1035,7 +1063,7 @@ function renderLearnersTable(){
   }).join('')}</tbody></table></div>` : (learners.length ? '<div class="empty">No learners match your search.</div>' : '<div class="empty">No learners yet. Add your first learner to get started.</div>');
 }
 
-/* TEST TRACKER - Syncs with all bookings marked as 'test' */
+/* TEST TRACKER */
 function renderTestTracker(){
   // Sync: ensure every 'test' booking has a testResult entry
   const testBookings = bookings.filter(b => b.type === 'test');
@@ -1089,7 +1117,6 @@ function renderTestTracker(){
     <div class="test-analytic a4"><small>Examiner action</small><strong>${actionPct.toFixed(0)}%</strong><small class="helper">${actionCount} of ${taken.length}</small></div>
     <div class="test-analytic a5"><small>Total recorded</small><strong>${taken.length}</strong><small class="helper">Last 12 months</small></div>`;
 
-  // List all tests (sorted by date, newest first)
   const sorted = testResults.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('#testList').innerHTML = sorted.length ? sorted.map(t => {
     const l = learner(t.learnerId);
@@ -1141,6 +1168,7 @@ function editTest(id){
   $('#testNotes').value = t.notes || '';
   show('testModal');
 }
+
 function saveTest(){
   const id = $('#testId').value;
   const learnerId = $('#testLearnerSelect').value;
@@ -1148,6 +1176,7 @@ function saveTest(){
   const result = $('#testResult').value;
   if (!learnerId){ alert('Please choose a learner.'); return; }
   if (!date){ alert('Please enter the test date.'); return; }
+  
   const data = {
     id: id || makeId(),
     learnerId, date, result,
@@ -1158,6 +1187,7 @@ function saveTest(){
     notes: $('#testNotes').value.trim(),
     createdAt: new Date().toISOString()
   };
+  
   const linked = bookings.find(b => b.type === 'test' && b.learnerId === learnerId && b.date === date);
   if (linked) data.bookingId = linked.id;
   
@@ -1167,9 +1197,22 @@ function saveTest(){
   } else {
     testResults.push(data);
   }
+
+  // AUTO-COMPLETE BOOKING LOGIC ON TEST RESULT
+  if (data.result === 'pass' || data.result === 'fail') {
+    if (linked) {
+      linked.status = 'completed';
+    }
+  } else if (data.result === 'pending') {
+    if (linked && linked.status === 'completed') {
+      linked.status = 'booked';
+    }
+  }
+
   save();
   hide('testModal');
 }
+
 function deleteTest(id){
   const t = testResults.find(x => x.id === id); if (!t) return;
   if (!confirm('Delete this test result? This cannot be undone.')) return;
@@ -1732,6 +1775,9 @@ window.addEventListener('storage', e => {
 syncAllBookingFlags();
 recomputeAllCredits();
 render();
+
+// Check for auto-completes every minute while the app is open
+setInterval(autoCompletePastLessons, 60000);
 </script>
 
 <script type="module">
