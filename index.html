@@ -46,7 +46,7 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 
 .wrap{max-width:1440px;margin:auto;padding:20px;}
 
-/* Bottom Navigation and Actions - Now in normal flow */
+/* Bottom Navigation and Actions */
 .bottom-area {
   background: #fff;
   border-top: 1px solid var(--line);
@@ -56,6 +56,8 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
   flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom);
   margin-top: 20px;
+  position: relative;
+  z-index: 10; 
 }
 
 .bottom-actions {
@@ -114,20 +116,27 @@ button.danger{background:var(--red);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #18364b08;margin-bottom:16px}
-.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.week-label-lg{font-weight:700;color:var(--primary-dark);min-width:180px;text-align:center}
 
-.status-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:var(--light);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s; border:0;}
-.chip:hover{background:var(--primary-light);color:var(--primary-dark)}
-.chip.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(21,94,145,.3)}
+/* COMPACT PLANNER HEADER */
+.planner-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
+.planner-title { font-size:18px; font-weight:800; color:var(--primary-dark); margin:0; }
+.week-indicator { font-size:12px; background:var(--primary-light); color:var(--primary-dark); padding:4px 10px; border-radius:20px; font-weight:700; }
+.planner-controls { display:flex; gap:6px; align-items:center; flex-wrap:wrap; width:100%; margin-bottom:12px; }
+.view-toggle-btn { padding:5px 10px; font-size:12px; background:#f1f5f9; color:var(--primary-dark); border:1px solid var(--line); border-radius:6px; font-weight:600; cursor:pointer; }
+.view-toggle-btn:hover { background:var(--primary-light); }
 
+.calendar-wrapper { touch-action: pan-y; position:relative; } 
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));gap:8px;overflow-x:auto}
 .calendar.day-view{grid-template-columns:1fr}
 .day{min-height:245px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:8px;min-width:115px}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
 .dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
+
+.status-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--light);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s; border:0;}
+.chip:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chip.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(21,94,145,.3)}
 
 .booking{border-radius:8px;padding:8px 9px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px;transition:transform .1s,box-shadow .12s;cursor:pointer;position:relative}
 .booking:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
@@ -185,7 +194,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .hidden{display:none!important}
 .empty{color:var(--muted);padding:22px;text-align:center;font-size:13px}
 
-.modal{position:fixed;inset:0;background:rgba(16,35,51,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fadeIn .15s}
+.modal{position:fixed;inset:0;background:rgba(16,35,51,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;animation:fadeIn .15s}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .dialog{background:#fff;border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:popIn .18s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
@@ -245,9 +254,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .credit{font-weight:800;color:var(--primary-dark)}
 .credit.negative{color:var(--red)!important}
 
-/* ============================================================
-   NEW SCHOOL METRICS & TEST TRACKER STYLES
-   ============================================================ */
+/* SCHOOL METRICS & TEST TRACKER STYLES */
 .school-metrics-title { font-size:20px; font-weight:800; color:var(--dark); margin:0 0 16px 0; display:flex; align-items:center; gap:8px; }
 .metric-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.02); }
 .metric-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
@@ -292,7 +299,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .chart-bar-fill.red { background:#e74c3c; }
 .chart-bar-fill.blue { background:#2980b9; }
 
-/* Test Tracker Card Design */
 .test-split-tabs { display:flex; background:#f1f5f9; border-radius:30px; padding:4px; margin-bottom:20px; }
 .test-split-tab { flex:1; text-align:center; padding:10px; border-radius:26px; font-weight:700; font-size:14px; cursor:pointer; color:var(--muted); transition:all .2s; border:0; background:transparent; }
 .test-split-tab.active { background:var(--primary-dark); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.15); }
@@ -350,23 +356,26 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 
   <!-- ================= PLANNER VIEW ================= -->
   <section id="plannerView" class="panel">
-    <div class="calendar-head">
-      <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday · tap a booking for options</small></div>
-      <div class="actions">
-        <button class="secondary" id="viewToggle">Day view</button>
-        <button class="secondary" id="prevWeek">← Previous</button>
-        <div class="week-label-lg" id="weekLabel"></div>
-        <button class="secondary" id="nextWeek">Next →</button>
-        <button class="secondary" id="thisWeek">Today</button>
+    <div class="planner-header">
+      <h2 class="planner-title">Planner</h2>
+      <div class="week-indicator" id="weekLabel"></div>
+    </div>
+    
+    <div class="planner-controls">
+      <button class="view-toggle-btn" id="viewToggle">Day view</button>
+      <button class="view-toggle-btn" id="thisWeek">Today</button>
+      <div class="status-filter" id="statusFilter" style="margin-bottom:0; margin-left:auto;">
+        <div class="chip active" data-filter="all">All</div>
+        <div class="chip" data-filter="booked">Booked</div>
+        <div class="chip" data-filter="completed">Completed</div>
+        <div class="chip" data-filter="cancelled">Cancelled</div>
       </div>
     </div>
-    <div class="status-filter" id="statusFilter">
-      <div class="chip active" data-filter="all">All</div>
-      <div class="chip" data-filter="booked">Booked</div>
-      <div class="chip" data-filter="completed">Completed</div>
-      <div class="chip" data-filter="cancelled">Cancelled / no-show</div>
+
+    <div class="calendar-wrapper" id="calendarWrapper">
+      <div class="calendar" id="calendar"></div>
     </div>
-    <div class="calendar" id="calendar"></div>
+    
     <div class="legend">
       <span><i class="dot"></i> Normal lesson</span>
       <span><i class="dot purple"></i> Driving test booking</span>
@@ -537,7 +546,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<!-- Moved bottom area OUT of fixed positioning so it scrolls naturally -->
 <div class="bottom-area hidden" id="bottomArea">
   <div class="bottom-actions">
     <div class="top-info">
@@ -1978,6 +1986,31 @@ window.addEventListener('storage', e => {
     render();
   }
 });
+
+// SWIPE LOGIC FOR PLANNER
+let touchStartX = 0;
+const calWrapper = $('#calendarWrapper');
+if (calWrapper) {
+  calWrapper.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, {passive: true});
+  
+  calWrapper.addEventListener('touchend', e => {
+    const touchEndX = e.changedTouches[0].screenX;
+    const diff = touchEndX - touchStartX;
+    // If swiped more than 50px horizontally
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        // Swiped right -> Previous week
+        weekStart.setDate(weekStart.getDate()-7); 
+      } else {
+        // Swiped left -> Next week
+        weekStart.setDate(weekStart.getDate()+7); 
+      }
+      renderPlanner();
+    }
+  }, {passive: true});
+}
 
 syncAllBookingFlags();
 recomputeAllCredits();
