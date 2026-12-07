@@ -861,4 +861,1283 @@ function render(){
   renderSchoolMetrics();
   renderLearnersTable();
   renderTestTracker();
-  \( ('#learnerSelect').innerHTML = '<option value=""
+  \( ('#learnerSelect').innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value=" \){l.id}">${esc(l.name)}</option>`).join('');
+  const testSelect = $('#testLearnerSelect');
+  if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="\( {l.id}"> \){esc(l.name)}</option>`).join('');
+}
+
+function renderPlanner(){
+  const end = new Date(weekStart); end.setDate(end.getDate()+6);
+  $('#weekLabel').textContent = weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const days = [];
+  for (let i=0;i<7;i++){ const d = new Date(weekStart); d.setDate(d.getDate()+i); days.push(d); }
+  const daysToShow = dayView ? days.filter(d => iso(d) === iso(today)) : days;
+  const displayDays = dayView && daysToShow.length === 0 ? [new Date(today)] : daysToShow;
+
+  $('#calendar').classList.toggle('day-view', dayView);
+  $('#viewToggle').textContent = dayView ? 'Week view' : 'Day view';
+
+  const conflictIds = new Set();
+  for (let i=0;i<bookings.length;i++){
+    const a = bookings[i];
+    if (isCancelled(a)) continue;
+    const aS = toMinutes(a.start), aE = aS + Number(a.duration||0)*60;
+    for (let j=i+1;j<bookings.length;j++){
+      const b = bookings[j];
+      if (b.date !== a.date || isCancelled(b)) continue;
+      const bS = toMinutes(b.start), bE = bS + Number(b.duration||0)*60;
+      if (aS < bE && bS < aE){ conflictIds.add(a.id); conflictIds.add(b.id); }
+    }
+  }
+
+  $('#calendar').innerHTML = displayDays.map(d => {
+    const key = iso(d);
+    let items = bookings.filter(b => b.date === key).sort((a,b)=>a.start.localeCompare(b.start));
+    if (statusFilter !== 'all'){
+      items = items.filter(b => {
+        if (statusFilter === 'booked') return b.status === 'booked';
+        if (statusFilter === 'completed') return b.status === 'completed';
+        if (statusFilter === 'cancelled') return isCancelled(b);
+        return true;
+      });
+    }
+    return `<div class="day ${key===iso(today)?'today':''}">
+      <div class="dayhead">\( {d.toLocaleDateString('en-GB',{weekday:'long'})}<span> \){d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
+      ${items.length ? items.map(b => renderBookingCard(b, conflictIds)).join('') : '<div class="empty">No bookings</div>'}
+    </div>`;
+  }).join('');
+}
+
+function renderBookingCard(b, conflictIds){
+  const l = learner(b.learnerId);
+  const conflict = conflictIds.has(b.id) ? 'conflict' : '';
+  let cls = '';
+  if (b.status === 'completed') cls = b.type === 'test' ? 'test-done' : 'done';
+  else if (isCancelled(b)) cls = 'cancelled';
+  else if (b.type === 'test') cls = 'test';
+
+  const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
+  let statusPillHtml = '';
+  if (b.status === 'completed') {
+    if (b.type === 'test') statusPillHtml = '<span class="pill test-done">🏆 Test Done</span>';
+    else statusPillHtml = '<span class="pill done">Done</span>';
+  }
+  else if (b.status === 'cancelled-charged') statusPillHtml = '<span class="pill cancelled">Cancelled</span>';
+  else if (b.status === 'cancelled-free') statusPillHtml = '<span class="pill cancelled">Cancelled</span>';
+  else if (b.status === 'noshow') statusPillHtml = '<span class="pill cancelled">No-show</span>';
+  
+  if (tr){
+    if (tr.result === 'pass') statusPillHtml += '<span class="pill pass">PASS</span>';
+    else if (tr.result === 'fail') statusPillHtml += '<span class="pill fail">FAIL</span>';
+    else if (tr.result === 'pending') statusPillHtml += '<span class="pill pending">PENDING</span>';
+  } else if (b.type === 'test') {
+    statusPillHtml += '<span class="pill pending">AWAITING</span>';
+  }
+
+  const postcode = l?.postcode || '';
+  const navUrl = l && (l.address || l.postcode)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving`
+    : '';
+
+  return `<div class="booking ${cls} \( {conflict}" onclick="openBookingDetail(' \){b.id}')" title="Tap for options">
+    <div class="booking-tap-hint">⋯</div>
+    <div class="booking-time">${esc(b.start)}</div>
+    <div class="booking-name">${esc(l?.name||'Unknown learner')}</div>
+    <div class="booking-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'}</div>
+    \( {postcode ? `<a class="booking-nav" href=" \){navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 ${esc(postcode)}</a>` : ''}
+    \( {statusPillHtml ? `<div class="status-row"> \){statusPillHtml}</div>` : ''}
+  </div>`;
+}
+
+function renderSchoolMetrics(){
+  const activeLearners = learners.filter(l => l.status === 'active' || !l.status);
+  $('#metricActivePupils').textContent = activeLearners.length;
+
+  const testBookings = bookings.filter(b => b.type === 'test');
+  $('#metricPracticalTests').textContent = testBookings.length;
+
+  const owesCount = learners.filter(l => Number(l.credits||0) < 0).length;
+  $('#metricPaymentsDue').textContent = owesCount;
+
+  const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
+  const cutoffKey = iso(cutoff);
+  const inWindow = testResults.filter(t => (t.date||'') >= cutoffKey);
+  const taken = inWindow.filter(t => t.result === 'pass' || t.result === 'fail');
+  
+  const passCount = taken.filter(t => t.result === 'pass').length;
+  
+  const avgMinor = taken.length ? (taken.reduce((s,t)=>s+Number(t.minor||0),0) / taken.length) : 0;
+  const avgSerious = taken.length ? (taken.reduce((s,t)=>s+Number(t.serious||0),0) / taken.length) : 0;
+  const passRate = taken.length ? (passCount / taken.length * 100) : 0;
+  const actionCount = taken.filter(t => t.examinerAction === 'yes').length;
+  const actionPct = taken.length ? (actionCount / taken.length * 100) : 0;
+
+  \( ('#metricAvgDriving').textContent = ` \){avgMinor.toFixed(2)} per Test`;
+  \( ('#metricAvgSerious').textContent = ` \){avgSerious.toFixed(2)} per Test`;
+  \( ('#metricPassRate').textContent = ` \){passRate.toFixed(0)}% Pass Rate`;
+  \( ('#metricExaminerAction').textContent = ` \){actionPct.toFixed(2)}% Took Action`;
+
+  const isMinorBad = avgMinor >= 6.0;
+  const isSeriousBad = avgSerious >= 0.55;
+  const isPassBad = passRate <= 55;
+  const isActionBad = actionPct >= 10;
+
+  const setIcon = (id, isBad) => {
+    const el = $(id);
+    if (!el) return;
+    el.className = `dvsa-icon ${isBad ? 'bad' : 'good'}`;
+    el.textContent = isBad ? '✕' : '✓';
+  };
+  setIcon('#dvsaIconMinor', isMinorBad);
+  setIcon('#dvsaIconSerious', isSeriousBad);
+  setIcon('#dvsaIconPass', isPassBad);
+  setIcon('#dvsaIconAction', isActionBad);
+
+  const pupilsWithBookings = new Set(bookings.filter(b => b.status === 'booked').map(b => b.learnerId));
+  const activeBookedCount = activeLearners.filter(l => pupilsWithBookings.has(l.id)).length;
+  const bookedPct = activeLearners.length ? Math.round((activeBookedCount / activeLearners.length) * 100) : 0;
+  \( ('#metricLessonBookedPct').textContent = ` \){bookedPct}%`;
+  \( ('#metricLessonBookedSub').textContent = ` \){activeBookedCount} of ${activeLearners.length} Pupils`;
+  \( ('#metricLessonBookedBar').style.width = ` \){bookedPct}%`;
+
+  \( ('#metricPassRateBig').textContent = ` \){passRate.toFixed(0)}%`;
+  \( ('#metricPassRateSub').textContent = ` \){passCount} of ${taken.length} Successful`;
+  \( ('#metricPassRateBar').style.width = ` \){passRate}%`;
+
+  const cutoff14 = new Date(today); cutoff14.setDate(cutoff14.getDate() - 14);
+  const cutoff14Key = iso(cutoff14);
+  const recentBookings = bookings.filter(b => b.date >= cutoff14Key && b.date <= iso(today));
+  const recentCancelled = recentBookings.filter(b => isCancelled(b));
+  const cancelPct = recentBookings.length ? Math.round((recentCancelled.length / recentBookings.length) * 100) : 0;
+  \( ('#metricCancelledPct').textContent = ` \){cancelPct}%`;
+  \( ('#metricCancelledSub').textContent = ` \){recentCancelled.length} of ${recentBookings.length} Lessons`;
+  \( ('#metricCancelledBar').style.width = ` \){cancelPct}%`;
+
+  const weeks = [];
+  for (let i = 3; i >= -2; i--){
+    const baseMonday = mondayOf(today);
+    baseMonday.setDate(baseMonday.getDate() - i*7);
+    weeks.push(baseMonday);
+  }
+  
+  let maxHours = 35;
+  
+  const chartData = weeks.map(m => {
+    const sunday = new Date(m); sunday.setDate(sunday.getDate()+6);
+    const startKey = iso(m), endKey = iso(sunday);
+    const wb = bookings.filter(b => b.date >= startKey && b.date <= endKey);
+    
+    const bookedHrs = wb.filter(b => b.status === 'booked').reduce((s,b)=>s+Number(b.duration||0),0);
+    const deliveredHrs = wb.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
+    const cancelledHrs = wb.filter(b => isCancelled(b)).reduce((s,b)=>s+Number(b.duration||0),0);
+    
+    if (deliveredHrs > maxHours) maxHours = deliveredHrs;
+    if (bookedHrs > maxHours) maxHours = bookedHrs;
+    
+    return { label: m.toLocaleDateString('en-GB',{day:'numeric',month:'short'}), bookedHrs, deliveredHrs, cancelledHrs };
+  });
+
+  $('#weeklyChartBars').innerHTML = chartData.map(d => {
+    const bWidth = (d.bookedHrs / maxHours) * 100;
+    const dWidth = (d.deliveredHrs / maxHours) * 100;
+    
+    let barHtml = '';
+    if (d.deliveredHrs > 0) {
+      barHtml = `<div class="chart-bar-fill green" style="width:\( {dWidth}%;"> \){d.deliveredHrs}</div>`;
+    } else if (d.cancelledHrs > 0) {
+      barHtml = `<div class="chart-bar-fill red" style="width:100%;">Cancelled</div>`;
+    } else if (d.bookedHrs > 0) {
+      barHtml = `<div class="chart-bar-fill yellow" style="width:\( {bWidth}%;"> \){d.bookedHrs}</div>`;
+    }
+    
+    return `<div class="chart-row">
+      <div class="chart-label">${d.label}</div>
+      <div class="chart-bars">
+        <div class="chart-bar-group">
+          ${barHtml}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openBookingDetail(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  activeBookingDetailId = id;
+  const l = learner(b.learnerId);
+  const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
+
+  $('#bdTitle').textContent = l?.name || 'Unknown learner';
+  const dateObj = new Date(b.date + 'T00:00:00');
+  $('#bdSub').textContent = dateObj.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · ' + b.start;
+
+  let pills = '';
+  if (b.status === 'completed') pills = '<span class="pill done">Completed</span>';
+  else if (b.status === 'cancelled-charged') pills = '<span class="pill cancelled">Cancelled</span><span class="pill charged">Charged</span>';
+  else if (b.status === 'cancelled-free') pills = '<span class="pill cancelled">Cancelled · not charged</span>';
+  else if (b.status === 'noshow') pills = '<span class="pill cancelled">No-show</span>';
+  else pills = '<span class="pill" style="background:var(--primary-light);color:var(--primary-dark)">Booked</span>';
+  if (b.type === 'test') pills += '<span class="pill test">Test</span>';
+  $('#bdStatusPills').innerHTML = pills;
+
+  $('#bdMeta').innerHTML = `
+    <div class="booking-detail-stat"><small>Start time</small><strong>${esc(b.start)}</strong></div>
+    <div class="booking-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
+    <div class="booking-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
+    \( {b.testTime ? `<div class="booking-detail-stat"><small>DVSA test time</small><strong> \){esc(b.testTime)}</strong></div>` : ''}
+    <div class="booking-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>
+    <div class="booking-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>
+  `;
+
+  let extras = '';
+  if (l && (l.address || l.postcode)){
+    const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving`;
+    extras += `<a href="${navUrl}" target="_blank" rel="noopener" class="map-link" style="font-size:13px">🧭 Navigate to ${esc(l.postcode || l.address)}</a>`;
+  }
+  if (isCancelled(b) && b.cancelReason){
+    extras += `<div style="margin-top:10px"><strong style="font-size:13px;color:var(--amber)">Cancellation reason</strong><div class="cancel-reason-display">${esc(b.cancelReason)}</div></div>`;
+  }
+  if (tr){
+    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : tr.result === 'pending' ? '⏳ Pending' : '— Not taken';
+    extras += `<div style="margin-top:10px"><strong style="font-size:13px;color:var(--purple)">Test result: ${resultLabel}</strong>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">Minor ${Number(tr.minor||0)} · Serious ${Number(tr.serious||0)} · Dangerous ${Number(tr.dangerous||0)} · Examiner action ${tr.examinerAction==='yes'?'Yes':'No'}</div></div>`;
+  }
+  if (b.instructorReflection || b.learnerReflection){
+    extras += `<div style="margin-top:10px;font-size:12px;color:var(--green);font-weight:600">✓ Reflections saved</div>`;
+  }
+  $('#bdExtras').innerHTML = extras;
+
+  const notesText = b.notes || 'No notes recorded.';
+  const nd = $('#bdNotes');
+  nd.textContent = notesText;
+  nd.classList.toggle('empty-notes', !b.notes);
+
+  let actionHtml = '';
+  if (b.status === 'booked'){
+    actionHtml += `<button class="secondary" onclick="bookingDetailComplete()">✓ Complete</button>`;
+  } else {
+    actionHtml += `<button class="secondary" onclick="bookingDetailReopen()">↺ Reopen</button>`;
+  }
+  actionHtml += `<button class="secondary" onclick="bookingDetailEdit()">✎ Edit</button>`;
+  actionHtml += `<button class="secondary" onclick="bookingDetailReflection()">💬 Reflection</button>`;
+  if (b.type === 'test' && (!tr || tr.result === 'pending')){
+    actionHtml += `<button class="orange" onclick="bookingDetailAddTestResult()">🎯 Record Result</button>`;
+  }
+  if (l){
+    actionHtml += `<button class="secondary" onclick="bookingDetailLearner()">👤 Learner</button>`;
+  }
+  actionHtml += `<button class="danger" onclick="bookingDetailDelete()">✕ Delete</button>`;
+  $('#bdActions').innerHTML = actionHtml;
+
+  show('bookingDetailModal');
+}
+function bookingDetailComplete(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  b.status = 'completed'; save(); hide('bookingDetailModal');
+}
+function bookingDetailReopen(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  b.status = 'booked'; save(); hide('bookingDetailModal');
+}
+function bookingDetailEdit(){
+  const id = activeBookingDetailId;
+  hide('bookingDetailModal');
+  editBooking(id);
+}
+function bookingDetailReflection(){
+  const id = activeBookingDetailId;
+  hide('bookingDetailModal');
+  openReflection(id);
+}
+function bookingDetailAddTestResult(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  hide('bookingDetailModal');
+  
+  let tr = testResults.find(t => t.bookingId === b.id);
+  if (!tr) {
+    tr = { id: makeId(), bookingId: b.id, learnerId: b.learnerId, date: b.date, result: 'pending', minor: 0, serious: 0, dangerous: 0, examinerAction: 'no', notes: '', createdAt: new Date().toISOString() };
+    testResults.push(tr);
+    save();
+  }
+  editTest(tr.id);
+}
+function bookingDetailLearner(){
+  const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
+  hide('bookingDetailModal');
+  openLearnerHistory(b.learnerId);
+}
+function bookingDetailDelete(){
+  const id = activeBookingDetailId;
+  hide('bookingDetailModal');
+  deleteBooking(id);
+}
+
+function renderLearnersTable(){
+  const search = ($('#learnerSearch')?.value || '').toLowerCase().trim();
+  
+  let filtered = learners;
+  if (learnerFilter === 'active') filtered = learners.filter(l => l.status === 'active' || !l.status);
+  else if (learnerFilter === 'inactive') filtered = learners.filter(l => l.status === 'inactive');
+  else if (learnerFilter === 'passed') filtered = learners.filter(l => l.status === 'passed');
+
+  if (search) {
+    filtered = filtered.filter(l => (l.name+' '+(l.phone||'')+' '+(l.email||'')+' '+(l.postcode||'')+' '+(l.address||'')).toLowerCase().includes(search));
+  }
+
+  if (!filtered.length) {
+    $('#learnersTable').innerHTML = `<div class="empty">No ${learnerFilter !== 'all' ? learnerFilter : ''} learners found.</div>`;
+    return;
+  }
+
+  \( ('#learnersTable').innerHTML = `<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody> \){filtered.map(l=>{
+    const owes = Number(l.credits) < 0;
+    const lowCredit = Number(l.credits) < 3 && Number(l.credits) >= 0;
+    const status = l.status || 'active';
+    
+    let statusButtons = '';
+    if (status === 'active') {
+      statusButtons = `
+        <button class="btn-status" onclick="setLearnerStatus('${l.id}','inactive')" title="Move to Inactive">Inactive</button>
+        <button class="btn-status passed" onclick="setLearnerStatus('${l.id}','passed')" title="Mark as Passed">Passed</button>
+      `;
+    } else if (status === 'inactive') {
+      statusButtons = `
+        <button class="btn-status active" onclick="setLearnerStatus('${l.id}','active')" title="Move to Active">→ Active</button>
+        <button class="btn-status passed" onclick="setLearnerStatus('${l.id}','passed')" title="Mark as Passed">Passed</button>
+      `;
+    } else if (status === 'passed') {
+      statusButtons = `
+        <button class="btn-status active" onclick="setLearnerStatus('${l.id}','active')" title="Move to Active">→ Active</button>
+        <button class="btn-status" onclick="setLearnerStatus('${l.id}','inactive')" title="Move to Inactive">Inactive</button>
+      `;
+    }
+
+    return `<tr>
+      <td>
+        <button type="button" class="learner-name-link" onclick="openLearnerHistory('\( {l.id}')"> \){esc(l.name)}</button>
+        <div class="learner-row-badges">
+          ${status === 'inactive' ? '<span class="pill inactive">Inactive</span>' : ''}
+          ${status === 'passed' ? '<span class="pill passed">Passed</span>' : ''}
+          ${status === 'active' && owes ? '<span class="pill unpaid">Owes hours</span>' : ''}
+          ${status === 'active' && !owes && lowCredit ? '<span class="pill lowcredit">Low credits</span>' : ''}
+        </div>
+      </td>
+      <td>\( {esc(l.phone||'—')}<br> \){esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td>
+      <td class="credit \( {Number(l.credits)<0?'negative':''}"> \){roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</td>
+      <td>
+        <div class="row-actions" style="margin-bottom: 6px;">
+          <button class="secondary" onclick="openCreditModal('${l.id}')">Credits</button>
+          <button class="secondary" onclick="editLearner('${l.id}')">Edit</button>
+          <button class="secondary" onclick="deleteLearner('${l.id}')">Delete</button>
+        </div>
+        <div class="row-actions">
+          ${statusButtons}
+        </div>
+      </td>
+    </tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+
+function setLearnerStatus(id, newStatus) {
+  const l = learner(id); if (!l) return;
+  l.status = newStatus;
+  save();
+}
+
+function setTestTab(tab) {
+  activeTestTab = tab;
+  $('#tabFutureTests').classList.toggle('active', tab === 'future');
+  $('#tabPastTests').classList.toggle('active', tab === 'past');
+  renderTestTracker();
+}
+
+function renderTestTracker(){
+  const testBookings = bookings.filter(b => b.type === 'test');
+  let changed = false;
+  testBookings.forEach(tb => {
+    let tr = testResults.find(t => t.bookingId === tb.id);
+    if (!tr) {
+      testResults.push({
+        id: makeId(), bookingId: tb.id, learnerId: tb.learnerId, date: tb.date, 
+        result: 'pending', minor: 0, serious: 0, dangerous: 0, 
+        examinerAction: 'no', notes: '', createdAt: new Date().toISOString()
+      });
+      changed = true;
+    }
+  });
+  const originalLength = testResults.length;
+  testResults = testResults.filter(tr => {
+    if (tr.bookingId) {
+      const b = bookings.find(x => x.id === tr.bookingId);
+      return b && b.type === 'test';
+    }
+    return true;
+  });
+  if (testResults.length !== originalLength) changed = true;
+  
+  if (changed) {
+    storage.set('bsn_demo_testresults', JSON.stringify(testResults));
+    window.dispatchEvent(new CustomEvent('bsn:save'));
+  }
+
+  const todayKey = iso(today);
+  const futureTests = testResults.filter(t => t.date >= todayKey).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const pastTests = testResults.filter(t => t.date < todayKey).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  
+  const displayList = activeTestTab === 'future' ? futureTests : pastTests;
+
+  if (!displayList.length) {
+    $('#testList').innerHTML = `<div class="empty">No ${activeTestTab} tests found.</div>`;
+    return;
+  }
+
+  $('#testList').innerHTML = displayList.map(t => {
+    const l = learner(t.learnerId);
+    const b = bookings.find(x => x.id === t.bookingId) || bookings.find(x => x.type === 'test' && x.learnerId === t.learnerId && x.date === t.date);
+    
+    const dateObj = new Date(t.date + 'T00:00:00');
+    const dateStr = dateObj.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    
+    const startTime = b ? b.start : 'TBC';
+    const testTime = b ? b.testTime : 'TBC';
+    
+    let statusClass = 'tbc';
+    let statusLabel = 'TBC';
+    if (t.result === 'pass') { statusClass = 'pass'; statusLabel = 'Pass'; }
+    else if (t.result === 'fail') { statusClass = 'fail'; statusLabel = 'Fail'; }
+    else if (t.result === 'not-taken') { statusClass = 'tbc'; statusLabel = 'Cancel'; }
+
+    return `<div class="test-card-new" onclick="editTest('${t.id}')">
+      <div class="test-badge-col">
+        <div class="test-badge-status \( {statusClass}"> \){statusLabel}</div>
+        <div class="test-badge-live">Live</div>
+      </div>
+      <div class="test-main-col">
+        <div class="test-name">${esc(l?.name||'Unknown learner')}</div>
+        <div class="test-datetime">\( {dateStr} at <strong> \){startTime}</strong></div>
+        <div class="test-location">Test at <strong>${testTime}</strong></div>
+        <div class="test-faults">
+          <span class="test-fault-pill">${Number(t.minor||0)} Driver Faults</span>
+          <span class="test-fault-pill \( {Number(t.serious)>0?'serious':''}"> \){Number(t.serious||0)} Serious</span>
+          <span class="test-fault-pill \( {Number(t.dangerous)>0?'dangerous':''}"> \){Number(t.dangerous||0)} Dangerous</span>
+        </div>
+      </div>
+      <div class="test-expand-icon">⌄</div>
+    </div>`;
+  }).join('');
+}
+
+function newTestResult(){
+  if (!learners.length){ alert('Please add a learner first.'); return; }
+  $('#testForm').reset();
+  $('#testId').value = '';
+  $('#testTitle').textContent = 'Record test result';
+  $('#testDate').value = iso(today);
+  $('#testMinor').value = '0';
+  $('#testSerious').value = '0';
+  $('#testDangerous').value = '0';
+  $('#testExaminerAction').value = 'no';
+  $('#testResult').value = 'pass';
+  show('testModal');
+}
+function editTest(id){
+  const t = testResults.find(x=>x.id===id); if (!t) return;
+  $('#testForm').reset();
+  $('#testId').value = t.id;
+  $('#testTitle').textContent = 'Record test result';
+  $('#testLearnerSelect').value = t.learnerId;
+  $('#testDate').value = t.date || '';
+  $('#testResult').value = t.result || 'pending';
+  $('#testMinor').value = String(t.minor||0);
+  $('#testSerious').value = String(t.serious||0);
+  $('#testDangerous').value = String(t.dangerous||0);
+  $('#testExaminerAction').value = t.examinerAction || 'no';
+  $('#testNotes').value = t.notes || '';
+  show('testModal');
+}
+
+function saveTest(){
+  const id = $('#testId').value;
+  const learnerId = $('#testLearnerSelect').value;
+  const date = $('#testDate').value;
+  const result = $('#testResult').value;
+  if (!learnerId){ alert('Please choose a learner.'); return; }
+  if (!date){ alert('Please enter the test date.'); return; }
+  
+  const data = {
+    id: id || makeId(),
+    learnerId, date, result,
+    minor: Math.max(0, parseInt($('#testMinor').value||'0',10) || 0),
+    serious: Math.max(0, parseInt($('#testSerious').value||'0',10) || 0),
+    dangerous: Math.max(0, parseInt($('#testDangerous').value||'0',10) || 0),
+    examinerAction: $('#testExaminerAction').value,
+    notes: $('#testNotes').value.trim(),
+    createdAt: new Date().toISOString()
+  };
+  
+  const linked = bookings.find(b => b.type === 'test' && b.learnerId === learnerId && b.date === date);
+  if (linked) data.bookingId = linked.id;
+  
+  if (id){
+    const existing = testResults.find(x => x.id === id);
+    if (existing) Object.assign(existing, data);
+  } else {
+    testResults.push(data);
+  }
+
+  if (data.result === 'pass' || data.result === 'fail') {
+    if (linked) {
+      linked.status = 'completed';
+    }
+  } else if (data.result === 'pending') {
+    if (linked && linked.status === 'completed') {
+      linked.status = 'booked';
+    }
+  }
+
+  save();
+  hide('testModal');
+}
+
+function openLearnerHistory(id){
+  const l = learner(id); if (!l) return;
+  activeHistoryLearnerId = id;
+  const history = bookings.filter(b => b.learnerId === id).slice().sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));
+  const completed = history.filter(b => b.status === 'completed');
+  const completedHours = completed.reduce((s,b)=>s+Number(b.duration||0),0);
+  const learnerTests = testResults.filter(t => t.learnerId === id);
+  const passes = learnerTests.filter(t => t.result === 'pass').length;
+  const fails = learnerTests.filter(t => t.result === 'fail').length;
+
+  $('#learnerHistoryTitle').textContent = 'Lesson history · ' + l.name;
+  $('#learnerHistorySummary').innerHTML =
+    `<div class="history-stat"><small>Contact / address</small><strong style="font-size:13px">\( {esc(l.phone||'—')}<br> \){esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>` +
+    `<div class="history-stat"><small>Credit balance</small><strong class="\( {Number(l.credits)<0?'credit negative':''}"> \){roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</strong></div>` +
+    `<div class="history-stat"><small>Lessons completed</small><strong>\( {completed.length} ( \){completedHours.toFixed(1).replace(/\.0$/,'')}h)</strong></div>` +
+    `<div class="history-stat"><small>Tests · P / F</small><strong>${passes} ✓ · ${fails} ✗</strong></div>`;
+
+  const opening = Number(l.openingCredits||0);
+  const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0),0);
+  const deducted = bookings.filter(b=>b.learnerId===id && b.creditApplied).reduce((s,b)=>s+Number(b.duration||0),0);
+  $('#learnerBalanceBreakdown').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div><small style="color:var(--muted)">Opening</small><div><b>\( {roundHalf(opening).toFixed(1).replace(/\.0 \)/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">+ Credits added</small><div style="color:var(--green)"><b>+\( {roundHalf(txSum).toFixed(1).replace(/\.0 \)/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">− Hours used</small><div style="color:var(--red)"><b>−\( {roundHalf(deducted).toFixed(1).replace(/\.0 \)/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">= Balance</small><div class="\( {Number(l.credits)<0?'credit negative':''}"><b> \){roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+    </div>`;
+
+  renderLearnerProgress(l);
+  renderLearnerTests(learnerTests);
+  renderLearnerCancellations(l, history);
+  \( ('#learnerLessonHistory').innerHTML = history.length ? `<div class="lesson-history-list"> \){history.map(b => `
+    <button type="button" class="lesson-history-card" onclick="openLessonDetails('${b.id}')">
+      <span class="lesson-history-main">
+        <strong>${esc(b.date||'Date not set')} · ${esc(b.start||'Time not set')}</strong>
+        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)}h · \( {statusLabel(b)} \){b.creditApplied?' · credit used':''}</span>
+      </span>
+      <span class="history-arrow">›</span>
+    </button>`).join('')}</div>` : '<div class="empty">No lessons recorded yet.</div>';
+  renderTransactions(l);
+  show('learnerHistoryModal');
+}
+
+function renderLearnerTests(list){
+  if (!list.length){ $('#learnerTestHistory').innerHTML = '<div class="empty">No test results recorded for this learner.</div>'; return; }
+  const sorted = list.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  \( ('#learnerTestHistory').innerHTML = `<div class="test-list"> \){sorted.map(t => {
+    const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : t.result === 'pending' ? 'pending' : 'not-taken';
+    const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : t.result === 'pending' ? '⏳ Pending Result' : '— Not taken';
+    return `<div class="test-card \( {cls}" style="cursor:pointer" onclick="editTest(' \){t.id}')">
+      <div class="test-card-main"><strong>\( {esc(t.date)}</strong><div class="meta" style="color: \){t.result==='pending'?'var(--gold)':'var(--muted)'}">\( {resultLabel} \){t.notes?' · '+esc(t.notes):''}</div></div>
+      <div class="test-card-stats">
+        <div class="test-stat-mini"><span class="v">${Number(t.minor||0)}</span><span class="l">Minor</span></div>
+        <div class="test-stat-mini \( {Number(t.serious)>0?'danger':''}"><span class="v"> \){Number(t.serious||0)}</span><span class="l">Serious</span></div>
+        <div class="test-stat-mini \( {Number(t.dangerous)>0?'danger':''}"><span class="v"> \){Number(t.dangerous||0)}</span><span class="l">Dangerous</span></div>
+        <div class="test-stat-mini \( {t.examinerAction==='yes'?'danger':'good'}"><span class="v"> \){t.examinerAction==='yes'?'Y':'N'}</span><span class="l">Examiner</span></div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderLearnerCancellations(l, history){
+  const cancels = history.filter(b => isCancelled(b));
+  if (!cancels.length){
+    $('#learnerCancellations').innerHTML = '<div class="empty">No cancellations or no-shows recorded.</div>';
+    return;
+  }
+  const chargedCount = cancels.filter(b => b.status === 'cancelled-charged').length;
+  const freeCount = cancels.filter(b => b.status === 'cancelled-free' || b.status === 'noshow').length;
+  const summary = `<div class="helper" style="margin-bottom:8px">${cancels.length} recorded · ${chargedCount} charged · ${freeCount} not charged</div>`;
+  \( ('#learnerCancellations').innerHTML = summary + `<div class="cancel-history-list"> \){cancels.map(b => `
+    <div class="cancel-history-item">
+      <div class="cancel-history-head"><span>${esc(b.date||'—')} at ${esc(b.start||'—')} · \( {b.duration}h</span><span> \){statusLabel(b)}</span></div>
+      <div class="cancel-history-reason \( {b.cancelReason?'':'empty'}"> \){b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>
+    </div>`).join('')}</div>`;
+}
+
+function renderTransactions(l){
+  const payments = Array.isArray(l.transactions) ? l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
+  \( ('#learnerPaymentHistory').innerHTML = payments.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody> \){payments.map(t=>`
+    <tr>
+      <td>\( {esc(t.date||'')}</td><td> \){Number(t.hours||0)}h</td><td>£\( {Number(t.amount||0).toFixed(2)}</td><td> \){esc(t.note||'—')}</td>
+      <td><button class="secondary danger" onclick="deleteTransaction('\( {l.id}',' \){t.id}')">✕</button></td>
+    </tr>`).join('')}</tbody></table></div>` : '<div class="empty">No credit or payment entries yet.</div>';
+}
+
+function deleteTransaction(learnerId, txnId){
+  const l = learner(learnerId); if (!l) return;
+  const t = (l.transactions||[]).find(x=>x.id===txnId); if (!t) return;
+  if (!confirm(`Delete this entry?\n\n${t.date} · \( {Number(t.hours||0)}h · £ \){Number(t.amount||0).toFixed(2)}\n${t.note||''}`)) return;
+  l.transactions = l.transactions.filter(x=>x.id!==txnId);
+  save();
+  if (activeHistoryLearnerId === learnerId) openLearnerHistory(learnerId);
+}
+
+function openLessonDetails(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  activeLessonDetailsId = id;
+  const l = learner(b.learnerId);
+  $('#lessonDetailsTitle').textContent = (l?.name||'Learner') + ' · Lesson details';
+  $('#lessonDetailsMeta').innerHTML = `
+    <div class="lesson-detail-stat"><small>Date</small><strong>${esc(b.date||'—')}</strong></div>
+    <div class="lesson-detail-stat"><small>Start time</small><strong>\( {esc(b.start||'—')} \){b.testTime?' · Test '+esc(b.testTime):''}</strong></div>
+    <div class="lesson-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
+    <div class="lesson-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
+    <div class="lesson-detail-stat"><small>Status</small><strong>${statusLabel(b)}</strong></div>
+    <div class="lesson-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>`;
+  const cancelBlock = $('#lessonDetailsCancelBlock');
+  cancelBlock.innerHTML = isCancelled(b)
+    ? `<h2>Cancellation reason</h2><div class="cancel-reason-display \( {b.cancelReason?'':'empty-reflection'}"> \){b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>`
+    : '';
+  const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
+  const testBlock = $('#lessonDetailsTestBlock');
+  if (tr){
+    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : tr.result === 'pending' ? '⏳ Pending' : '— Not taken';
+    testBlock.innerHTML = `<h2>Practical test result</h2>
+      <div class="lesson-detail-meta">
+        <div class="lesson-detail-stat"><small>Result</small><strong>${resultLabel}</strong></div>
+        <div class="lesson-detail-stat"><small>Minor faults</small><strong>${Number(tr.minor||0)}</strong></div>
+        <div class="lesson-detail-stat"><small>Serious faults</small><strong>${Number(tr.serious||0)}</strong></div>
+        <div class="lesson-detail-stat"><small>Dangerous faults</small><strong>${Number(tr.dangerous||0)}</strong></div>
+        <div class="lesson-detail-stat"><small>Examiner action</small><strong>${tr.examinerAction==='yes'?'Yes':'No'}</strong></div>
+        <div class="lesson-detail-stat"><small>Test date</small><strong>${esc(tr.date)}</strong></div>
+      </div>
+      \( {tr.notes ? `<div class="reflection-reading"> \){esc(tr.notes)}</div>` : ''}`;
+  } else testBlock.innerHTML = '';
+  const fill = (sel,val,empty) => { const el=$(sel); el.textContent = val || empty; el.classList.toggle('empty-reflection', !val); };
+  fill('#lessonDetailsNotes', b.notes, 'No additional lesson notes recorded.');
+  fill('#lessonDetailsInstructorReflection', b.instructorReflection, 'No instructor reflection recorded.');
+  fill('#lessonDetailsLearnerReflection', b.learnerReflection, 'No learner reflection recorded.');
+  show('lessonDetailsModal');
+}
+
+function renderLearnerProgress(l){
+  const progress = l.progress || {};
+  const assessed = dvsaSkills.filter(s => progress[s] && progress[s].level && progress[s].level !== 'Not assessed');
+  const ready = dvsaSkills.filter(s => progress[s]?.level === 'Test standard').length;
+  const needs = dvsaSkills.filter(s => progress[s]?.level === 'Needs practice').length;
+  $('#learnerProgressSummary').innerHTML =
+    `<div style="margin-top:9px"><b>${assessed.length} of \( {dvsaSkills.length}</b> assessed · <b> \){ready}</b> test standard\( {needs?` · <b style="color:#b42318"> \){needs}</b> need practice`:''}</div>` +
+    (assessed.length ? dvsaSkills.filter(s=>progress[s]?.level && progress[s].level!=='Not assessed').map(s=>`<span class="progress-tag \( {progress[s].level==='Test standard'?'good':progress[s].level==='Needs practice'?'work':''}"> \){esc(s)}: ${esc(progress[s].level)}</span>`).join('') : '<div class="helper">No skills assessed yet.</div>');
+}
+
+function show(id){ $('#'+id).classList.remove('hidden'); }
+function hide(id){ $('#'+id).classList.add('hidden'); }
+
+function syncBookingTypeFields(){ $('#testTimeField').classList.toggle('hidden', $('#bookingType').value !== 'test'); }
+function syncBookingStatusFields(){
+  const s = $('#bookingStatus').value;
+  $('#cancelOptions').classList.toggle('hidden', s !== 'cancelled');
+  $('#noshowReasonField').classList.toggle('hidden', s !== 'noshow');
+}
+$('#bookingType').addEventListener('change', syncBookingTypeFields);
+$('#bookingStatus').addEventListener('change', syncBookingStatusFields);
+
+function newBooking(){
+  if (!learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').length){ alert('Please add an active learner first.'); return; }
+  $('#bookingForm').reset();
+  $('#bookingId').value = '';
+  $('#bookingTitle').textContent = 'Add booking';
+  $('#bookingDate').value = iso(today);
+  $('#bookingStatus').value = 'booked';
+  $('#testTimeField').classList.add('hidden');
+  $('#cancelOptions').classList.add('hidden');
+  $('#noshowReasonField').classList.add('hidden');
+  $('#cancelReason').value = '';
+  $('#noshowReason').value = '';
+  show('bookingModal');
+}
+function editBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  $('#bookingForm').reset();
+  $('#bookingId').value = b.id;
+  $('#bookingTitle').textContent = 'Edit booking';
+  $('#learnerSelect').value = b.learnerId;
+  $('#bookingType').value = b.type;
+  $('#bookingDate').value = b.date;
+  $('#startTime').value = b.start;
+  $('#duration').value = String(b.duration);
+  $('#testTime').value = b.testTime || '';
+  $('#bookingNotes').value = b.notes || '';
+  $('#pickupLocation').value = b.pickupLocation || '';
+  const isCancelStatus = b.status === 'cancelled-charged' || b.status === 'cancelled-free';
+  $('#bookingStatus').value = isCancelStatus ? 'cancelled' : (b.status || 'booked');
+  document.querySelector(`input[name="chargeOnCancel"][value="${b.status==='cancelled-charged'?'charge':'free'}"]`).checked = true;
+  $('#cancelReason').value = isCancelStatus ? (b.cancelReason || '') : '';
+  $('#noshowReason').value = (b.status === 'noshow') ? (b.cancelReason || '') : '';
+  $('#testTimeField').classList.toggle('hidden', b.type !== 'test');
+  $('#cancelOptions').classList.toggle('hidden', $('#bookingStatus').value !== 'cancelled');
+  $('#noshowReasonField').classList.toggle('hidden', $('#bookingStatus').value !== 'noshow');
+  show('bookingModal');
+}
+
+function completeBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  b.status = 'completed'; save();
+}
+function reopenBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  b.status = 'booked'; save();
+}
+function deleteBooking(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  const l = learner(b.learnerId);
+  if (!confirm(`Delete this booking?\n\n${(l?.name||'this learner')} · ${b.date} at \( {b.start}\n\n \){b.creditApplied?'Credits previously deducted will be restored. ':''}Cannot be undone.`)) return;
+  bookings = bookings.filter(x=>x.id!==id);
+  save();
+}
+function deleteLearner(id){
+  const l = learner(id); if (!l) return;
+  const linked = bookings.filter(b => b.learnerId === id);
+  if (!confirm(`Delete learner \( {l.name}?\n\n \){linked.length} linked booking(s) will also be deleted.\n\nThis cannot be undone.`)) return;
+  learners = learners.filter(x=>x.id!==id);
+  bookings = bookings.filter(b => b.learnerId !== id);
+  testResults = testResults.filter(t => t.learnerId !== id);
+  save();
+}
+
+function openReflection(id){
+  const b = bookings.find(x=>x.id===id); if (!b) return;
+  activeReflectionBookingId = id;
+  const l = learner(b.learnerId);
+  $('#reflectionTitle').textContent = 'Reflection · ' + (l?.name||'Learner') + ' · ' + b.date;
+  $('#instructorReflection').value = b.instructorReflection || '';
+  $('#learnerReflection').value = b.learnerReflection || '';
+  show('reflectionModal');
+}
+function saveReflection(){
+  const b = bookings.find(x=>x.id===activeReflectionBookingId); if (!b) return;
+  b.instructorReflection = $('#instructorReflection').value.trim();
+  b.learnerReflection = $('#learnerReflection').value.trim();
+  save(); hide('reflectionModal');
+  if (activeLessonDetailsId === b.id) openLessonDetails(b.id);
+}
+
+function openCreditModal(id){
+  const l = learner(id); if (!l) return;
+  activeCreditLearnerId = id;
+  $('#creditLearnerLabel').textContent = 'Learner: ' + l.name + ' · Current balance: ' + roundHalf(l.credits) + 'h';
+  $('#creditHours').value = '0';
+  $('#paymentAmount').value = '0';
+  $('#creditNote').value = '';
+  renderCreditHistory(l);
+  show('creditModal');
+}
+function renderCreditHistory(l){
+  const entries = Array.isArray(l.transactions) ? l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
+  \( ('#creditHistory').innerHTML = entries.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody> \){entries.map(t=>`
+    <tr><td>\( {esc(t.date||'')}</td><td> \){Number(t.hours||0)}h</td><td>£\( {Number(t.amount||0).toFixed(2)}</td><td> \){esc(t.note||'—')}</td>
+    <td><button class="secondary danger" onclick="deleteTransaction('\( {l.id}',' \){t.id}')">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No entries yet.</div>';
+}
+function saveCreditEntry(){
+  const l = learner(activeCreditLearnerId); if (!l) return;
+  const hoursRaw = $('#creditHours').value, amountRaw = $('#paymentAmount').value;
+  const hours = Number(hoursRaw), amount = Number(amountRaw);
+  if (hoursRaw==='' || !Number.isFinite(hours) || hours<0 || amountRaw==='' || !Number.isFinite(amount) || amount<0){
+    alert('Enter valid non-negative amounts.'); return;
+  }
+  if (hours === 0 && amount === 0){ alert('Enter credits or an amount received.'); return; }
+  const entry = { id: makeId(), date: iso(new Date()), createdAt: new Date().toISOString(), hours, amount, note: $('#creditNote').value.trim() };
+  if (!Array.isArray(l.transactions)) l.transactions = [];
+  l.transactions.push(entry);
+  save();
+  $('#creditLearnerLabel').textContent = 'Learner: ' + l.name + ' · Current balance: ' + roundHalf(l.credits) + 'h';
+  $('#creditHours').value = '0'; $('#paymentAmount').value = '0'; $('#creditNote').value = '';
+  renderCreditHistory(l);
+}
+
+function openProgressEditor(){
+  const l = learner(activeProgressLearnerId); if (!l) return;
+  $('#progressTitle').textContent = 'DVSA skills progress · ' + l.name;
+  const progress = l.progress || {};
+  $('#progressFields').innerHTML = dvsaSkills.map((skill,i)=>{
+    const item = progress[skill] || {};
+    return `<div class="progress-item">
+      <label for="progressLevel\( {i}"> \){esc(skill)}</label>
+      <select id="progressLevel\( {i}"> \){progressLevels.map(level=>`<option value="${esc(level)}" \( {((item.level||'Not assessed')===level)?'selected':''}> \){esc(level)}</option>`).join('')}</select>
+      <textarea id="progressNote\( {i}" rows="2" placeholder="Note"> \){esc(item.note||'')}</textarea>
+    </div>`;
+  }).join('');
+  show('progressModal');
+}
+function saveLearnerProgress(){
+  const l = learner(activeProgressLearnerId); if (!l) return;
+  const progress = {};
+  dvsaSkills.forEach((skill,i)=>{
+    const level = $('#progressLevel'+i).value;
+    const note = $('#progressNote'+i).value.trim();
+    if (level !== 'Not assessed' || note) progress[skill] = { level, note };
+  });
+  l.progress = progress;
+  save();
+  hide('progressModal');
+  openLearnerHistory(l.id);
+}
+
+function saveBooking(){
+  const id = $('#bookingId').value;
+  const old = bookings.find(b=>b.id===id);
+  const statusRaw = $('#bookingStatus').value;
+  let status = statusRaw;
+  let cancelReason = '';
+  if (statusRaw === 'cancelled'){
+    const charge = document.querySelector('input[name="chargeOnCancel"]:checked')?.value === 'charge';
+    status = charge ? 'cancelled-charged' : 'cancelled-free';
+    cancelReason = $('#cancelReason').value.trim();
+  } else if (statusRaw === 'noshow'){
+    cancelReason = $('#noshowReason').value.trim();
+  }
+  const b = {
+    id: id || makeId(),
+    learnerId: $('#learnerSelect').value,
+    type: $('#bookingType').value,
+    date: $('#bookingDate').value,
+    start: $('#startTime').value,
+    duration: Number($('#duration').value),
+    testTime: $('#bookingType').value === 'test' ? $('#testTime').value : '',
+    notes: $('#bookingNotes').value,
+    pickupLocation: $('#pickupLocation').value.trim(),
+    status,
+    cancelReason
+  };
+  if (!b.learnerId){ alert('Please choose a learner.'); return; }
+  if (!b.date || !b.start){ alert('Please enter the date and start time.'); return; }
+  if (!Number.isFinite(b.duration) || b.duration < 0.5){ alert('Please enter a valid duration of at least 0.5 hours.'); return; }
+  if (b.type === 'test' && !b.testTime){ alert('Please enter the actual DVSA test time.'); return; }
+  if (status === 'booked'){
+    const start = toMinutes(b.start), end = start + b.duration*60;
+    const clashes = bookings.filter(x => x.id !== b.id && x.date === b.date && !isCancelled(x))
+      .filter(x => {
+        const xs = toMinutes(x.start), xe = xs + Number(x.duration||0)*60;
+        return start < xe && xs < end;
+      });
+    if (clashes.length){
+      const names = clashes.map(x => (learner(x.learnerId)?.name||'Another learner') + ' (' + x.start + ', ' + x.duration + 'h)').join('\n');
+      if (!confirm('This booking overlaps with:\n\n' + names + '\n\nSave anyway?')) return;
+    }
+  }
+  if (old){
+    if (old.learnerId !== b.learnerId) delete old.creditApplied;
+    Object.assign(old, b);
+  } else {
+    bookings.push(b);
+  }
+  save();
+  hide('bookingModal');
+}
+
+function addLearner(){
+  $('#learnerForm').reset();
+  $('#learnerId').value = '';
+  $('#learnerTitle').textContent = 'Add learner';
+  $('#learnerCredits').value = '0';
+  $('#learnerStatus').value = 'active';
+  show('learnerModal');
+}
+function editLearner(id){
+  const l = learner(id); if (!l) return;
+  $('#learnerId').value = id;
+  $('#learnerTitle').textContent = 'Edit learner';
+  $('#learnerName').value = l.name;
+  $('#learnerPhone').value = l.phone || '';
+  $('#learnerEmail').value = l.email || '';
+  $('#learnerAddress').value = l.address || '';
+  $('#learnerPostcode').value = l.postcode || '';
+  $('#learnerCredits').value = l.credits;
+  $('#learnerStatus').value = l.status || 'active';
+  show('learnerModal');
+}
+function saveLearner(){
+  const name = $('#learnerName').value.trim();
+  const creditsValue = $('#learnerCredits').value;
+  const statusValue = $('#learnerStatus').value;
+  if (!name){ alert('Please enter the learner name.'); $('#learnerName').focus(); return; }
+  if (creditsValue === '' || !Number.isFinite(Number(creditsValue))){ alert('Please enter a valid credit balance.'); return; }
+  const id = $('#learnerId').value;
+  const existing = id ? learner(id) : null;
+  let openingCredits;
+  if (existing){
+    const txSum = (existing.transactions||[]).reduce((s,t)=>s+Number(t.hours||0),0);
+    const deducted = bookings.filter(b=>b.learnerId===existing.id && b.creditApplied).reduce((s,b)=>s+Number(b.duration||0),0);
+    openingCredits = roundHalf(Number(creditsValue) - txSum + deducted);
+  } else {
+    openingCredits = roundHalf(creditsValue);
+  }
+  const l = {
+    ...(existing || {}),
+    id: id || makeId(),
+    name,
+    phone: $('#learnerPhone').value.trim(),
+    email: $('#learnerEmail').value.trim(),
+    address: $('#learnerAddress').value.trim(),
+    postcode: $('#learnerPostcode').value.trim().toUpperCase(),
+    credits: roundHalf(creditsValue),
+    openingCredits,
+    status: statusValue
+  };
+  if (existing) Object.assign(existing, l); else learners.push(l);
+  save();
+  hide('learnerModal');
+}
+
+function setTab(name){
+  document.querySelectorAll('.top-tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === name));
+  ['planner','overview','tests','learners'].forEach(t => {
+    const el = $('#' + t + 'View');
+    if (el) el.classList.toggle('hidden', t !== name);
+  });
+}
+document.querySelectorAll('.top-tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+document.querySelectorAll('#statusFilter .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#statusFilter .chip').forEach(c => c.classList.toggle('active', c === chip));
+    statusFilter = chip.dataset.filter;
+    renderPlanner();
+  });
+});
+document.querySelectorAll('#learnerFilter .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#learnerFilter .chip').forEach(c => c.classList.toggle('active', c === chip));
+    learnerFilter = chip.dataset.filter;
+    renderLearnersTable();
+  });
+});
+
+function exportBackup(){
+  const payload = { app: 'BSN Driving School', exportedAt: new Date().toISOString(), learners, bookings, testResults };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BSN-Driving-School-backup-' + iso(new Date()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  alert('Backup downloaded.');
+}
+function importBackup(){ $('#importBackupFile').value = ''; $('#importBackupFile').click(); }
+function handleImportFile(file){
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data.learners) || !Array.isArray(data.bookings)){
+        alert('This file does not look like a valid BSN backup.'); return;
+      }
+      if (!confirm(`Import ${data.learners.length} learners and ${data.bookings.length} bookings?\n\nThis will REPLACE your current data.`)) return;
+      learners = data.learners;
+      bookings = data.bookings;
+      testResults = Array.isArray(data.testResults) ? data.testResults : [];
+      save();
+      alert('Backup imported.');
+    } catch(err){
+      alert('Could not read this file: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+$('#exportBackupBtn').addEventListener('click', exportBackup);
+$('#importBackupBtn').addEventListener('click', importBackup);
+$('#importBackupFile').addEventListener('change', e => handleImportFile(e.target.files[0]));
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'learnerSearch') renderLearnersTable();
+});
+
+function exportLearnerData(){
+  const l = learner(activeHistoryLearnerId); if (!l) return;
+  const learnerBookings = bookings.filter(b => b.learnerId === l.id);
+  const learnerTests = testResults.filter(t => t.learnerId === l.id);
+  const payload = { app:'BSN Driving School', exportedAt:new Date().toISOString(), learner:l, bookings:learnerBookings, testResults:learnerTests };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BSN-' + (l.name||'learner').replace(/\s+/g,'-') + '-' + iso(new Date()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function exportICSForBooking(){
+  const b = bookings.find(x => x.id === activeLessonDetailsId); if (!b) return;
+  const l = learner(b.learnerId);
+  const startDate = b.date.replace(/-/g,'');
+  const [hh,mm] = (b.start||'09:00').split(':');
+  const start = `\( {startDate}T \){hh}${mm}00`;
+  const endMs = new Date(`\( {b.date}T \){b.start||'09:00'}:00`).getTime() + Number(b.duration||0)*60000;
+  const e = new Date(endMs);
+  const end = `\( {e.getFullYear()} \){String(e.getMonth()+1).padStart(2,'0')}\( {String(e.getDate()).padStart(2,'0')}T \){String(e.getHours()).padStart(2,'0')}${String(e.getMinutes()).padStart(2,'0')}00`;
+  const dtstamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const summary = (b.type==='test'?'DVSA Driving Test':'Driving Lesson') + ' · ' + (l?.name||'Learner');
+  const location = [b.pickupLocation, l?.address, l?.postcode].filter(Boolean).join(', ');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BSN//EN','BEGIN:VEVENT',`UID:\( {b.id}@bsn`,`DTSTAMP: \){dtstamp}`,`DTSTART:\( {start}`,`DTEND: \){end}`,`SUMMARY:\( {summary}`,location?`LOCATION: \){location}`:'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (l?.name||'lesson').replace(/\s+/g,'-') + '-' + b.date + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+$('#prevWeek').onclick = () => { weekStart.setDate(weekStart.getDate()-7); renderPlanner(); };
+$('#nextWeek').onclick = () => { weekStart.setDate(weekStart.getDate()+7); renderPlanner(); };
+$('#thisWeek').onclick = () => { weekStart = mondayOf(today); renderPlanner(); };
+$('#viewToggle').onclick = () => { dayView = !dayView; storage.set('bsn_day_view', dayView ? '1' : '0'); renderPlanner(); };
+
+$('#addBookingBtn').onclick = newBooking;
+$('#addLearnerBtn').onclick = addLearner;
+$('#addLearnerBtn2').onclick = addLearner;
+$('#addTestBtn').onclick = newTestResult;
+$('#saveBookingBtn').addEventListener('click', saveBooking);
+$('#saveLearnerBtn').addEventListener('click', saveLearner);
+$('#saveCreditBtn').addEventListener('click', saveCreditEntry);
+$('#saveReflectionBtn').addEventListener('click', saveReflection);
+$('#saveProgressBtn').addEventListener('click', saveLearnerProgress);
+$('#saveTestBtn').addEventListener('click', saveTest);
+$('#editProgressBtn').addEventListener('click', openProgressEditor);
+$('#editLessonReflectionBtn').addEventListener('click', () => {
+  if (!activeLessonDetailsId) return;
+  hide('lessonDetailsModal');
+  openReflection(activeLessonDetailsId);
+});
+$('#exportLearnerBtn').addEventListener('click', exportLearnerData);
+$('#addToCalendarBtn').addEventListener('click', exportICSForBooking);
+
+$('#bookingForm').addEventListener('submit', e => { e.preventDefault(); saveBooking(); });
+$('#learnerForm').addEventListener('submit', e => { e.preventDefault(); saveLearner(); });
+$('#testForm').addEventListener('submit', e => { e.preventDefault(); saveTest(); });
+
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hide(b.dataset.close)));
+
+if (storage.get('bsn_notice_dismissed') === '1') $('#noticeBar').style.display = 'none';
+$('#dismissNotice').addEventListener('click', () => { storage.set('bsn_notice_dismissed','1'); $('#noticeBar').style.display = 'none'; });
+
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea,select')) return;
+  if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); newBooking(); }
+  else if (e.key === 'l' || e.key === 'L'){ e.preventDefault(); addLearner(); }
+  else if (e.key === 't' || e.key === 'T'){ e.preventDefault(); newTestResult(); }
+});
+
+window.addEventListener('storage', e => {
+  if (['bsn_demo_learners','bsn_demo_bookings','bsn_demo_testresults'].includes(e.key)){
+    learners = readList('bsn_demo_learners');
+    bookings = readList('bsn_demo_bookings');
+    testResults = readList('bsn_demo_testresults');
+    render();
+  }
+});
+
+let touchStartX = 0;
+const calWrapper = $('#calendarWrapper');
+if (calWrapper) {
+  calWrapper.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, {passive: true});
+  
+  calWrapper.addEventListener('touchend', e => {
+    const touchEndX = e.changedTouches[0].screenX;
+    const diff = touchEndX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        weekStart.setDate(weekStart.getDate()-7); 
+      } else {
+        weekStart.setDate(weekStart.getDate()+7); 
+      }
+      renderPlanner();
+    }
+  }, {passive: true});
+}
+
+syncAllBookingFlags();
+recomputeAllCredits();
+render();
+
+setInterval(autoCompletePastLessons, 60000);
+</script>
+
+<script type='module'>
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyAeB5Egmmo4orJqDAu6WEYxTDXzlUsTw-E',
+  authDomain: 'bsn-driving-school.firebaseapp.com',
+  projectId: 'bsn-driving-school',
+  storageBucket: 'bsn-driving-school.firebasestorage.app',
+  messagingSenderId: '333048685802',
+  appId: '1:333048685802:web:8fdb147f5301ec0f066393'
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+enableIndexedDbPersistence(db).catch(err => {
+  if (err.code === 'failed-precondition') console.warn('Offline persistence: multiple tabs open.');
+  else if (err.code === 'unimplemented') console.warn('Offline persistence: browser not supported.');
+});
+
+const $ = s => document.querySelector(s);
+let currentUser = null;
+let saveQueue = Promise.resolve();
+let unsubscribeSnapshot = null;
+let ignoreNextSnapshot = false;
+const main = $('#appMain');
+const loginPanel = $('#loginPanel');
+const loginStatus = $('#loginStatus');
+const cloudStatus = $('#cloudStatus');
+const bottomArea = $('#bottomArea');
+
+function showLogin(message=''){
+  main.style.display = 'none';
+  loginPanel.style.display = 'flex';
+  $('#signOutBtn').style.display = 'none';
+  if (bottomArea) bottomArea.classList.add('hidden');
+  loginStatus.textContent = message;
+  cloudStatus.textContent = 'Secure instructor workspace';
+}
+function showApp(){
+  loginPanel.style.display = 'none';
+  main.style.display = 'block';
+  $('#signOutBtn').style.display = 'inline-block';
+  if (bottomArea) bottomArea.classList.remove('hidden');
+  cloudStatus.textContent = 'Connected · cloud saving enabled';
+}
+
+$('#loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const email = $('#loginEmail').value.trim();
+  const password = $('#loginPassword').value;
+  const button = $('#loginButton');
+  button.disabled = true;
+  loginStatus.textContent = 'Signing in…';
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    loginStatus.textContent = error.code === 'auth/invalid-credential'
+      ? 'Email or password is incorrect. Please try again.'
+      : 'Unable to sign in: ' + (error.message || error.code);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('#signOutBtn').addEventListener('click', async () => {
+  if (unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+  await signOut(auth);
+});
+
+$('#forgotPasswordLink').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const email = $('#loginEmail').value.trim();
+  if (!email){ loginStatus.textContent = 'Enter your email above, then click “Forgot password?”'; return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    loginStatus.textContent = 'Password reset email sent to ' + email;
+  } catch (error){
+    loginStatus.textContent = 'Could not send reset email: ' + (error.message || error.code);
+  }
+});
+
+window.addEventListener('bsn:save', () => {
+  if (!currentUser) return;
+  const data = window.bsnGetLocalData();
+  const target = doc(db, 'instructors', currentUser.uid, 'appData', 'main');
+  ignoreNextSnapshot = true;
+  saveQueue = saveQueue.then(() => setDoc(target, {
+    learners: data.learners,
+    bookings: data.bookings,
+    testResults: data.testResults || [],
+    updatedAt: serverTimestamp()
+  })).then(() => {
+    if (currentUser) cloudStatus.textContent = 'Connected · all changes saved';
+  }).catch(error => {
+    console.error('Cloud save failed:', error);
+    cloudStatus.textContent = 'Save problem · check your connection';
+    alert('Your latest changes could not be saved to the cloud. Please check your internet connection and try again.');
+  });
+});
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user){
+    if (unsubscribeSnapshot){ unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+    showLogin();
+    return;
+  }
+  loginStatus.textContent = 'Loading your records…';
+  cloudStatus.textContent = 'Connecting to your private database…';
+  const target = doc(db, 'instructors', user.uid, 'appData', 'main');
+  try {
+    const snapshot = await getDoc(target);
+    if (snapshot.exists()){
+      window.bsnLoadData(snapshot.data());
+    } else {
+      const localData = window.bsnGetLocalData();
+      await setDoc(target, { ...localData, updatedAt: serverTimestamp() });
+      window.bsnLoadData(localData);
+    }
+    if (unsubscribeSnapshot) unsubscribeSnapshot();
+    unsubscribeSnapshot = onSnapshot(target, snap => {
+      if (!snap.exists()) return;
+      if (ignoreNextSnapshot){ ignoreNextSnapshot = false; return; }
+      window.bsnLoadData(snap.data());
+      cloudStatus.textContent = 'Synced · updated from another device';
+    }, err => {
+      console.error('Snapshot error:', err);
+      cloudStatus.textContent = 'Live sync error';
+    });
+    showApp();
+  } catch (error) {
+    console.error('Could not load Firestore data:', error);
+    await signOut(auth);
+    showLogin('Could not load your database. Check that the Firestore security rules were published correctly.');
+  }
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(reg => console.log('BSN PWA: Service Worker registered', reg.scope))
+      .catch(err => console.warn('BSN PWA: Service Worker registration failed', err));
+  });
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('BSN PWA: App installed');
+});
+</script>
+
+</body>
+</html>
