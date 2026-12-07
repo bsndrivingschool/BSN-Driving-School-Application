@@ -34,7 +34,7 @@
   --pink:#db2777;--pink-bg:#fce7f3;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#f7fafc;color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:140px;}
+body{margin:0;background:#f7fafc;color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:20px;}
 
 header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0e44704d;position:sticky;top:0;z-index:20;padding-top:max(16px,env(safe-area-inset-top))}
 .brand{font-size:20px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
@@ -44,12 +44,10 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 .header-actions button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .header-actions button:hover{background:rgba(255,255,255,.22)}
 
-.wrap{max-width:1440px;margin:auto;padding:20px;padding-bottom:20px;}
+.wrap{max-width:1440px;margin:auto;padding:20px;}
 
-/* Bottom Navigation and Actions */
+/* Bottom Navigation and Actions - Now in normal flow, smaller, hidden until login */
 .bottom-area {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
   background: #fff;
   border-top: 1px solid var(--line);
   z-index: 40;
@@ -57,6 +55,7 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
   display: flex;
   flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom);
+  margin-top: 20px;
 }
 
 .bottom-actions {
@@ -72,10 +71,10 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
   width: 100%;
 }
 
-.bottom-actions .top-info h1 { font-size: 16px; margin: 0; color: var(--primary-dark); }
+.bottom-actions .top-info h1 { font-size: 15px; margin: 0; color: var(--primary-dark); }
 .bottom-actions .top-info div { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.bottom-actions .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.bottom-actions button { padding: 8px 12px; font-size: 13px; }
+.bottom-actions .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.bottom-actions button { padding: 6px 10px; font-size: 12px; }
 
 .tabs {
   display: flex;
@@ -95,7 +94,6 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
   .bottom-actions { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; }
   .bottom-actions .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .bottom-actions .btn-group button { width: 100%; }
-  body { padding-bottom: 180px; }
 }
 
 .notice{background:linear-gradient(90deg,#fff4e0,#fff);border:1px solid #f5d89c;color:#68480d;padding:11px 15px;border-radius:10px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -539,7 +537,8 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<div class="bottom-area">
+<!-- Moved bottom area OUT of fixed positioning so it scrolls naturally -->
+<div class="bottom-area hidden" id="bottomArea">
   <div class="bottom-actions">
     <div class="top-info">
       <h1>Instructor dashboard</h1>
@@ -1030,7 +1029,8 @@ function renderSchoolMetrics(){
 
   // 4. Weekly Analysis Chart
   const weeks = [];
-  for (let i = 5; i >= 0; i--){
+  // 3 past weeks, current week, 2 future weeks
+  for (let i = 3; i >= -2; i--){
     const baseMonday = mondayOf(today);
     baseMonday.setDate(baseMonday.getDate() - i*7);
     weeks.push(baseMonday);
@@ -1823,9 +1823,7 @@ function setTab(name){
     const el = $('#' + t + 'View');
     if (el) el.classList.toggle('hidden', t !== name);
   });
-  // Removed window.scrollTo here to fix button clicks
 }
-
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
 function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
@@ -2020,11 +2018,13 @@ const main = $('#appMain');
 const loginPanel = $('#loginPanel');
 const loginStatus = $('#loginStatus');
 const cloudStatus = $('#cloudStatus');
+const bottomArea = $('#bottomArea');
 
 function showLogin(message=''){
   main.style.display = 'none';
   loginPanel.style.display = 'block';
   $('#signOutBtn').style.display = 'none';
+  bottomArea.classList.add('hidden');
   loginStatus.textContent = message;
   cloudStatus.textContent = 'Secure instructor workspace';
 }
@@ -2032,6 +2032,7 @@ function showApp(){
   loginPanel.style.display = 'none';
   main.style.display = 'block';
   $('#signOutBtn').style.display = 'inline-block';
+  bottomArea.classList.remove('hidden');
   cloudStatus.textContent = 'Connected · cloud saving enabled';
 }
 
