@@ -100,16 +100,18 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .view-toggle-btn { padding:5px 10px; font-size:12px; background:#f1f5f9; color:var(--primary-dark); border:1px solid var(--line); border-radius:6px; font-weight:600; cursor:pointer; }
 .view-toggle-btn:hover { background:var(--primary-light); }
 
-.calendar-wrapper { touch-action: pan-x pan-y; position:relative; } 
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;align-items:start}
+.calendar-wrapper{touch-action:pan-x pan-y;position:relative;display:flex;align-items:flex-start;width:100%;min-width:0;gap:0}
+.calendar-time-axis{flex:0 0 42px;width:42px;position:relative;z-index:5;background:#fff}
+.time-axis-head{height:52px;border-bottom:1px solid var(--line)}
+.time-axis-track{height:608px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px)}
+.time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
 .day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:8px;min-width:145px}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
-.dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px;height:52px;box-sizing:border-box}
 .day-timeline{height:608px;position:relative;margin-top:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px);border-left:1px solid #dce4eb;overflow:visible}
-.timeline-hour{position:absolute;left:0;right:0;height:1px;border-top:1px solid #dce4eb;pointer-events:none}
-.timeline-hour span{position:absolute;left:0;top:-8px;font-size:9px;color:#718096;background:#f8fafc;padding-right:3px}
-.timeline-bookings{position:absolute;left:31px;right:0;top:0;bottom:0}
+.timeline-bookings{position:absolute;left:0;right:0;top:0;bottom:0}
 .timeline-booking{position:absolute;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2}
 .timeline-booking .booking-time{font-size:10px;line-height:1.1}
 .timeline-booking .booking-name{font-size:10px;line-height:1.15;margin-top:1px}
@@ -127,8 +129,8 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .chip.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(21,94,145,.3)}
 
 .booking{border-radius:8px;padding:8px 9px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px;transition:transform .1s,box-shadow .12s;cursor:pointer;position:relative}
-.booking:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
-.booking:active{transform:translateY(0)}
+.booking:hover{box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.booking:active{filter:brightness(.98)}
 .booking.test{background:var(--purple-bg);border-left-color:var(--purple)}
 .booking.done{background:var(--green-bg);border-left-color:var(--green)}
 .booking.unpaid{background:var(--red-bg);border-left:4px solid var(--red);color:#7f1d1d}
@@ -371,6 +373,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     </div>
 
     <div class='calendar-wrapper' id='calendarWrapper'>
+      <div class='calendar-time-axis' aria-hidden='true'><div class='time-axis-head'></div><div class='time-axis-track' id='timeAxisTrack'></div></div>
       <div class='calendar' id='calendar'></div>
     </div>
     
@@ -781,7 +784,17 @@ const progressLevels = ['Not assessed','Needs practice','Developing','Consistent
 
 function mondayOf(d){ let x = new Date(d); x.setDate(x.getDate() - ((x.getDay()+6)%7)); x.setHours(0,0,0,0); return x; }
 function iso(d){ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); }
-function toMinutes(t){ const p = String(t||'0:0').split(':').map(Number); return (p[0]||0)*60 + (p[1]||0); }
+function toMinutes(t){
+  const raw = String(t||'').trim();
+  const m = raw.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  if (!m) return 0;
+  let h = Number(m[1]), mins = Number(m[2]);
+  if (mins < 0 || mins > 59) return 0;
+  const meridiem = (m[3]||'').toUpperCase();
+  if (meridiem) { if (h < 1 || h > 12) return 0; h = (h % 12) + (meridiem === 'PM' ? 12 : 0); }
+  if (h < 0 || h > 23) return 0;
+  return h*60 + mins;
+}
 function learner(id){ return learners.find(x=>x.id===id); }
 function isCharged(b){ return (b.status === 'completed' && b.paymentStatus !== 'unpaid') || b.status === 'cancelled-charged'; }
 function isCancelled(b){ return b.status === 'cancelled-charged' || b.status === 'cancelled-free' || b.status === 'noshow'; }
@@ -972,13 +985,14 @@ function renderPlanner(){
         .replace('class="booking ', 'class="booking timeline-booking ')
         .replace('title="Tap for options"', `style="top:${top}px;height:${height}px" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
     }).join('');
-    const hourLines = Array.from({length:17},(_,i)=>`<div class="timeline-hour" style="top:${i*38}px"><span>${String(6+i).padStart(2,'0')}:00</span></div>`).join('');
     return `<div class="day ${key===iso(today)?'today':''}">
       <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
-      <div class="day-timeline">${hourLines}<div class="timeline-bookings">${timelineBookings}</div></div>
+      <div class="day-timeline"><div class="timeline-bookings">${timelineBookings}</div></div>
       ${items.length && !timelineBookings.trim() ? '<div class="timeline-empty">Bookings outside 06:00–22:00</div>' : (!items.length ? '<div class="timeline-empty">No bookings</div>' : '')}
     </div>`;
   }).join('');
+  const axis = $('#timeAxisTrack');
+  if (axis) axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${i*38}px">${String(6+i).padStart(2,'0')}:00</div>`).join('');
 }
 
 function renderBookingCard(b, conflictIds){
