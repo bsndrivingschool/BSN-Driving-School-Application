@@ -413,31 +413,31 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
       </div>
       <div class="dvsa-list">
         <div class="dvsa-item">
-          <div class="dvsa-icon good">✓</div>
+          <div class="dvsa-icon" id="dvsaIconMinor">✓</div>
           <div class="dvsa-text">
             <div class="dvsa-title">Avg. Driving Faults</div>
-            <div class="dvsa-sub good" id="metricAvgDriving">0.00 per Test</div>
+            <div class="dvsa-sub" id="metricAvgDriving">0.00 per Test</div>
           </div>
         </div>
         <div class="dvsa-item">
-          <div class="dvsa-icon bad">✕</div>
+          <div class="dvsa-icon" id="dvsaIconSerious">✓</div>
           <div class="dvsa-text">
             <div class="dvsa-title">Avg. Serious Faults</div>
-            <div class="dvsa-sub bad" id="metricAvgSerious">0.00 per Test</div>
+            <div class="dvsa-sub" id="metricAvgSerious">0.00 per Test</div>
           </div>
         </div>
         <div class="dvsa-item">
-          <div class="dvsa-icon good">✓</div>
+          <div class="dvsa-icon" id="dvsaIconPass">✓</div>
           <div class="dvsa-text">
             <div class="dvsa-title">Practical Test Score</div>
-            <div class="dvsa-sub good" id="metricPassRate">0% Pass Rate</div>
+            <div class="dvsa-sub" id="metricPassRate">0% Pass Rate</div>
           </div>
         </div>
         <div class="dvsa-item">
-          <div class="dvsa-icon bad">✕</div>
+          <div class="dvsa-icon" id="dvsaIconAction">✓</div>
           <div class="dvsa-text">
             <div class="dvsa-title">Examiner Interaction</div>
-            <div class="dvsa-sub bad" id="metricExaminerAction">0.00% Took Action</div>
+            <div class="dvsa-sub" id="metricExaminerAction">0.00% Took Action</div>
           </div>
         </div>
       </div>
@@ -987,6 +987,22 @@ function renderSchoolMetrics(){
   $('#metricAvgSerious').textContent = `${avgSerious.toFixed(2)} per Test`;
   $('#metricPassRate').textContent = `${passRate.toFixed(0)}% Pass Rate`;
   $('#metricExaminerAction').textContent = `${actionPct.toFixed(2)}% Took Action`;
+
+  // Trigger logic
+  const isMinorBad = avgMinor >= 6.0;
+  const isSeriousBad = avgSerious >= 0.55;
+  const isPassBad = passRate <= 55;
+  const isActionBad = actionPct >= 10;
+
+  const setIcon = (id, isBad) => {
+    const el = $(id);
+    el.className = `dvsa-icon ${isBad ? 'bad' : 'good'}`;
+    el.textContent = isBad ? '✕' : '✓';
+  };
+  setIcon('#dvsaIconMinor', isMinorBad);
+  setIcon('#dvsaIconSerious', isSeriousBad);
+  setIcon('#dvsaIconPass', isPassBad);
+  setIcon('#dvsaIconAction', isActionBad);
 
   // Progress Bars
   // 1. Lesson Booked
@@ -1807,8 +1823,9 @@ function setTab(name){
     const el = $('#' + t + 'View');
     if (el) el.classList.toggle('hidden', t !== name);
   });
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  // Removed window.scrollTo here to fix button clicks
 }
+
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
 function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
