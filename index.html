@@ -44,22 +44,13 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 
 .wrap{max-width:1440px;margin:auto;padding:20px;}
 
-/* Login */
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 80px);padding:20px}
-.login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;width:min(420px,100%);box-shadow:0 8px 30px rgba(21,94,145,.12)}
-.login-card h1{margin:0 0 8px;font-size:22px;color:var(--primary-dark)}
-.login-card p{margin:0 0 22px;color:var(--muted);font-size:14px}
-.login-status{margin-top:14px;font-size:13px;color:var(--red);min-height:20px}
-.forgot-link{margin-top:14px;text-align:center}
-.forgot-link a{color:var(--primary);font-size:13px;cursor:pointer;text-decoration:underline}
-
 /* Navigation Tabs at the top */
 .top-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; background: #fff; padding: 6px; border-radius: 11px; border: 1px solid var(--line); box-shadow: 0 1px 4px #18364b08; }
 .top-tab { background: transparent; color: var(--muted); padding: 9px 16px; border-radius: 8px; font-weight: 650; font-size: 14px; border: 0; cursor: pointer; }
 .top-tab:hover { background: var(--primary-light); color: var(--primary-dark); }
 .top-tab.active { background: linear-gradient(135deg,#155e91,#0e4470); color: #fff; box-shadow: 0 2px 8px rgba(21,94,145,.3); }
 
-/* Bottom Actions Panel */
+/* Bottom Actions Panel (Inline, not fixed) */
 .bottom-area {
   background: #fff;
   border: 1px solid var(--line);
@@ -303,8 +294,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .test-fault-pill { padding:4px 10px; border-radius:20px; background:#f1f5f9; font-size:11px; font-weight:700; color:var(--muted); }
 .test-fault-pill.serious, .test-fault-pill.dangerous { background:var(--red-bg); color:var(--red); }
 .test-expand-icon { color:#cbd5e1; font-size:20px; align-self:center; flex-shrink:0; }
-
-footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -330,7 +319,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
   </div>
 </section>
 
-<main class='wrap' id='appMain' style='display:none'>
+<main class='wrap' id='appMain'>
   <div class='notice' id='noticeBar'>
     <span><b>Cloud-connected:</b> records saved to your private Firebase account. Export backups regularly.</span>
     <button id='dismissNotice'>Dismiss</button>
@@ -353,10 +342,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
     </div>
     
     <div class='planner-controls'>
-      <button class='view-toggle-btn' id='prevWeek'>‹ Prev</button>
-      <button class='view-toggle-btn' id='thisWeek'>Today</button>
-      <button class='view-toggle-btn' id='nextWeek'>Next ›</button>
       <button class='view-toggle-btn' id='viewToggle'>Day view</button>
+      <button class='view-toggle-btn' id='thisWeek'>Today</button>
       <div class='status-filter' id='statusFilter' style='margin-bottom:0; margin-left:auto;'>
         <div class='chip active' data-filter='all'>All</div>
         <div class='chip' data-filter='booked'>Booked</div>
@@ -378,7 +365,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
     </div>
   </section>
 
-  <!-- ================= OVERVIEW ================= -->
+  <!-- ================= OVERVIEW (SCHOOL METRICS) ================= -->
   <section id='overviewView' class='panel hidden' style='background:transparent; border:0; box-shadow:none; padding:0;'>
     
     <h2 class='school-metrics-title'>School Metrics</h2>
@@ -495,14 +482,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
           <span><span class='legend-box' style='background:#1f9e5a'></span> Delivered</span>
           <span><span class='legend-box' style='background:#e74c3c'></span> Cancelled</span>
         </div>
-        <div id='weeklyChartBars'></div>
+        <div id='weeklyChartBars'>
+          <!-- Bars generated here -->
+        </div>
       </div>
     </div>
 
   </section>
-<!-- ================= TESTS VIEW ================= -->
+
+  <!-- ================= TESTS VIEW ================= -->
   <section id='testsView' class='panel hidden'>
-    <div class='calendar-head' style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px'>
+    <div class='calendar-head'>
       <div><h2 style='margin:0'>Practical Tests</h2><small style='color:var(--muted)'>Future and past test results</small></div>
       <button id='addTestBtn' class='orange'>＋ Record test result</button>
     </div>
@@ -517,8 +507,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 
   <!-- ================= LEARNERS VIEW ================= -->
   <section id='learnersView' class='panel hidden'>
-    <div class='calendar-head' style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px'>
-      <h2 style='margin:0'>Learners &amp; credit balances</h2>
+    <div class='calendar-head'>
+      <h2>Learners &amp; credit balances</h2>
       <button id='addLearnerBtn2'>＋ Add learner</button>
     </div>
     
@@ -534,7 +524,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
   </section>
 
   <!-- ================= BOTTOM ACTIONS PANEL ================= -->
-  <div class='bottom-area' id='bottomArea'>
+  <div class='bottom-area hidden' id='bottomArea'>
     <div class='bottom-actions'>
       <div class='top-info'>
         <h1>Instructor dashboard</h1>
@@ -552,7 +542,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<!-- Modals -->
+<!-- Modals remain the same as before -->
 <div class='modal hidden' id='bookingDetailModal'><div class='dialog booking-detail-dialog'>
   <button class='close' data-close='bookingDetailModal'>✕</button>
   <div class='booking-detail-head'>
@@ -677,7 +667,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
   <div id='learnerHistorySummary' class='history-summary'></div>
   <div id='learnerBalanceBreakdown' style='background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px'></div>
   <div class='progress-overview'>
-    <div class='calendar-head' style='margin:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px'>
+    <div class='calendar-head' style='margin:0'>
       <div><h2 style='margin:0'>DVSA skills progress</h2><div class='helper'>Track development towards independent, test-standard driving.</div></div>
       <button type='button' id='editProgressBtn'>Update progress</button>
     </div>
@@ -791,7 +781,7 @@ function autoCompletePastLessons() {
   
   bookings.forEach(b => {
     if (b.status === 'booked' && b.date && b.start && b.duration) {
-      const endTime = new Date(`\( {b.date}T \){b.start}:00`);
+      const endTime = new Date(`${b.date}T${b.start}:00`);
       endTime.setMinutes(endTime.getMinutes() + (Number(b.duration) * 60));
       
       if (now > endTime) {
@@ -861,9 +851,9 @@ function render(){
   renderSchoolMetrics();
   renderLearnersTable();
   renderTestTracker();
-  \( ('#learnerSelect').innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value=" \){l.id}">${esc(l.name)}</option>`).join('');
+  $('#learnerSelect').innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
   const testSelect = $('#testLearnerSelect');
-  if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="\( {l.id}"> \){esc(l.name)}</option>`).join('');
+  if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
 }
 
 function renderPlanner(){
@@ -902,7 +892,7 @@ function renderPlanner(){
       });
     }
     return `<div class="day ${key===iso(today)?'today':''}">
-      <div class="dayhead">\( {d.toLocaleDateString('en-GB',{weekday:'long'})}<span> \){d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
+      <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
       ${items.length ? items.map(b => renderBookingCard(b, conflictIds)).join('') : '<div class="empty">No bookings</div>'}
     </div>`;
   }).join('');
@@ -939,16 +929,17 @@ function renderBookingCard(b, conflictIds){
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.postcode].filter(Boolean).join(', '))}&travelmode=driving`
     : '';
 
-  return `<div class="booking ${cls} \( {conflict}" onclick="openBookingDetail(' \){b.id}')" title="Tap for options">
+  return `<div class="booking ${cls} ${conflict}" onclick="openBookingDetail('${b.id}')" title="Tap for options">
     <div class="booking-tap-hint">⋯</div>
     <div class="booking-time">${esc(b.start)}</div>
     <div class="booking-name">${esc(l?.name||'Unknown learner')}</div>
     <div class="booking-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'}</div>
-    \( {postcode ? `<a class="booking-nav" href=" \){navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 ${esc(postcode)}</a>` : ''}
-    \( {statusPillHtml ? `<div class="status-row"> \){statusPillHtml}</div>` : ''}
+    ${postcode ? `<a class="booking-nav" href="${navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 ${esc(postcode)}</a>` : ''}
+    ${statusPillHtml ? `<div class="status-row">${statusPillHtml}</div>` : ''}
   </div>`;
 }
 
+/* SCHOOL METRICS OVERVIEW */
 function renderSchoolMetrics(){
   const activeLearners = learners.filter(l => l.status === 'active' || !l.status);
   $('#metricActivePupils').textContent = activeLearners.length;
@@ -959,12 +950,14 @@ function renderSchoolMetrics(){
   const owesCount = learners.filter(l => Number(l.credits||0) < 0).length;
   $('#metricPaymentsDue').textContent = owesCount;
 
+  // DVSA Standards Check
   const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
   const cutoffKey = iso(cutoff);
   const inWindow = testResults.filter(t => (t.date||'') >= cutoffKey);
   const taken = inWindow.filter(t => t.result === 'pass' || t.result === 'fail');
   
   const passCount = taken.filter(t => t.result === 'pass').length;
+  const failCount = taken.filter(t => t.result === 'fail').length;
   
   const avgMinor = taken.length ? (taken.reduce((s,t)=>s+Number(t.minor||0),0) / taken.length) : 0;
   const avgSerious = taken.length ? (taken.reduce((s,t)=>s+Number(t.serious||0),0) / taken.length) : 0;
@@ -972,11 +965,12 @@ function renderSchoolMetrics(){
   const actionCount = taken.filter(t => t.examinerAction === 'yes').length;
   const actionPct = taken.length ? (actionCount / taken.length * 100) : 0;
 
-  \( ('#metricAvgDriving').textContent = ` \){avgMinor.toFixed(2)} per Test`;
-  \( ('#metricAvgSerious').textContent = ` \){avgSerious.toFixed(2)} per Test`;
-  \( ('#metricPassRate').textContent = ` \){passRate.toFixed(0)}% Pass Rate`;
-  \( ('#metricExaminerAction').textContent = ` \){actionPct.toFixed(2)}% Took Action`;
+  $('#metricAvgDriving').textContent = `${avgMinor.toFixed(2)} per Test`;
+  $('#metricAvgSerious').textContent = `${avgSerious.toFixed(2)} per Test`;
+  $('#metricPassRate').textContent = `${passRate.toFixed(0)}% Pass Rate`;
+  $('#metricExaminerAction').textContent = `${actionPct.toFixed(2)}% Took Action`;
 
+  // Trigger logic
   const isMinorBad = avgMinor >= 6.0;
   const isSeriousBad = avgSerious >= 0.55;
   const isPassBad = passRate <= 55;
@@ -984,7 +978,6 @@ function renderSchoolMetrics(){
 
   const setIcon = (id, isBad) => {
     const el = $(id);
-    if (!el) return;
     el.className = `dvsa-icon ${isBad ? 'bad' : 'good'}`;
     el.textContent = isBad ? '✕' : '✓';
   };
@@ -993,34 +986,40 @@ function renderSchoolMetrics(){
   setIcon('#dvsaIconPass', isPassBad);
   setIcon('#dvsaIconAction', isActionBad);
 
+  // Progress Bars
+  // 1. Lesson Booked
   const pupilsWithBookings = new Set(bookings.filter(b => b.status === 'booked').map(b => b.learnerId));
   const activeBookedCount = activeLearners.filter(l => pupilsWithBookings.has(l.id)).length;
   const bookedPct = activeLearners.length ? Math.round((activeBookedCount / activeLearners.length) * 100) : 0;
-  \( ('#metricLessonBookedPct').textContent = ` \){bookedPct}%`;
-  \( ('#metricLessonBookedSub').textContent = ` \){activeBookedCount} of ${activeLearners.length} Pupils`;
-  \( ('#metricLessonBookedBar').style.width = ` \){bookedPct}%`;
+  $('#metricLessonBookedPct').textContent = `${bookedPct}%`;
+  $('#metricLessonBookedSub').textContent = `${activeBookedCount} of ${activeLearners.length} Pupils`;
+  $('#metricLessonBookedBar').style.width = `${bookedPct}%`;
 
-  \( ('#metricPassRateBig').textContent = ` \){passRate.toFixed(0)}%`;
-  \( ('#metricPassRateSub').textContent = ` \){passCount} of ${taken.length} Successful`;
-  \( ('#metricPassRateBar').style.width = ` \){passRate}%`;
+  // 2. Pass Rate
+  $('#metricPassRateBig').textContent = `${passRate.toFixed(0)}%`;
+  $('#metricPassRateSub').textContent = `${passCount} of ${taken.length} Successful`;
+  $('#metricPassRateBar').style.width = `${passRate}%`;
 
+  // 3. Cancelled Lessons
   const cutoff14 = new Date(today); cutoff14.setDate(cutoff14.getDate() - 14);
   const cutoff14Key = iso(cutoff14);
   const recentBookings = bookings.filter(b => b.date >= cutoff14Key && b.date <= iso(today));
   const recentCancelled = recentBookings.filter(b => isCancelled(b));
   const cancelPct = recentBookings.length ? Math.round((recentCancelled.length / recentBookings.length) * 100) : 0;
-  \( ('#metricCancelledPct').textContent = ` \){cancelPct}%`;
-  \( ('#metricCancelledSub').textContent = ` \){recentCancelled.length} of ${recentBookings.length} Lessons`;
-  \( ('#metricCancelledBar').style.width = ` \){cancelPct}%`;
+  $('#metricCancelledPct').textContent = `${cancelPct}%`;
+  $('#metricCancelledSub').textContent = `${recentCancelled.length} of ${recentBookings.length} Lessons`;
+  $('#metricCancelledBar').style.width = `${cancelPct}%`;
 
+  // 4. Weekly Analysis Chart
   const weeks = [];
+  // 3 past weeks, current week, 2 future weeks
   for (let i = 3; i >= -2; i--){
     const baseMonday = mondayOf(today);
     baseMonday.setDate(baseMonday.getDate() - i*7);
     weeks.push(baseMonday);
   }
   
-  let maxHours = 35;
+  let maxHours = 35; // Default scale max
   
   const chartData = weeks.map(m => {
     const sunday = new Date(m); sunday.setDate(sunday.getDate()+6);
@@ -1043,11 +1042,11 @@ function renderSchoolMetrics(){
     
     let barHtml = '';
     if (d.deliveredHrs > 0) {
-      barHtml = `<div class="chart-bar-fill green" style="width:\( {dWidth}%;"> \){d.deliveredHrs}</div>`;
+      barHtml = `<div class="chart-bar-fill green" style="width:${dWidth}%;">${d.deliveredHrs}</div>`;
     } else if (d.cancelledHrs > 0) {
       barHtml = `<div class="chart-bar-fill red" style="width:100%;">Cancelled</div>`;
     } else if (d.bookedHrs > 0) {
-      barHtml = `<div class="chart-bar-fill yellow" style="width:\( {bWidth}%;"> \){d.bookedHrs}</div>`;
+      barHtml = `<div class="chart-bar-fill yellow" style="width:${bWidth}%;">${d.bookedHrs}</div>`;
     }
     
     return `<div class="chart-row">
@@ -1084,7 +1083,7 @@ function openBookingDetail(id){
     <div class="booking-detail-stat"><small>Start time</small><strong>${esc(b.start)}</strong></div>
     <div class="booking-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
     <div class="booking-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
-    \( {b.testTime ? `<div class="booking-detail-stat"><small>DVSA test time</small><strong> \){esc(b.testTime)}</strong></div>` : ''}
+    ${b.testTime ? `<div class="booking-detail-stat"><small>DVSA test time</small><strong>${esc(b.testTime)}</strong></div>` : ''}
     <div class="booking-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>
     <div class="booking-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>
   `;
@@ -1189,7 +1188,7 @@ function renderLearnersTable(){
     return;
   }
 
-  \( ('#learnersTable').innerHTML = `<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody> \){filtered.map(l=>{
+  $('#learnersTable').innerHTML = `<div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Contact / address</th><th>Credits</th><th>Actions</th></tr></thead><tbody>${filtered.map(l=>{
     const owes = Number(l.credits) < 0;
     const lowCredit = Number(l.credits) < 3 && Number(l.credits) >= 0;
     const status = l.status || 'active';
@@ -1214,7 +1213,7 @@ function renderLearnersTable(){
 
     return `<tr>
       <td>
-        <button type="button" class="learner-name-link" onclick="openLearnerHistory('\( {l.id}')"> \){esc(l.name)}</button>
+        <button type="button" class="learner-name-link" onclick="openLearnerHistory('${l.id}')">${esc(l.name)}</button>
         <div class="learner-row-badges">
           ${status === 'inactive' ? '<span class="pill inactive">Inactive</span>' : ''}
           ${status === 'passed' ? '<span class="pill passed">Passed</span>' : ''}
@@ -1222,8 +1221,8 @@ function renderLearnersTable(){
           ${status === 'active' && !owes && lowCredit ? '<span class="pill lowcredit">Low credits</span>' : ''}
         </div>
       </td>
-      <td>\( {esc(l.phone||'—')}<br> \){esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td>
-      <td class="credit \( {Number(l.credits)<0?'negative':''}"> \){roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</td>
+      <td>${esc(l.phone||'—')}<br>${esc(l.email||'')}<br>${esc([l.address,l.postcode].filter(Boolean).join(', ')||'')}</td>
+      <td class="credit ${Number(l.credits)<0?'negative':''}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</td>
       <td>
         <div class="row-actions" style="margin-bottom: 6px;">
           <button class="secondary" onclick="openCreditModal('${l.id}')">Credits</button>
@@ -1309,17 +1308,17 @@ function renderTestTracker(){
 
     return `<div class="test-card-new" onclick="editTest('${t.id}')">
       <div class="test-badge-col">
-        <div class="test-badge-status \( {statusClass}"> \){statusLabel}</div>
+        <div class="test-badge-status ${statusClass}">${statusLabel}</div>
         <div class="test-badge-live">Live</div>
       </div>
       <div class="test-main-col">
         <div class="test-name">${esc(l?.name||'Unknown learner')}</div>
-        <div class="test-datetime">\( {dateStr} at <strong> \){startTime}</strong></div>
+        <div class="test-datetime">${dateStr} at <strong>${startTime}</strong></div>
         <div class="test-location">Test at <strong>${testTime}</strong></div>
         <div class="test-faults">
           <span class="test-fault-pill">${Number(t.minor||0)} Driver Faults</span>
-          <span class="test-fault-pill \( {Number(t.serious)>0?'serious':''}"> \){Number(t.serious||0)} Serious</span>
-          <span class="test-fault-pill \( {Number(t.dangerous)>0?'dangerous':''}"> \){Number(t.dangerous||0)} Dangerous</span>
+          <span class="test-fault-pill ${Number(t.serious)>0?'serious':''}">${Number(t.serious||0)} Serious</span>
+          <span class="test-fault-pill ${Number(t.dangerous)>0?'dangerous':''}">${Number(t.dangerous||0)} Dangerous</span>
         </div>
       </div>
       <div class="test-expand-icon">⌄</div>
@@ -1411,9 +1410,9 @@ function openLearnerHistory(id){
 
   $('#learnerHistoryTitle').textContent = 'Lesson history · ' + l.name;
   $('#learnerHistorySummary').innerHTML =
-    `<div class="history-stat"><small>Contact / address</small><strong style="font-size:13px">\( {esc(l.phone||'—')}<br> \){esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>` +
-    `<div class="history-stat"><small>Credit balance</small><strong class="\( {Number(l.credits)<0?'credit negative':''}"> \){roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</strong></div>` +
-    `<div class="history-stat"><small>Lessons completed</small><strong>\( {completed.length} ( \){completedHours.toFixed(1).replace(/\.0$/,'')}h)</strong></div>` +
+    `<div class="history-stat"><small>Contact / address</small><strong style="font-size:13px">${esc(l.phone||'—')}<br>${esc(l.address||'')}${l.postcode?'<br>'+esc(l.postcode):''}</strong></div>` +
+    `<div class="history-stat"><small>Credit balance</small><strong class="${Number(l.credits)<0?'credit negative':''}">${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</strong></div>` +
+    `<div class="history-stat"><small>Lessons completed</small><strong>${completed.length} (${completedHours.toFixed(1).replace(/\.0$/,'')}h)</strong></div>` +
     `<div class="history-stat"><small>Tests · P / F</small><strong>${passes} ✓ · ${fails} ✗</strong></div>`;
 
   const opening = Number(l.openingCredits||0);
@@ -1421,20 +1420,20 @@ function openLearnerHistory(id){
   const deducted = bookings.filter(b=>b.learnerId===id && b.creditApplied).reduce((s,b)=>s+Number(b.duration||0),0);
   $('#learnerBalanceBreakdown').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-      <div><small style="color:var(--muted)">Opening</small><div><b>\( {roundHalf(opening).toFixed(1).replace(/\.0 \)/,'')}h</b></div></div>
-      <div><small style="color:var(--muted)">+ Credits added</small><div style="color:var(--green)"><b>+\( {roundHalf(txSum).toFixed(1).replace(/\.0 \)/,'')}h</b></div></div>
-      <div><small style="color:var(--muted)">− Hours used</small><div style="color:var(--red)"><b>−\( {roundHalf(deducted).toFixed(1).replace(/\.0 \)/,'')}h</b></div></div>
-      <div><small style="color:var(--muted)">= Balance</small><div class="\( {Number(l.credits)<0?'credit negative':''}"><b> \){roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">Opening</small><div><b>${roundHalf(opening).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">+ Credits added</small><div style="color:var(--green)"><b>+${roundHalf(txSum).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">− Hours used</small><div style="color:var(--red)"><b>−${roundHalf(deducted).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
+      <div><small style="color:var(--muted)">= Balance</small><div class="${Number(l.credits)<0?'credit negative':''}"><b>${roundHalf(l.credits).toFixed(1).replace(/\.0$/,'')}h</b></div></div>
     </div>`;
 
   renderLearnerProgress(l);
   renderLearnerTests(learnerTests);
   renderLearnerCancellations(l, history);
-  \( ('#learnerLessonHistory').innerHTML = history.length ? `<div class="lesson-history-list"> \){history.map(b => `
+  $('#learnerLessonHistory').innerHTML = history.length ? `<div class="lesson-history-list">${history.map(b => `
     <button type="button" class="lesson-history-card" onclick="openLessonDetails('${b.id}')">
       <span class="lesson-history-main">
         <strong>${esc(b.date||'Date not set')} · ${esc(b.start||'Time not set')}</strong>
-        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)}h · \( {statusLabel(b)} \){b.creditApplied?' · credit used':''}</span>
+        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)}h · ${statusLabel(b)}${b.creditApplied?' · credit used':''}</span>
       </span>
       <span class="history-arrow">›</span>
     </button>`).join('')}</div>` : '<div class="empty">No lessons recorded yet.</div>';
@@ -1445,16 +1444,16 @@ function openLearnerHistory(id){
 function renderLearnerTests(list){
   if (!list.length){ $('#learnerTestHistory').innerHTML = '<div class="empty">No test results recorded for this learner.</div>'; return; }
   const sorted = list.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  \( ('#learnerTestHistory').innerHTML = `<div class="test-list"> \){sorted.map(t => {
+  $('#learnerTestHistory').innerHTML = `<div class="test-list">${sorted.map(t => {
     const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : t.result === 'pending' ? 'pending' : 'not-taken';
     const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : t.result === 'pending' ? '⏳ Pending Result' : '— Not taken';
-    return `<div class="test-card \( {cls}" style="cursor:pointer" onclick="editTest(' \){t.id}')">
-      <div class="test-card-main"><strong>\( {esc(t.date)}</strong><div class="meta" style="color: \){t.result==='pending'?'var(--gold)':'var(--muted)'}">\( {resultLabel} \){t.notes?' · '+esc(t.notes):''}</div></div>
+    return `<div class="test-card ${cls}" style="cursor:pointer" onclick="editTest('${t.id}')">
+      <div class="test-card-main"><strong>${esc(t.date)}</strong><div class="meta" style="color:${t.result==='pending'?'var(--gold)':'var(--muted)'}">${resultLabel}${t.notes?' · '+esc(t.notes):''}</div></div>
       <div class="test-card-stats">
         <div class="test-stat-mini"><span class="v">${Number(t.minor||0)}</span><span class="l">Minor</span></div>
-        <div class="test-stat-mini \( {Number(t.serious)>0?'danger':''}"><span class="v"> \){Number(t.serious||0)}</span><span class="l">Serious</span></div>
-        <div class="test-stat-mini \( {Number(t.dangerous)>0?'danger':''}"><span class="v"> \){Number(t.dangerous||0)}</span><span class="l">Dangerous</span></div>
-        <div class="test-stat-mini \( {t.examinerAction==='yes'?'danger':'good'}"><span class="v"> \){t.examinerAction==='yes'?'Y':'N'}</span><span class="l">Examiner</span></div>
+        <div class="test-stat-mini ${Number(t.serious)>0?'danger':''}"><span class="v">${Number(t.serious||0)}</span><span class="l">Serious</span></div>
+        <div class="test-stat-mini ${Number(t.dangerous)>0?'danger':''}"><span class="v">${Number(t.dangerous||0)}</span><span class="l">Dangerous</span></div>
+        <div class="test-stat-mini ${t.examinerAction==='yes'?'danger':'good'}"><span class="v">${t.examinerAction==='yes'?'Y':'N'}</span><span class="l">Examiner</span></div>
       </div>
     </div>`;
   }).join('')}</div>`;
@@ -1469,26 +1468,26 @@ function renderLearnerCancellations(l, history){
   const chargedCount = cancels.filter(b => b.status === 'cancelled-charged').length;
   const freeCount = cancels.filter(b => b.status === 'cancelled-free' || b.status === 'noshow').length;
   const summary = `<div class="helper" style="margin-bottom:8px">${cancels.length} recorded · ${chargedCount} charged · ${freeCount} not charged</div>`;
-  \( ('#learnerCancellations').innerHTML = summary + `<div class="cancel-history-list"> \){cancels.map(b => `
+  $('#learnerCancellations').innerHTML = summary + `<div class="cancel-history-list">${cancels.map(b => `
     <div class="cancel-history-item">
-      <div class="cancel-history-head"><span>${esc(b.date||'—')} at ${esc(b.start||'—')} · \( {b.duration}h</span><span> \){statusLabel(b)}</span></div>
-      <div class="cancel-history-reason \( {b.cancelReason?'':'empty'}"> \){b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>
+      <div class="cancel-history-head"><span>${esc(b.date||'—')} at ${esc(b.start||'—')} · ${b.duration}h</span><span>${statusLabel(b)}</span></div>
+      <div class="cancel-history-reason ${b.cancelReason?'':'empty'}">${b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>
     </div>`).join('')}</div>`;
 }
 
 function renderTransactions(l){
   const payments = Array.isArray(l.transactions) ? l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
-  \( ('#learnerPaymentHistory').innerHTML = payments.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody> \){payments.map(t=>`
+  $('#learnerPaymentHistory').innerHTML = payments.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody>${payments.map(t=>`
     <tr>
-      <td>\( {esc(t.date||'')}</td><td> \){Number(t.hours||0)}h</td><td>£\( {Number(t.amount||0).toFixed(2)}</td><td> \){esc(t.note||'—')}</td>
-      <td><button class="secondary danger" onclick="deleteTransaction('\( {l.id}',' \){t.id}')">✕</button></td>
+      <td>${esc(t.date||'')}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'—')}</td>
+      <td><button class="secondary danger" onclick="deleteTransaction('${l.id}','${t.id}')">✕</button></td>
     </tr>`).join('')}</tbody></table></div>` : '<div class="empty">No credit or payment entries yet.</div>';
 }
 
 function deleteTransaction(learnerId, txnId){
   const l = learner(learnerId); if (!l) return;
   const t = (l.transactions||[]).find(x=>x.id===txnId); if (!t) return;
-  if (!confirm(`Delete this entry?\n\n${t.date} · \( {Number(t.hours||0)}h · £ \){Number(t.amount||0).toFixed(2)}\n${t.note||''}`)) return;
+  if (!confirm(`Delete this entry?\n\n${t.date} · ${Number(t.hours||0)}h · £${Number(t.amount||0).toFixed(2)}\n${t.note||''}`)) return;
   l.transactions = l.transactions.filter(x=>x.id!==txnId);
   save();
   if (activeHistoryLearnerId === learnerId) openLearnerHistory(learnerId);
@@ -1501,14 +1500,14 @@ function openLessonDetails(id){
   $('#lessonDetailsTitle').textContent = (l?.name||'Learner') + ' · Lesson details';
   $('#lessonDetailsMeta').innerHTML = `
     <div class="lesson-detail-stat"><small>Date</small><strong>${esc(b.date||'—')}</strong></div>
-    <div class="lesson-detail-stat"><small>Start time</small><strong>\( {esc(b.start||'—')} \){b.testTime?' · Test '+esc(b.testTime):''}</strong></div>
+    <div class="lesson-detail-stat"><small>Start time</small><strong>${esc(b.start||'—')}${b.testTime?' · Test '+esc(b.testTime):''}</strong></div>
     <div class="lesson-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
     <div class="lesson-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
     <div class="lesson-detail-stat"><small>Status</small><strong>${statusLabel(b)}</strong></div>
     <div class="lesson-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>`;
   const cancelBlock = $('#lessonDetailsCancelBlock');
   cancelBlock.innerHTML = isCancelled(b)
-    ? `<h2>Cancellation reason</h2><div class="cancel-reason-display \( {b.cancelReason?'':'empty-reflection'}"> \){b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>`
+    ? `<h2>Cancellation reason</h2><div class="cancel-reason-display ${b.cancelReason?'':'empty-reflection'}">${b.cancelReason ? esc(b.cancelReason) : 'No reason recorded.'}</div>`
     : '';
   const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
   const testBlock = $('#lessonDetailsTestBlock');
@@ -1523,7 +1522,7 @@ function openLessonDetails(id){
         <div class="lesson-detail-stat"><small>Examiner action</small><strong>${tr.examinerAction==='yes'?'Yes':'No'}</strong></div>
         <div class="lesson-detail-stat"><small>Test date</small><strong>${esc(tr.date)}</strong></div>
       </div>
-      \( {tr.notes ? `<div class="reflection-reading"> \){esc(tr.notes)}</div>` : ''}`;
+      ${tr.notes ? `<div class="reflection-reading">${esc(tr.notes)}</div>` : ''}`;
   } else testBlock.innerHTML = '';
   const fill = (sel,val,empty) => { const el=$(sel); el.textContent = val || empty; el.classList.toggle('empty-reflection', !val); };
   fill('#lessonDetailsNotes', b.notes, 'No additional lesson notes recorded.');
@@ -1538,8 +1537,8 @@ function renderLearnerProgress(l){
   const ready = dvsaSkills.filter(s => progress[s]?.level === 'Test standard').length;
   const needs = dvsaSkills.filter(s => progress[s]?.level === 'Needs practice').length;
   $('#learnerProgressSummary').innerHTML =
-    `<div style="margin-top:9px"><b>${assessed.length} of \( {dvsaSkills.length}</b> assessed · <b> \){ready}</b> test standard\( {needs?` · <b style="color:#b42318"> \){needs}</b> need practice`:''}</div>` +
-    (assessed.length ? dvsaSkills.filter(s=>progress[s]?.level && progress[s].level!=='Not assessed').map(s=>`<span class="progress-tag \( {progress[s].level==='Test standard'?'good':progress[s].level==='Needs practice'?'work':''}"> \){esc(s)}: ${esc(progress[s].level)}</span>`).join('') : '<div class="helper">No skills assessed yet.</div>');
+    `<div style="margin-top:9px"><b>${assessed.length} of ${dvsaSkills.length}</b> assessed · <b>${ready}</b> test standard${needs?` · <b style="color:#b42318">${needs}</b> need practice`:''}</div>` +
+    (assessed.length ? dvsaSkills.filter(s=>progress[s]?.level && progress[s].level!=='Not assessed').map(s=>`<span class="progress-tag ${progress[s].level==='Test standard'?'good':progress[s].level==='Needs practice'?'work':''}">${esc(s)}: ${esc(progress[s].level)}</span>`).join('') : '<div class="helper">No skills assessed yet.</div>');
 }
 
 function show(id){ $('#'+id).classList.remove('hidden'); }
@@ -1603,14 +1602,14 @@ function reopenBooking(id){
 function deleteBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
   const l = learner(b.learnerId);
-  if (!confirm(`Delete this booking?\n\n${(l?.name||'this learner')} · ${b.date} at \( {b.start}\n\n \){b.creditApplied?'Credits previously deducted will be restored. ':''}Cannot be undone.`)) return;
+  if (!confirm(`Delete this booking?\n\n${(l?.name||'this learner')} · ${b.date} at ${b.start}\n\n${b.creditApplied?'Credits previously deducted will be restored. ':''}Cannot be undone.`)) return;
   bookings = bookings.filter(x=>x.id!==id);
   save();
 }
 function deleteLearner(id){
   const l = learner(id); if (!l) return;
   const linked = bookings.filter(b => b.learnerId === id);
-  if (!confirm(`Delete learner \( {l.name}?\n\n \){linked.length} linked booking(s) will also be deleted.\n\nThis cannot be undone.`)) return;
+  if (!confirm(`Delete learner ${l.name}?\n\n${linked.length} linked booking(s) will also be deleted.\n\nThis cannot be undone.`)) return;
   learners = learners.filter(x=>x.id!==id);
   bookings = bookings.filter(b => b.learnerId !== id);
   testResults = testResults.filter(t => t.learnerId !== id);
@@ -1646,9 +1645,9 @@ function openCreditModal(id){
 }
 function renderCreditHistory(l){
   const entries = Array.isArray(l.transactions) ? l.transactions.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
-  \( ('#creditHistory').innerHTML = entries.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody> \){entries.map(t=>`
-    <tr><td>\( {esc(t.date||'')}</td><td> \){Number(t.hours||0)}h</td><td>£\( {Number(t.amount||0).toFixed(2)}</td><td> \){esc(t.note||'—')}</td>
-    <td><button class="secondary danger" onclick="deleteTransaction('\( {l.id}',' \){t.id}')">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No entries yet.</div>';
+  $('#creditHistory').innerHTML = entries.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Credits</th><th>Paid</th><th>Note</th><th></th></tr></thead><tbody>${entries.map(t=>`
+    <tr><td>${esc(t.date||'')}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'—')}</td>
+    <td><button class="secondary danger" onclick="deleteTransaction('${l.id}','${t.id}')">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No entries yet.</div>';
 }
 function saveCreditEntry(){
   const l = learner(activeCreditLearnerId); if (!l) return;
@@ -1674,9 +1673,9 @@ function openProgressEditor(){
   $('#progressFields').innerHTML = dvsaSkills.map((skill,i)=>{
     const item = progress[skill] || {};
     return `<div class="progress-item">
-      <label for="progressLevel\( {i}"> \){esc(skill)}</label>
-      <select id="progressLevel\( {i}"> \){progressLevels.map(level=>`<option value="${esc(level)}" \( {((item.level||'Not assessed')===level)?'selected':''}> \){esc(level)}</option>`).join('')}</select>
-      <textarea id="progressNote\( {i}" rows="2" placeholder="Note"> \){esc(item.note||'')}</textarea>
+      <label for="progressLevel${i}">${esc(skill)}</label>
+      <select id="progressLevel${i}">${progressLevels.map(level=>`<option value="${esc(level)}" ${((item.level||'Not assessed')===level)?'selected':''}>${esc(level)}</option>`).join('')}</select>
+      <textarea id="progressNote${i}" rows="2" placeholder="Note">${esc(item.note||'')}</textarea>
     </div>`;
   }).join('');
   show('progressModal');
@@ -1810,6 +1809,18 @@ function setTab(name){
 }
 document.querySelectorAll('.top-tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
+function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
+function openPlannerTab(){ setTab('planner'); $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'}); }
+function makeCardClickable(id, action){
+  const card = $('#'+id);
+  card.addEventListener('click', action);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); action(); } });
+}
+makeCardClickable('bookingsCard', openPlannerTab);
+makeCardClickable('activeLearnersCard', openLearnersTab);
+makeCardClickable('completedCard', openPlannerTab);
+makeCardClickable('unpaidLearnersCard', openLearnersTab);
+
 document.querySelectorAll('#statusFilter .chip').forEach(chip => {
   chip.addEventListener('click', () => {
     document.querySelectorAll('#statusFilter .chip').forEach(c => c.classList.toggle('active', c === chip));
@@ -1885,14 +1896,14 @@ function exportICSForBooking(){
   const l = learner(b.learnerId);
   const startDate = b.date.replace(/-/g,'');
   const [hh,mm] = (b.start||'09:00').split(':');
-  const start = `\( {startDate}T \){hh}${mm}00`;
-  const endMs = new Date(`\( {b.date}T \){b.start||'09:00'}:00`).getTime() + Number(b.duration||0)*60000;
+  const start = `${startDate}T${hh}${mm}00`;
+  const endMs = new Date(`${b.date}T${b.start||'09:00'}:00`).getTime() + Number(b.duration||0)*60000;
   const e = new Date(endMs);
-  const end = `\( {e.getFullYear()} \){String(e.getMonth()+1).padStart(2,'0')}\( {String(e.getDate()).padStart(2,'0')}T \){String(e.getHours()).padStart(2,'0')}${String(e.getMinutes()).padStart(2,'0')}00`;
+  const end = `${e.getFullYear()}${String(e.getMonth()+1).padStart(2,'0')}${String(e.getDate()).padStart(2,'0')}T${String(e.getHours()).padStart(2,'0')}${String(e.getMinutes()).padStart(2,'0')}00`;
   const dtstamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
   const summary = (b.type==='test'?'DVSA Driving Test':'Driving Lesson') + ' · ' + (l?.name||'Learner');
   const location = [b.pickupLocation, l?.address, l?.postcode].filter(Boolean).join(', ');
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BSN//EN','BEGIN:VEVENT',`UID:\( {b.id}@bsn`,`DTSTAMP: \){dtstamp}`,`DTSTART:\( {start}`,`DTEND: \){end}`,`SUMMARY:\( {summary}`,location?`LOCATION: \){location}`:'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BSN//EN','BEGIN:VEVENT',`UID:${b.id}@bsn`,`DTSTAMP:${dtstamp}`,`DTSTART:${start}`,`DTEND:${end}`,`SUMMARY:${summary}`,location?`LOCATION:${location}`:'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   const blob = new Blob([ics], {type:'text/calendar'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1951,6 +1962,7 @@ window.addEventListener('storage', e => {
   }
 });
 
+// SWIPE LOGIC FOR PLANNER
 let touchStartX = 0;
 const calWrapper = $('#calendarWrapper');
 if (calWrapper) {
@@ -2015,9 +2027,9 @@ const bottomArea = $('#bottomArea');
 
 function showLogin(message=''){
   main.style.display = 'none';
-  loginPanel.style.display = 'flex';
+  loginPanel.style.display = 'block';
   $('#signOutBtn').style.display = 'none';
-  if (bottomArea) bottomArea.classList.add('hidden');
+  bottomArea.classList.add('hidden');
   loginStatus.textContent = message;
   cloudStatus.textContent = 'Secure instructor workspace';
 }
@@ -2025,7 +2037,7 @@ function showApp(){
   loginPanel.style.display = 'none';
   main.style.display = 'block';
   $('#signOutBtn').style.display = 'inline-block';
-  if (bottomArea) bottomArea.classList.remove('hidden');
+  bottomArea.classList.remove('hidden');
   cloudStatus.textContent = 'Connected · cloud saving enabled';
 }
 
