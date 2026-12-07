@@ -100,7 +100,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .view-toggle-btn { padding:5px 10px; font-size:12px; background:#f1f5f9; color:var(--primary-dark); border:1px solid var(--line); border-radius:6px; font-weight:600; cursor:pointer; }
 .view-toggle-btn:hover { background:var(--primary-light); }
 
-.calendar-wrapper { touch-action: pan-y; position:relative; } 
+.calendar-wrapper { touch-action: pan-x pan-y; position:relative; } 
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));gap:8px;overflow-x:auto}
 .calendar.day-view{grid-template-columns:1fr}
 .day{min-height:245px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:8px;min-width:115px}
@@ -265,9 +265,10 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .chart-row { display:flex; align-items:center; margin-bottom:12px; gap:8px; }
 .chart-label { width:45px; font-size:12px; color:var(--muted); text-align:right; flex-shrink:0; }
 .chart-bars { flex:1; display:flex; flex-direction:column; gap:4px; }
-.chart-bar-group { display:flex; height:24px; background:#f1f5f9; border-radius:0 4px 4px 0; position:relative; overflow:hidden; }
-.chart-bar-fill { height:100%; display:flex; align-items:center; padding-left:8px; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; }
+.chart-bar-group { display:flex; height:28px; background:#f1f5f9; border-radius:0 4px 4px 0; position:relative; overflow:hidden; }
+.chart-bar-fill { height:100%; min-width:0; display:flex; align-items:center; justify-content:center; padding:0 5px; box-sizing:border-box; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; }
 .chart-bar-fill.yellow { background:#f1c40f; color:#333; }
+.chart-bar-fill.green { background:#1f9e5a; }
 .chart-bar-fill.green { background:#1f9e5a; }
 .chart-bar-fill.pink { background:#db2777; }
 .chart-bar-fill.red { background:#e74c3c; }
@@ -481,8 +482,8 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
       </div>
       <div class='weekly-chart-container'>
         <div class='weekly-chart-legend'>
-          <span><span class='legend-box' style='background:#f1c40f'></span> Booked</span>
           <span><span class='legend-box' style='background:#1f9e5a'></span> Delivered</span>
+          <span><span class='legend-box' style='background:#f1c40f'></span> Booked</span>
           <span><span class='legend-box' style='background:#e74c3c'></span> Cancelled</span>
         </div>
         <div id='weeklyChartBars'>
@@ -1023,7 +1024,7 @@ function renderSchoolMetrics(){
     weeks.push(baseMonday);
   }
   
-  let maxHours = 35; // Default scale max
+  let maxHours = 35; // Default scale max; updated to fit the combined weekly hours
   
   const chartData = weeks.map(m => {
     const sunday = new Date(m); sunday.setDate(sunday.getDate()+6);
@@ -1033,32 +1034,26 @@ function renderSchoolMetrics(){
     const bookedHrs = wb.filter(b => b.status === 'booked').reduce((s,b)=>s+Number(b.duration||0),0);
     const deliveredHrs = wb.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
     const cancelledHrs = wb.filter(b => isCancelled(b)).reduce((s,b)=>s+Number(b.duration||0),0);
+    const totalHrs = bookedHrs + deliveredHrs + cancelledHrs;
+    if (totalHrs > maxHours) maxHours = totalHrs;
     
-    if (deliveredHrs > maxHours) maxHours = deliveredHrs;
-    if (bookedHrs > maxHours) maxHours = bookedHrs;
-    
-    return { label: m.toLocaleDateString('en-GB',{day:'numeric',month:'short'}), bookedHrs, deliveredHrs, cancelledHrs };
+    return { label: m.toLocaleDateString('en-GB',{day:'numeric',month:'short'}), bookedHrs, deliveredHrs, cancelledHrs, totalHrs };
   });
 
   $('#weeklyChartBars').innerHTML = chartData.map(d => {
-    const bWidth = (d.bookedHrs / maxHours) * 100;
-    const dWidth = (d.deliveredHrs / maxHours) * 100;
-    
+    const bookedWidth = (d.bookedHrs / maxHours) * 100;
+    const deliveredWidth = (d.deliveredHrs / maxHours) * 100;
+    const cancelledWidth = (d.cancelledHrs / maxHours) * 100;
+    const fmt = h => Number(h.toFixed(1)).toString();
     let barHtml = '';
-    if (d.deliveredHrs > 0) {
-      barHtml = `<div class="chart-bar-fill green" style="width:${dWidth}%;">${d.deliveredHrs}</div>`;
-    } else if (d.cancelledHrs > 0) {
-      barHtml = `<div class="chart-bar-fill red" style="width:100%;">Cancelled</div>`;
-    } else if (d.bookedHrs > 0) {
-      barHtml = `<div class="chart-bar-fill yellow" style="width:${bWidth}%;">${d.bookedHrs}</div>`;
-    }
+    if (d.deliveredHrs > 0) barHtml += `<div class="chart-bar-fill green" title="Delivered: ${fmt(d.deliveredHrs)} hours" style="width:${deliveredWidth}%">${fmt(d.deliveredHrs)}h</div>`;
+    if (d.bookedHrs > 0) barHtml += `<div class="chart-bar-fill yellow" title="Booked: ${fmt(d.bookedHrs)} hours" style="width:${bookedWidth}%">${fmt(d.bookedHrs)}h</div>`;
+    if (d.cancelledHrs > 0) barHtml += `<div class="chart-bar-fill red" title="Cancelled: ${fmt(d.cancelledHrs)} hours" style="width:${cancelledWidth}%">${fmt(d.cancelledHrs)}h</div>`;
     
     return `<div class="chart-row">
       <div class="chart-label">${d.label}</div>
       <div class="chart-bars">
-        <div class="chart-bar-group">
-          ${barHtml}
-        </div>
+        <div class="chart-bar-group" title="Total: ${fmt(d.totalHrs)} hours">${barHtml}</div>
       </div>
     </div>`;
   }).join('');
@@ -1990,29 +1985,8 @@ window.addEventListener('storage', e => {
   }
 });
 
-// SWIPE LOGIC FOR PLANNER
-let touchStartX = 0;
-const calWrapper = $('#calendarWrapper');
-if (calWrapper) {
-  calWrapper.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, {passive: true});
-  
-  calWrapper.addEventListener('touchend', e => {
-    const touchEndX = e.changedTouches[0].screenX;
-    const diff = touchEndX - touchStartX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        weekStart.setDate(weekStart.getDate()-7);
-        plannerDay.setDate(plannerDay.getDate()-7);
-      } else {
-        weekStart.setDate(weekStart.getDate()+7);
-        plannerDay.setDate(plannerDay.getDate()+7);
-      }
-      renderPlanner();
-    }
-  }, {passive: true});
-}
+// The calendar uses native horizontal scrolling on touch devices.
+// Swiping across days no longer changes the selected week.
 
 syncAllBookingFlags();
 recomputeAllCredits();
