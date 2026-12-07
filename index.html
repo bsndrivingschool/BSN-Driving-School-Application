@@ -2,9 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1a5276">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#155e91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BSN Driving">
+<meta name="application-name" content="BSN Driving">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="BSN Driving School instructor workspace">
 <title>BSN Driving School | Instructor App</title>
+
+<link rel="manifest" href='data:application/manifest+json,{"name":"BSN Driving School","short_name":"BSN Driving","description":"Instructor workspace for BSN Driving School","start_url":"./","scope":"./","display":"standalone","orientation":"portrait-primary","background_color":"#eef4f9","theme_color":"#155e91","categories":["productivity","business"],"icons":[{"src":"data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4%3D","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4%3D","sizes":"any","type":"image/svg+xml","purpose":"maskable"}]}'>
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4%3D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4%3D">
+
 <style>
 :root{
   --primary:#155e91;--primary-dark:#0e4470;--primary-light:#e8f2fa;
@@ -22,7 +34,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(180deg,#eef4f9 0%,#f7fafc 100%);color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh}
 
-header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0e44704d;position:sticky;top:0;z-index:20}
+header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0e44704d;position:sticky;top:0;z-index:20;padding-top:max(16px,env(safe-area-inset-top))}
 .brand{font-size:20px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
 .brand span{color:var(--secondary);font-weight:700}
 .header-note{font-size:12px;opacity:.85}
@@ -34,9 +46,9 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 
 .mobile-bar{display:none}
 @media(max-width:640px){
-  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:6px;z-index:30;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:6px;z-index:30;box-shadow:0 -2px 12px rgba(0,0,0,.08);padding-bottom:max(8px,env(safe-area-inset-bottom))}
   .mobile-bar button{flex:1;padding:10px;font-size:12px}
-  body{padding-bottom:70px}
+  body{padding-bottom:80px}
 }
 
 .notice{background:linear-gradient(90deg,#fff4e0,#fff);border:1px solid #f5d89c;color:#68480d;padding:11px 15px;border-radius:10px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -122,7 +134,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
 .dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
 
-/* CLEAN BOOKING CARD — compact, tappable */
 .booking{border-radius:8px;padding:8px 9px;margin-bottom:7px;background:#edf2f6;border-left:4px solid #8b9aa8;font-size:12px;transition:transform .1s,box-shadow .12s;cursor:pointer;position:relative}
 .booking:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
 .booking:active{transform:translateY(0)}
@@ -203,7 +214,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .lesson-history-meta{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .history-arrow{font-size:20px;color:var(--primary);flex-shrink:0}
 
-/* Booking Detail Modal */
 .booking-detail-dialog{width:min(680px,100%)}
 .booking-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
 .booking-detail-title{font-size:20px;font-weight:800;color:var(--primary-dark);margin:0}
@@ -448,7 +458,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <button class="secondary" onclick="newTestResult()">＋ Test</button>
 </div>
 
-<!-- ============== Booking Detail Modal (new) ============== -->
 <div class="modal hidden" id="bookingDetailModal"><div class="dialog booking-detail-dialog">
   <button class="close" data-close="bookingDetailModal">✕</button>
   <div class="booking-detail-head">
@@ -468,7 +477,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
 </div></div>
 
-<!-- Booking Form Modal -->
 <div class="modal hidden" id="bookingModal"><div class="dialog">
   <button class="close" data-close="bookingModal">✕</button><h2 id="bookingTitle">Add booking</h2>
   <form id="bookingForm">
@@ -516,7 +524,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </form>
 </div></div>
 
-<!-- Learner Form Modal -->
 <div class="modal hidden" id="learnerModal"><div class="dialog">
   <button class="close" data-close="learnerModal">✕</button><h2 id="learnerTitle">Add learner</h2>
   <form id="learnerForm"><input type="hidden" id="learnerId">
@@ -529,7 +536,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </form>
 </div></div>
 
-<!-- Learner History Modal -->
 <div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
   <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
   <div id="learnerHistorySummary" class="history-summary"></div>
@@ -551,7 +557,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
 </div></div>
 
-<!-- Lesson Details Modal (used for history/reflections) -->
 <div class="modal hidden" id="lessonDetailsModal"><div class="dialog lesson-detail-dialog">
   <button class="close" data-close="lessonDetailsModal">✕</button><h2 id="lessonDetailsTitle">Lesson details</h2>
   <div id="lessonDetailsMeta" class="lesson-detail-meta"></div>
@@ -625,11 +630,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div></div>
 
 <script>
-/* ============================================================
-   BSN Driving School – core app
-   Credit model: idempotent ledger
-     credits = openingCredits + sum(tx.hours) − sum(booking.creditApplied)
-   ============================================================ */
 const $ = s => document.querySelector(s);
 const today = new Date(); today.setHours(0,0,0,0);
 
@@ -833,7 +833,6 @@ function renderPlanner(){
   }).join('');
 }
 
-/* COMPACT card — only time, name, duration/type, postcode link, minimal status pill */
 function renderBookingCard(b, conflictIds){
   const l = learner(b.learnerId);
   const conflict = conflictIds.has(b.id) ? 'conflict' : '';
@@ -868,7 +867,6 @@ function renderBookingCard(b, conflictIds){
   </div>`;
 }
 
-/* ============== Booking Detail Modal ============== */
 function openBookingDetail(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
   activeBookingDetailId = id;
@@ -920,7 +918,6 @@ function openBookingDetail(id){
   nd.textContent = notesText;
   nd.classList.toggle('empty-notes', !b.notes);
 
-  // Actions
   let actionHtml = '';
   if (b.status === 'booked'){
     actionHtml += `<button class="secondary" onclick="bookingDetailComplete()">✓ Complete</button>`;
@@ -978,7 +975,6 @@ function bookingDetailDelete(){
   deleteBooking(id);
 }
 
-/* ---- Stats ---- */
 function renderStats(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
@@ -1831,4 +1827,27 @@ onAuthStateChanged(auth, async user => {
 });
 </script>
 
-</body></html>
+<script>
+/* ============================================================
+   PWA Service Worker — registers ./sw.js so Chrome enables
+   the real "Install app" flow (not just a shortcut).
+   ============================================================ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(reg => console.log('BSN PWA: Service Worker registered', reg.scope))
+      .catch(err => console.warn('BSN PWA: Service Worker registration failed', err));
+  });
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('BSN PWA: App installed');
+});
+</script>
+
+</body>
+</html>
