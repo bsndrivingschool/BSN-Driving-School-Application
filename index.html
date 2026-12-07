@@ -30,11 +30,11 @@
   --red:#c62828;--red-bg:#fde8e8;
   --purple:#7952a5;--purple-bg:#f2eafa;
   --blue:#2874a6;--blue-bg:#dbeafe;
-  --pink:#db2777;--pink-bg:#fce7f3;
   --teal:#0d9488;--teal-bg:#ccfbf1;
+  --pink:#db2777;--pink-bg:#fce7f3;
 }
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#eef4f9 0%,#f7fafc 100%);color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:70px;}
+body{margin:0;background:#f7fafc;color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:140px;}
 
 header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0e44704d;position:sticky;top:0;z-index:20;padding-top:max(16px,env(safe-area-inset-top))}
 .brand{font-size:20px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
@@ -46,24 +46,61 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 
 .wrap{max-width:1440px;margin:auto;padding:20px;padding-bottom:20px;}
 
-/* Bottom Navigation Tabs */
-.tabs-container { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); z-index: 40; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
-.tabs{display:flex;gap:6px;padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;max-width:1440px;margin:0 auto;}
-.tab{background:transparent;color:var(--muted);padding:8px 14px;border-radius:8px;font-weight:650;font-size:13px;flex:1;text-align:center;white-space:nowrap;border:0;cursor:pointer;}
-.tab:hover{background:var(--primary-light);color:var(--primary-dark);}
-.tab.active{background:linear-gradient(135deg,#155e91,#0e4470);color:#fff;box-shadow:0 2px 8px rgba(21,94,145,.3)}
+/* Bottom Navigation and Actions */
+.bottom-area {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  z-index: 40;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
-.mobile-bar{display:none}
-@media(max-width:640px){
-  .mobile-bar{display:flex;position:fixed;bottom:65px;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:6px;z-index:35;box-shadow:0 -2px 12px rgba(0,0,0,.08);}
-  .mobile-bar button{flex:1;padding:10px;font-size:12px}
-  body{padding-bottom:130px}
+.bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.bottom-actions .top-info h1 { font-size: 16px; margin: 0; color: var(--primary-dark); }
+.bottom-actions .top-info div { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.bottom-actions .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bottom-actions button { padding: 8px 12px; font-size: 13px; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+.tab { background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 8px; font-weight: 650; font-size: 13px; flex: 1; text-align: center; white-space: nowrap; border: 0; cursor: pointer; }
+.tab:hover { background: var(--primary-light); color: var(--primary-dark); }
+.tab.active { background: linear-gradient(135deg,#155e91,#0e4470); color: #fff; box-shadow: 0 2px 8px rgba(21,94,145,.3); }
+
+@media (max-width: 640px) {
+  .bottom-actions { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; }
+  .bottom-actions .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .bottom-actions .btn-group button { width: 100%; }
+  body { padding-bottom: 180px; }
 }
 
 .notice{background:linear-gradient(90deg,#fff4e0,#fff);border:1px solid #f5d89c;color:#68480d;padding:11px 15px;border-radius:10px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .notice button{background:transparent;color:#68480d;padding:4px 9px;font-size:12px;border:1px solid #d9b168;border-radius:6px;cursor:pointer}
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 h1{font-size:24px;margin:0;color:var(--primary-dark);letter-spacing:-.2px}
 h2{font-size:18px;margin:0 0 14px;color:var(--primary-dark)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -77,50 +114,6 @@ button.orange:hover{box-shadow:0 3px 12px rgba(243,156,18,.4)}
 button.green{background:var(--green);color:#fff}
 button.danger{background:var(--red);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-
-.today-strip{background:linear-gradient(135deg,#fff 0%,#f0f7fd 100%);border:1px solid var(--line);border-left:4px solid var(--secondary);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px #18364b0a}
-.today-strip h3{margin:0 0 10px;font-size:15px;color:var(--primary-dark);display:flex;align-items:center;gap:8px}
-.today-strip h3 span.date{font-size:12px;font-weight:400;color:var(--muted)}
-.today-items{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.today-item{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:170px;border-left:3px solid var(--primary);cursor:pointer;transition:border-color .15s}
-.today-item:hover{border-color:var(--secondary)}
-.today-item.done{border-left-color:var(--green);opacity:.7}
-.today-item.cancelled{border-left-color:#999;opacity:.7}
-.today-item .ti-time{font-weight:800;color:var(--primary-dark);font-size:14px}
-.today-item .ti-name{font-size:13px;color:var(--dark);margin-top:2px}
-.today-item .ti-meta{font-size:11px;color:var(--muted);margin-top:1px}
-.today-empty{color:var(--muted);font-size:13px;font-style:italic;padding:6px 0}
-
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px #18364b08;position:relative;overflow:hidden;transition:transform .12s,box-shadow .15s}
-.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--primary)}
-.stat.c1::before{background:linear-gradient(90deg,#2874a6,#155e91)}
-.stat.c2::before{background:linear-gradient(90deg,#0d9488,#1f9e5a)}
-.stat.c3::before{background:linear-gradient(90deg,#f39c12,#e67e22)}
-.stat.c4::before{background:linear-gradient(90deg,#7952a5,#db2777)}
-.stat-clickable{cursor:pointer;text-align:left;color:inherit;font:inherit}
-.stat-clickable:hover{transform:translateY(-2px);box-shadow:0 6px 16px #18364b1a}
-.stat small{color:var(--muted);font-size:12px;display:block}
-.stat strong{display:block;font-size:26px;color:var(--primary-dark);margin-top:4px;font-weight:800;letter-spacing:-.5px}
-.stat strong.neg{color:var(--red)}
-
-.week-strip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px #18364b08}
-.week-strip h3{margin:0 0 12px;font-size:15px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.week-strip h3 span.helper{font-size:11px;font-weight:400;color:var(--muted)}
-.week-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.week-bar{background:var(--light);border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;transition:transform .12s}
-.week-bar:hover{transform:translateY(-2px);box-shadow:0 3px 10px #18364b12}
-.week-bar.current{background:linear-gradient(135deg,#fff,#f0f7fd);border:2px solid var(--primary);box-shadow:0 3px 10px rgba(21,94,145,.18)}
-.week-bar.tier-good{border-top:3px solid var(--green)}
-.week-bar.tier-mid{border-top:3px solid var(--amber)}
-.week-bar.tier-low{border-top:3px solid var(--red)}
-.week-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-.week-bar .wl-current{color:var(--primary-dark);font-weight:800}
-.week-hours{font-size:19px;font-weight:800;color:var(--primary-dark);margin:4px 0 2px;letter-spacing:-.3px}
-.week-revenue{font-size:12px;color:var(--green);font-weight:700}
-.week-tests{font-size:11px;color:var(--purple);margin-top:3px;font-weight:600}
-.week-empty{color:var(--muted);font-size:11px;margin-top:3px;font-style:italic}
-@media(max-width:850px){.week-bars{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #18364b08;margin-bottom:16px}
 .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -194,11 +187,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .hidden{display:none!important}
 .empty{color:var(--muted);padding:22px;text-align:center;font-size:13px}
 
-.reflection-entry{height:190px;min-height:190px;max-height:190px;overflow-y:auto;resize:none;line-height:1.5}
-.reflection-reading{border:1px solid var(--line);border-radius:10px;background:#fbfcfd;padding:16px;margin:10px 0 16px;min-height:120px;max-height:42vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}
-.reflection-reading.empty-reflection{color:var(--muted);font-style:italic}
-.reflection-status{font-size:11px;color:var(--green);margin-top:5px;font-weight:600}
-
 .modal{position:fixed;inset:0;background:rgba(16,35,51,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fadeIn .15s}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .dialog{background:#fff;border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:popIn .18s cubic-bezier(.2,.9,.3,1.2)}
@@ -223,14 +211,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .history-stat small{display:block;color:var(--muted);font-size:11px;font-weight:600}
 .history-stat strong{font-size:17px;color:var(--primary-dark);display:block;margin-top:2px}
 
-.lesson-history-list{display:grid;gap:9px}
-.lesson-history-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--dark);text-align:left;transition:border-color .15s,background .15s}
-.lesson-history-card:hover{border-color:var(--primary);background:#f8fbfd;transform:none;box-shadow:none}
-.lesson-history-main{min-width:0}
-.lesson-history-main strong{display:block;color:var(--primary);font-size:14px}
-.lesson-history-meta{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.history-arrow{font-size:20px;color:var(--primary);flex-shrink:0}
-
 .booking-detail-dialog{width:min(680px,100%)}
 .booking-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
 .booking-detail-title{font-size:20px;font-weight:800;color:var(--primary-dark);margin:0}
@@ -244,12 +224,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .booking-detail-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px}
 .booking-detail-actions button{width:100%}
 
-.lesson-detail-dialog{width:min(760px,100%)}
-.lesson-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}
-.lesson-detail-stat{background:var(--primary-light);border:1px solid var(--line);border-radius:9px;padding:12px}
-.lesson-detail-stat small{display:block;color:var(--muted);font-size:11px;font-weight:600}
-.lesson-detail-stat strong{display:block;color:var(--primary-dark);font-size:15px;margin-top:3px}
-
 .cancel-options{background:linear-gradient(135deg,#fef3c7,#fde68a44);border:1px solid #fbbf24;border-radius:9px;padding:12px;margin-top:8px}
 .cancel-options label{display:flex;align-items:flex-start;gap:8px;font-weight:600;cursor:pointer;margin-bottom:8px;color:#68480d}
 .cancel-options label:last-child{margin-bottom:0}
@@ -260,20 +234,11 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .cancel-reason-field textarea{background:#fffdf5;border-color:#fbbf24}
 .cancel-reason-display{border:1px solid #fbbf24;background:var(--gold-bg);border-radius:10px;padding:14px;margin:10px 0 16px;white-space:pre-wrap;line-height:1.6;font-size:15px}
 .cancel-reason-display.empty-reflection{border-color:var(--line);background:#fbfcfd;color:var(--muted);font-style:italic}
-.cancel-history-list{display:grid;gap:8px}
-.cancel-history-item{background:linear-gradient(135deg,#fef3c7,#fff8e1);border:1px solid #fbbf24;border-radius:9px;padding:10px 12px}
-.cancel-history-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#68480d;margin-bottom:4px;flex-wrap:wrap}
-.cancel-history-reason{white-space:pre-wrap;font-size:13px;color:#3f2d05;line-height:1.5}
-.cancel-history-reason.empty{font-style:italic;color:#8b6b1e}
 
 .progress-overview{background:var(--primary-light);border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0}
 .progress-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8eef3;font-size:11px;margin:3px;font-weight:600}
 .progress-tag.good{background:var(--green-bg);color:var(--green)}
 .progress-tag.work{background:var(--gold-bg);color:var(--gold)}
-.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.progress-item{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfd}
-.progress-item label{margin-bottom:6px}
-.progress-item select,.progress-item textarea{margin-top:5px}
 
 .search-bar{margin-bottom:12px;max-width:400px;position:relative}
 .search-bar input{padding-left:34px}
@@ -282,8 +247,55 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .credit{font-weight:800;color:var(--primary-dark)}
 .credit.negative{color:var(--red)!important}
 
-/* TEST CARD REDESIGN */
-.test-split-tabs { display:flex; background:var(--light); border-radius:30px; padding:4px; margin-bottom:20px; }
+/* ============================================================
+   NEW SCHOOL METRICS & TEST TRACKER STYLES
+   ============================================================ */
+.school-metrics-title { font-size:20px; font-weight:800; color:var(--dark); margin:0 0 16px 0; display:flex; align-items:center; gap:8px; }
+.metric-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.02); }
+.metric-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.metric-title { font-size:14px; font-weight:600; color:var(--dark); }
+.metric-badge { background:#f1f5f9; color:var(--muted); font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+.metric-value-row { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; }
+.metric-value { font-size:28px; font-weight:800; color:var(--dark); line-height:1; }
+.metric-sub { font-size:13px; color:var(--muted); }
+.metric-progress { height:8px; background:#f1f5f9; border-radius:4px; overflow:hidden; }
+.metric-progress-bar { height:100%; border-radius:4px; }
+.metric-progress-bar.green { background:var(--green); }
+.metric-progress-bar.teal { background:#0d9488; }
+.metric-progress-bar.red { background:var(--red); }
+
+.big-icon-stat { display:flex; align-items:center; gap:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 16px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,0.02); }
+.big-icon-stat .icon { font-size:28px; width:40px; text-align:center; }
+.big-icon-stat .number { font-size:24px; font-weight:800; color:var(--dark); line-height:1.2; }
+.big-icon-stat .label { font-size:13px; color:var(--muted); }
+
+.dvsa-list { display:flex; flex-direction:column; gap:14px; margin-top:12px; }
+.dvsa-item { display:flex; align-items:center; gap:12px; }
+.dvsa-icon { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; flex-shrink:0; }
+.dvsa-icon.good { background:var(--green); }
+.dvsa-icon.bad { background:var(--red); }
+.dvsa-text { flex:1; }
+.dvsa-title { font-size:14px; font-weight:600; color:var(--dark); }
+.dvsa-sub { font-size:13px; font-weight:600; margin-top:2px; }
+.dvsa-sub.good { color:var(--green); }
+.dvsa-sub.bad { color:var(--red); }
+
+.weekly-chart-container { margin-top:16px; }
+.weekly-chart-legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; font-weight:600; color:var(--dark); margin-bottom:16px; justify-content:center; }
+.legend-box { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+.chart-row { display:flex; align-items:center; margin-bottom:12px; gap:8px; }
+.chart-label { width:45px; font-size:12px; color:var(--muted); text-align:right; flex-shrink:0; }
+.chart-bars { flex:1; display:flex; flex-direction:column; gap:4px; }
+.chart-bar-group { display:flex; height:24px; background:#f1f5f9; border-radius:0 4px 4px 0; position:relative; overflow:hidden; }
+.chart-bar-fill { height:100%; display:flex; align-items:center; padding-left:8px; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; }
+.chart-bar-fill.yellow { background:#f1c40f; color:#333; }
+.chart-bar-fill.green { background:#1f9e5a; }
+.chart-bar-fill.pink { background:#db2777; }
+.chart-bar-fill.red { background:#e74c3c; }
+.chart-bar-fill.blue { background:#2980b9; }
+
+/* Test Tracker Card Design */
+.test-split-tabs { display:flex; background:#f1f5f9; border-radius:30px; padding:4px; margin-bottom:20px; }
 .test-split-tab { flex:1; text-align:center; padding:10px; border-radius:26px; font-weight:700; font-size:14px; cursor:pointer; color:var(--muted); transition:all .2s; border:0; background:transparent; }
 .test-split-tab.active { background:var(--primary-dark); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.15); }
 
@@ -336,20 +348,9 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     <button id="dismissNotice">Dismiss</button>
   </div>
 
-  <div class="top">
-    <div>
-      <h1>Instructor dashboard</h1>
-      <div style="color:var(--muted);font-size:13px">Shortcuts: <b>N</b> = new booking, <b>L</b> = new learner, <b>T</b> = new test result</div>
-    </div>
-    <div class="actions">
-      <button class="secondary" id="exportBackupBtn">↓ Export</button>
-      <button class="secondary" id="importBackupBtn">↑ Import</button>
-      <button class="orange" id="addBookingBtn">＋ Add booking</button>
-      <button id="addLearnerBtn">＋ Add learner</button>
-    </div>
-  </div>
   <input type="file" id="importBackupFile" accept="application/json" class="hidden">
 
+  <!-- ================= PLANNER VIEW ================= -->
   <section id="plannerView" class="panel">
     <div class="calendar-head">
       <div><h2 style="margin:0">Weekly planner</h2><small style="color:var(--muted)">Monday – Sunday · tap a booking for options</small></div>
@@ -377,39 +378,137 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     </div>
   </section>
 
-  <section id="overviewView" class="panel hidden">
-    <div class="today-strip" id="todayStrip">
-      <h3>📅 Today's schedule <span class="date" id="todayDate"></span></h3>
-      <div class="today-items" id="todayItems"></div>
-    </div>
+  <!-- ================= OVERVIEW (SCHOOL METRICS) ================= -->
+  <section id="overviewView" class="panel hidden" style="background:transparent; border:0; box-shadow:none; padding:0;">
+    
+    <h2 class="school-metrics-title">School Metrics</h2>
 
-    <div class="stats">
-      <div class="stat c1 stat-clickable" id="bookingsCard" role="button" tabindex="0" aria-label="Open weekly planner">
-        <small>Bookings this week</small><strong id="statBookings">0</strong><small>Tap to view planner</small>
-      </div>
-      <div class="stat c2 stat-clickable" id="activeLearnersCard" role="button" tabindex="0" aria-label="Open learners list">
-        <small>Active learners</small><strong id="statLearners">0</strong><small>Tap to view learners</small>
-      </div>
-      <div class="stat c3 stat-clickable" id="completedCard" role="button" tabindex="0" aria-label="Open planner">
-        <small>Hours taught</small><strong id="statHoursTaught">0h</strong><small id="statHoursTaughtSub">All time</small>
-      </div>
-      <div class="stat c4 stat-clickable" id="unpaidLearnersCard" role="button" tabindex="0" aria-label="Open learners with unpaid hours">
-        <small>Credit hours left</small><strong id="statCreditsLeft">0h</strong><small id="statCreditsLeftSub">Active learners</small>
+    <div class="big-icon-stat">
+      <div class="icon" style="color:#0d9488;">👥</div>
+      <div>
+        <div class="number" id="metricActivePupils">0</div>
+        <div class="label">Active Pupils</div>
       </div>
     </div>
 
-    <div class="week-strip">
-      <h3>📊 Recent weeks <span class="helper">Last 6 weeks · current week highlighted</span></h3>
-      <div class="week-bars" id="weekBars"></div>
+    <div class="big-icon-stat">
+      <div class="icon" style="color:#6366f1;">📅</div>
+      <div>
+        <div class="number" id="metricPracticalTests">0</div>
+        <div class="label">Practical Tests</div>
+      </div>
     </div>
+
+    <div class="big-icon-stat">
+      <div class="icon" style="color:#ef4444;">⚠️</div>
+      <div>
+        <div class="number" id="metricPaymentsDue">0</div>
+        <div class="label">Payments Due</div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <div class="metric-title">DVSA Standards Check Indicators</div>
+      </div>
+      <div class="dvsa-list">
+        <div class="dvsa-item">
+          <div class="dvsa-icon good">✓</div>
+          <div class="dvsa-text">
+            <div class="dvsa-title">Avg. Driving Faults</div>
+            <div class="dvsa-sub good" id="metricAvgDriving">0.00 per Test</div>
+          </div>
+        </div>
+        <div class="dvsa-item">
+          <div class="dvsa-icon bad">✕</div>
+          <div class="dvsa-text">
+            <div class="dvsa-title">Avg. Serious Faults</div>
+            <div class="dvsa-sub bad" id="metricAvgSerious">0.00 per Test</div>
+          </div>
+        </div>
+        <div class="dvsa-item">
+          <div class="dvsa-icon good">✓</div>
+          <div class="dvsa-text">
+            <div class="dvsa-title">Practical Test Score</div>
+            <div class="dvsa-sub good" id="metricPassRate">0% Pass Rate</div>
+          </div>
+        </div>
+        <div class="dvsa-item">
+          <div class="dvsa-icon bad">✕</div>
+          <div class="dvsa-text">
+            <div class="dvsa-title">Examiner Interaction</div>
+            <div class="dvsa-sub bad" id="metricExaminerAction">0.00% Took Action</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <div class="metric-title">Lesson Booked</div>
+        <div class="metric-badge">Active</div>
+      </div>
+      <div class="metric-value-row">
+        <div class="metric-value" id="metricLessonBookedPct">0%</div>
+        <div class="metric-sub" id="metricLessonBookedSub">0 of 0 Pupils</div>
+      </div>
+      <div class="metric-progress">
+        <div class="metric-progress-bar green" id="metricLessonBookedBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <div class="metric-title">Pass Rate</div>
+        <div class="metric-badge">Last 12 Months</div>
+      </div>
+      <div class="metric-value-row">
+        <div class="metric-value" id="metricPassRateBig">0%</div>
+        <div class="metric-sub" id="metricPassRateSub">0 of 0 Successful</div>
+      </div>
+      <div class="metric-progress">
+        <div class="metric-progress-bar teal" id="metricPassRateBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <div class="metric-title">Cancelled Lessons</div>
+        <div class="metric-badge">Last 14 Days</div>
+      </div>
+      <div class="metric-value-row">
+        <div class="metric-value" id="metricCancelledPct">0%</div>
+        <div class="metric-sub" id="metricCancelledSub">0 of 0 Lessons</div>
+      </div>
+      <div class="metric-progress">
+        <div class="metric-progress-bar red" id="metricCancelledBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <div class="metric-title">Weekly Analysis</div>
+      </div>
+      <div class="weekly-chart-container">
+        <div class="weekly-chart-legend">
+          <span><span class="legend-box" style="background:#f1c40f"></span> Booked</span>
+          <span><span class="legend-box" style="background:#1f9e5a"></span> Delivered</span>
+          <span><span class="legend-box" style="background:#e74c3c"></span> Cancelled</span>
+        </div>
+        <div id="weeklyChartBars">
+          <!-- Bars generated here -->
+        </div>
+      </div>
+    </div>
+
   </section>
 
+  <!-- ================= TESTS VIEW ================= -->
   <section id="testsView" class="panel hidden">
     <div class="calendar-head">
-      <div><h2 style="margin:0">Practical test tracker</h2><small style="color:var(--muted)">Last 12 months analytics</small></div>
+      <div><h2 style="margin:0">Practical Tests</h2><small style="color:var(--muted)">Future and past test results</small></div>
       <button id="addTestBtn" class="orange">＋ Record test result</button>
     </div>
-    <div class="test-analytics" id="testAnalytics"></div>
     
     <div class="test-split-tabs">
       <button class="test-split-tab active" id="tabFutureTests" onclick="setTestTab('future')">Future Tests</button>
@@ -419,6 +518,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     <div id="testList" class="test-list-container"></div>
   </section>
 
+  <!-- ================= LEARNERS VIEW ================= -->
   <section id="learnersView" class="panel hidden">
     <div class="calendar-head">
       <h2>Learners &amp; credit balances</h2>
@@ -439,13 +539,19 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<div class="mobile-bar" id="mobileBar" style="display:none;">
-  <button class="orange" onclick="newBooking()">＋ Booking</button>
-  <button onclick="addLearner()">＋ Learner</button>
-  <button class="secondary" onclick="newTestResult()">＋ Test</button>
-</div>
-
-<div class="tabs-container">
+<div class="bottom-area">
+  <div class="bottom-actions">
+    <div class="top-info">
+      <h1>Instructor dashboard</h1>
+      <div>Shortcuts: N = new booking, L = new learner, T = new test result</div>
+    </div>
+    <div class="btn-group">
+      <button class="secondary" id="exportBackupBtn">↓ Export</button>
+      <button class="secondary" id="importBackupBtn">↑ Import</button>
+      <button class="orange" id="addBookingBtn">＋ Booking</button>
+      <button id="addLearnerBtn">＋ Learner</button>
+    </div>
+  </div>
   <div class="tabs">
     <button class="tab active" data-tab="planner">📅 Planner</button>
     <button class="tab" data-tab="overview">📊 Overview</button>
@@ -454,6 +560,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   </div>
 </div>
 
+<!-- Modals remain the same as before -->
 <div class="modal hidden" id="bookingDetailModal"><div class="dialog booking-detail-dialog">
   <button class="close" data-close="bookingDetailModal">✕</button>
   <div class="booking-detail-head">
@@ -540,67 +647,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   </form>
 </div></div>
 
-<div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
-  <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
-  <div id="learnerHistorySummary" class="history-summary"></div>
-  <div id="learnerBalanceBreakdown" style="background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px"></div>
-  <div class="progress-overview">
-    <div class="calendar-head" style="margin:0">
-      <div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div>
-      <button type="button" id="editProgressBtn">Update progress</button>
-    </div>
-    <div id="learnerProgressSummary"></div>
-  </div>
-  <h2 style="margin-top:18px">Practical tests</h2><div id="learnerTestHistory"></div>
-  <h2 style="margin-top:22px">Cancellations &amp; no-shows</h2><div id="learnerCancellations"></div>
-  <h2 style="margin-top:22px">Lesson history</h2><div id="learnerLessonHistory"></div>
-  <h2 style="margin-top:22px">Credit and payment history</h2><div id="learnerPaymentHistory"></div>
-  <div class="form-actions">
-    <button type="button" class="secondary" id="exportLearnerBtn">↓ Export this learner</button>
-    <button type="button" class="secondary" data-close="learnerHistoryModal">Close</button>
-  </div>
-</div></div>
-
-<div class="modal hidden" id="lessonDetailsModal"><div class="dialog lesson-detail-dialog">
-  <button class="close" data-close="lessonDetailsModal">✕</button><h2 id="lessonDetailsTitle">Lesson details</h2>
-  <div id="lessonDetailsMeta" class="lesson-detail-meta"></div>
-  <div id="lessonDetailsCancelBlock"></div>
-  <div id="lessonDetailsTestBlock"></div>
-  <h2>Lesson notes</h2><div id="lessonDetailsNotes" class="reflection-reading"></div>
-  <h2>Instructor reflective log (private)</h2><div id="lessonDetailsInstructorReflection" class="reflection-reading"></div>
-  <h2>Learner reflection</h2><div id="lessonDetailsLearnerReflection" class="reflection-reading"></div>
-  <div class="form-actions">
-    <button type="button" class="secondary" id="addToCalendarBtn">＋ Add to calendar</button>
-    <button type="button" class="secondary" data-close="lessonDetailsModal">Back</button>
-    <button type="button" id="editLessonReflectionBtn">Edit reflections</button>
-  </div>
-</div></div>
-
-<div class="modal hidden" id="progressModal"><div class="dialog" style="width:min(760px,100%)">
-  <button class="close" data-close="progressModal">✕</button><h2 id="progressTitle">DVSA skills progress</h2>
-  <div class="helper" style="margin-bottom:14px">Instructor tracking notes, not an official DVSA assessment.</div>
-  <div id="progressFields" class="progress-grid"></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="progressModal">Cancel</button><button type="button" id="saveProgressBtn">Save progress</button></div>
-</div></div>
-
-<div class="modal hidden" id="creditModal"><div class="dialog">
-  <button class="close" data-close="creditModal">✕</button><h2 id="creditTitle">Add credits / record payment</h2>
-  <div class="helper" id="creditLearnerLabel"></div>
-  <div class="field"><label for="creditHours">Credits to add (hours)</label><input id="creditHours" type="number" min="0" step="0.5" value="0"></div>
-  <div class="field"><label for="paymentAmount">Amount paid now (£)</label><input id="paymentAmount" type="number" min="0" step="0.01" value="0"></div>
-  <div class="field"><label for="creditNote">Note</label><textarea id="creditNote" rows="2"></textarea></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="creditModal">Cancel</button><button type="button" id="saveCreditBtn">Save entry</button></div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-  <h2 style="margin-bottom:8px">History</h2><div id="creditHistory"></div>
-</div></div>
-
-<div class="modal hidden" id="reflectionModal"><div class="dialog">
-  <button class="close" data-close="reflectionModal">✕</button><h2 id="reflectionTitle">Lesson reflection</h2>
-  <div class="field"><label for="instructorReflection">My reflection (private)</label><textarea id="instructorReflection" class="reflection-entry" rows="9"></textarea></div>
-  <div class="field"><label for="learnerReflection">Learner reflection (shareable)</label><textarea id="learnerReflection" class="reflection-entry" rows="9"></textarea></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="reflectionModal">Cancel</button><button type="button" id="saveReflectionBtn">Save reflections</button></div>
-</div></div>
-
 <div class="modal hidden" id="testModal"><div class="dialog">
   <button class="close" data-close="testModal">✕</button><h2 id="testTitle">Record test result</h2>
   <form id="testForm">
@@ -634,6 +680,67 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   </form>
 </div></div>
 
+<div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
+  <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
+  <div id="learnerHistorySummary" class="history-summary"></div>
+  <div id="learnerBalanceBreakdown" style="background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px"></div>
+  <div class="progress-overview">
+    <div class="calendar-head" style="margin:0">
+      <div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div>
+      <button type="button" id="editProgressBtn">Update progress</button>
+    </div>
+    <div id="learnerProgressSummary"></div>
+  </div>
+  <h2 style="margin-top:18px">Practical tests</h2><div id="learnerTestHistory"></div>
+  <h2 style="margin-top:22px">Cancellations &amp; no-shows</h2><div id="learnerCancellations"></div>
+  <h2 style="margin-top:22px">Lesson history</h2><div id="learnerLessonHistory"></div>
+  <h2 style="margin-top:22px">Credit and payment history</h2><div id="learnerPaymentHistory"></div>
+  <div class="form-actions">
+    <button type="button" class="secondary" id="exportLearnerBtn">↓ Export this learner</button>
+    <button type="button" class="secondary" data-close="learnerHistoryModal">Close</button>
+  </div>
+</div></div>
+
+<div class="modal hidden" id="creditModal"><div class="dialog">
+  <button class="close" data-close="creditModal">✕</button><h2 id="creditTitle">Add credits / record payment</h2>
+  <div class="helper" id="creditLearnerLabel"></div>
+  <div class="field"><label for="creditHours">Credits to add (hours)</label><input id="creditHours" type="number" min="0" step="0.5" value="0"></div>
+  <div class="field"><label for="paymentAmount">Amount paid now (£)</label><input id="paymentAmount" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="creditNote">Note</label><textarea id="creditNote" rows="2"></textarea></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="creditModal">Cancel</button><button type="button" id="saveCreditBtn">Save entry</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h2 style="margin-bottom:8px">History</h2><div id="creditHistory"></div>
+</div></div>
+
+<div class="modal hidden" id="progressModal"><div class="dialog" style="width:min(760px,100%)">
+  <button class="close" data-close="progressModal">✕</button><h2 id="progressTitle">DVSA skills progress</h2>
+  <div class="helper" style="margin-bottom:14px">Instructor tracking notes, not an official DVSA assessment.</div>
+  <div id="progressFields" class="progress-grid"></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="progressModal">Cancel</button><button type="button" id="saveProgressBtn">Save progress</button></div>
+</div></div>
+
+<div class="modal hidden" id="reflectionModal"><div class="dialog">
+  <button class="close" data-close="reflectionModal">✕</button><h2 id="reflectionTitle">Lesson reflection</h2>
+  <div class="field"><label for="instructorReflection">My reflection (private)</label><textarea id="instructorReflection" class="reflection-entry" rows="9"></textarea></div>
+  <div class="field"><label for="learnerReflection">Learner reflection (shareable)</label><textarea id="learnerReflection" class="reflection-entry" rows="9"></textarea></div>
+  <div class="form-actions"><button type="button" class="secondary" data-close="reflectionModal">Cancel</button><button type="button" id="saveReflectionBtn">Save reflections</button></div>
+</div></div>
+
+<div class="modal hidden" id="lessonDetailsModal"><div class="dialog lesson-detail-dialog">
+  <button class="close" data-close="lessonDetailsModal">✕</button><h2 id="lessonDetailsTitle">Lesson details</h2>
+  <div id="lessonDetailsMeta" class="lesson-detail-meta"></div>
+  <div id="lessonDetailsCancelBlock"></div>
+  <div id="lessonDetailsTestBlock"></div>
+  <h2>Lesson notes</h2><div id="lessonDetailsNotes" class="reflection-reading"></div>
+  <h2>Instructor reflective log (private)</h2><div id="lessonDetailsInstructorReflection" class="reflection-reading"></div>
+  <h2>Learner reflection</h2><div id="lessonDetailsLearnerReflection" class="reflection-reading"></div>
+  <div class="form-actions">
+    <button type="button" class="secondary" id="addToCalendarBtn">＋ Add to calendar</button>
+    <button type="button" class="secondary" data-close="lessonDetailsModal">Back</button>
+    <button type="button" id="editLessonReflectionBtn">Edit reflections</button>
+  </div>
+</div></div>
+
 <script>
 const $ = s => document.querySelector(s);
 const today = new Date(); today.setHours(0,0,0,0);
@@ -655,7 +762,7 @@ let testResults = readList('bsn_demo_testresults');
 let dayView = storage.get('bsn_day_view') === '1';
 let statusFilter = 'all';
 let learnerFilter = 'active';
-let activeTestTab = 'future'; // 'future' or 'past'
+let activeTestTab = 'future'; 
 let activeProgressLearnerId = null;
 let activeLessonDetailsId = null;
 let activeReflectionBookingId = null;
@@ -758,66 +865,13 @@ function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 function render(){
   autoCompletePastLessons();
-  renderTodayStrip();
-  renderWeekBars();
   renderPlanner();
-  renderStats();
+  renderSchoolMetrics();
   renderLearnersTable();
   renderTestTracker();
   $('#learnerSelect').innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
   const testSelect = $('#testLearnerSelect');
   if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
-}
-
-function renderTodayStrip(){
-  const key = iso(today);
-  $('#todayDate').textContent = today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const items = bookings.filter(b => b.date === key).sort((a,b)=>a.start.localeCompare(b.start));
-  if (!items.length){
-    $('#todayItems').innerHTML = '<div class="today-empty">Nothing scheduled for today.</div>';
-    return;
-  }
-  $('#todayItems').innerHTML = items.map(b => {
-    const l = learner(b.learnerId);
-    const cls = b.status === 'completed' ? 'done' : isCancelled(b) ? 'cancelled' : '';
-    return `<div class="today-item ${cls}" onclick="openBookingDetail('${b.id}')">
-      <div class="ti-time">${esc(b.start)}</div>
-      <div class="ti-name">${esc(l?.name||'Unknown')}</div>
-      <div class="ti-meta">${b.duration}h · ${b.type==='test'?'Test':'Lesson'} · ${esc(statusLabel(b))}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderWeekBars(){
-  const weeks = [];
-  for (let i = 5; i >= 0; i--){
-    const baseMonday = mondayOf(today);
-    baseMonday.setDate(baseMonday.getDate() - i*7);
-    weeks.push(baseMonday);
-  }
-  $('#weekBars').innerHTML = weeks.map((m, idx) => {
-    const sunday = new Date(m); sunday.setDate(sunday.getDate()+6);
-    const isCurrent = idx === weeks.length-1;
-    const startKey = iso(m), endKey = iso(sunday);
-    const wb = bookings.filter(b => b.date >= startKey && b.date <= endKey);
-    const completed = wb.filter(b => b.status === 'completed');
-    const hours = completed.reduce((s,b)=>s+Number(b.duration||0),0);
-    const tests = wb.filter(b => b.type === 'test').length;
-    let revenue = 0;
-    learners.forEach(l => (l.transactions||[]).forEach(t => {
-      if ((t.date||'') >= startKey && (t.date||'') <= endKey) revenue += Number(t.amount||0);
-    }));
-    let tier = 'tier-low';
-    if (hours >= 15) tier = 'tier-good';
-    else if (hours >= 8) tier = 'tier-mid';
-    const label = m.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    return `<div class="week-bar ${tier} ${isCurrent?'current':''}">
-      <div class="week-label">${isCurrent?'This week':label}</div>
-      <div class="week-hours">${hours.toFixed(1).replace(/\.0$/,'')}h</div>
-      <div class="week-revenue">£${revenue.toFixed(0)}</div>
-      ${tests ? `<div class="week-tests">${tests} test${tests>1?'s':''}</div>` : '<div class="week-empty">—</div>'}
-    </div>`;
-  }).join('');
 }
 
 function renderPlanner(){
@@ -901,6 +955,110 @@ function renderBookingCard(b, conflictIds){
     ${postcode ? `<a class="booking-nav" href="${navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 ${esc(postcode)}</a>` : ''}
     ${statusPillHtml ? `<div class="status-row">${statusPillHtml}</div>` : ''}
   </div>`;
+}
+
+/* SCHOOL METRICS OVERVIEW */
+function renderSchoolMetrics(){
+  const activeLearners = learners.filter(l => l.status === 'active' || !l.status);
+  $('#metricActivePupils').textContent = activeLearners.length;
+
+  const testBookings = bookings.filter(b => b.type === 'test');
+  $('#metricPracticalTests').textContent = testBookings.length;
+
+  const owesCount = learners.filter(l => Number(l.credits||0) < 0).length;
+  $('#metricPaymentsDue').textContent = owesCount;
+
+  // DVSA Standards Check
+  const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
+  const cutoffKey = iso(cutoff);
+  const inWindow = testResults.filter(t => (t.date||'') >= cutoffKey);
+  const taken = inWindow.filter(t => t.result === 'pass' || t.result === 'fail');
+  
+  const passCount = taken.filter(t => t.result === 'pass').length;
+  const failCount = taken.filter(t => t.result === 'fail').length;
+  
+  const avgMinor = taken.length ? (taken.reduce((s,t)=>s+Number(t.minor||0),0) / taken.length) : 0;
+  const avgSerious = taken.length ? (taken.reduce((s,t)=>s+Number(t.serious||0),0) / taken.length) : 0;
+  const passRate = taken.length ? (passCount / taken.length * 100) : 0;
+  const actionCount = taken.filter(t => t.examinerAction === 'yes').length;
+  const actionPct = taken.length ? (actionCount / taken.length * 100) : 0;
+
+  $('#metricAvgDriving').textContent = `${avgMinor.toFixed(2)} per Test`;
+  $('#metricAvgSerious').textContent = `${avgSerious.toFixed(2)} per Test`;
+  $('#metricPassRate').textContent = `${passRate.toFixed(0)}% Pass Rate`;
+  $('#metricExaminerAction').textContent = `${actionPct.toFixed(2)}% Took Action`;
+
+  // Progress Bars
+  // 1. Lesson Booked
+  const pupilsWithBookings = new Set(bookings.filter(b => b.status === 'booked').map(b => b.learnerId));
+  const activeBookedCount = activeLearners.filter(l => pupilsWithBookings.has(l.id)).length;
+  const bookedPct = activeLearners.length ? Math.round((activeBookedCount / activeLearners.length) * 100) : 0;
+  $('#metricLessonBookedPct').textContent = `${bookedPct}%`;
+  $('#metricLessonBookedSub').textContent = `${activeBookedCount} of ${activeLearners.length} Pupils`;
+  $('#metricLessonBookedBar').style.width = `${bookedPct}%`;
+
+  // 2. Pass Rate
+  $('#metricPassRateBig').textContent = `${passRate.toFixed(0)}%`;
+  $('#metricPassRateSub').textContent = `${passCount} of ${taken.length} Successful`;
+  $('#metricPassRateBar').style.width = `${passRate}%`;
+
+  // 3. Cancelled Lessons
+  const cutoff14 = new Date(today); cutoff14.setDate(cutoff14.getDate() - 14);
+  const cutoff14Key = iso(cutoff14);
+  const recentBookings = bookings.filter(b => b.date >= cutoff14Key && b.date <= iso(today));
+  const recentCancelled = recentBookings.filter(b => isCancelled(b));
+  const cancelPct = recentBookings.length ? Math.round((recentCancelled.length / recentBookings.length) * 100) : 0;
+  $('#metricCancelledPct').textContent = `${cancelPct}%`;
+  $('#metricCancelledSub').textContent = `${recentCancelled.length} of ${recentBookings.length} Lessons`;
+  $('#metricCancelledBar').style.width = `${cancelPct}%`;
+
+  // 4. Weekly Analysis Chart
+  const weeks = [];
+  for (let i = 5; i >= 0; i--){
+    const baseMonday = mondayOf(today);
+    baseMonday.setDate(baseMonday.getDate() - i*7);
+    weeks.push(baseMonday);
+  }
+  
+  let maxHours = 35; // Default scale max
+  
+  const chartData = weeks.map(m => {
+    const sunday = new Date(m); sunday.setDate(sunday.getDate()+6);
+    const startKey = iso(m), endKey = iso(sunday);
+    const wb = bookings.filter(b => b.date >= startKey && b.date <= endKey);
+    
+    const bookedHrs = wb.filter(b => b.status === 'booked').reduce((s,b)=>s+Number(b.duration||0),0);
+    const deliveredHrs = wb.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
+    const cancelledHrs = wb.filter(b => isCancelled(b)).reduce((s,b)=>s+Number(b.duration||0),0);
+    
+    if (deliveredHrs > maxHours) maxHours = deliveredHrs;
+    if (bookedHrs > maxHours) maxHours = bookedHrs;
+    
+    return { label: m.toLocaleDateString('en-GB',{day:'numeric',month:'short'}), bookedHrs, deliveredHrs, cancelledHrs };
+  });
+
+  $('#weeklyChartBars').innerHTML = chartData.map(d => {
+    const bWidth = (d.bookedHrs / maxHours) * 100;
+    const dWidth = (d.deliveredHrs / maxHours) * 100;
+    
+    let barHtml = '';
+    if (d.deliveredHrs > 0) {
+      barHtml = `<div class="chart-bar-fill green" style="width:${dWidth}%;">${d.deliveredHrs}</div>`;
+    } else if (d.cancelledHrs > 0) {
+      barHtml = `<div class="chart-bar-fill red" style="width:100%;">Cancelled</div>`;
+    } else if (d.bookedHrs > 0) {
+      barHtml = `<div class="chart-bar-fill yellow" style="width:${bWidth}%;">${d.bookedHrs}</div>`;
+    }
+    
+    return `<div class="chart-row">
+      <div class="chart-label">${d.label}</div>
+      <div class="chart-bars">
+        <div class="chart-bar-group">
+          ${barHtml}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function openBookingDetail(id){
@@ -1014,30 +1172,6 @@ function bookingDetailDelete(){
   deleteBooking(id);
 }
 
-function renderStats(){
-  const end = new Date(weekStart); end.setDate(end.getDate()+6);
-  $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
-  
-  $('#statLearners').textContent = learners.filter(l => l.status === 'active' || !l.status).length;
-
-  const totalHours = bookings.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
-  $('#statHoursTaught').textContent = totalHours.toFixed(1).replace(/\.0$/,'') + 'h';
-  const monthPrefix = iso(today).slice(0,7);
-  const monthHours = bookings.filter(b => b.status === 'completed' && (b.date||'').startsWith(monthPrefix))
-    .reduce((s,b)=>s+Number(b.duration||0),0);
-  $('#statHoursTaughtSub').textContent = `${monthHours.toFixed(1).replace(/\.0$/,'')}h this month`;
-
-  const activeLearners = learners.filter(l => l.status === 'active' || !l.status);
-  const sumCredits = activeLearners.reduce((s,l)=>s+Number(l.credits||0),0);
-  const owesCount = activeLearners.filter(l=>Number(l.credits||0)<0).length;
-  
-  $('#statCreditsLeft').textContent = sumCredits.toFixed(1).replace(/\.0$/,'') + 'h';
-  $('#statCreditsLeft').classList.toggle('neg', sumCredits < 0);
-  $('#statCreditsLeftSub').textContent = owesCount
-    ? `${activeLearners.length} learner${activeLearners.length===1?'':'s'} · ${owesCount} in arrears`
-    : `${activeLearners.length} learner${activeLearners.length===1?'':'s'} · none in arrears`;
-}
-
 function renderLearnersTable(){
   const search = ($('#learnerSearch')?.value || '').toLowerCase().trim();
   
@@ -1117,7 +1251,6 @@ function setTestTab(tab) {
   renderTestTracker();
 }
 
-/* TEST TRACKER */
 function renderTestTracker(){
   const testBookings = bookings.filter(b => b.type === 'test');
   let changed = false;
@@ -1147,29 +1280,7 @@ function renderTestTracker(){
     window.dispatchEvent(new CustomEvent('bsn:save'));
   }
 
-  const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
-  const cutoffKey = iso(cutoff);
-  const inWindow = testResults.filter(t => (t.date||'') >= cutoffKey);
-  const taken = inWindow.filter(t => t.result === 'pass' || t.result === 'fail');
-  const passCount = taken.filter(t => t.result === 'pass').length;
-  const failCount = taken.filter(t => t.result === 'fail').length;
-
-  const avgMinor = taken.length ? (taken.reduce((s,t)=>s+Number(t.minor||0),0) / taken.length) : 0;
-  const avgSerious = taken.length ? (taken.reduce((s,t)=>s+Number(t.serious||0),0) / taken.length) : 0;
-  const avgDangerous = taken.length ? (taken.reduce((s,t)=>s+Number(t.dangerous||0),0) / taken.length) : 0;
-  const passRate = taken.length ? (passCount / taken.length * 100) : 0;
-  const actionCount = taken.filter(t => t.examinerAction === 'yes').length;
-  const actionPct = taken.length ? (actionCount / taken.length * 100) : 0;
-
-  $('#testAnalytics').innerHTML = `
-    <div class="test-analytic a1"><small>Avg driving faults</small><strong>${avgMinor.toFixed(1)}</strong><small class="helper">${taken.length} recorded</small></div>
-    <div class="test-analytic a2"><small>Avg serious faults</small><strong>${avgSerious.toFixed(1)}</strong><small class="helper">${avgDangerous.toFixed(1)} dangerous avg</small></div>
-    <div class="test-analytic a3"><small>Pass rate</small><strong>${passRate.toFixed(0)}%</strong><small class="helper">${passCount} pass · ${failCount} fail</small></div>
-    <div class="test-analytic a4"><small>Examiner action</small><strong>${actionPct.toFixed(0)}%</strong><small class="helper">${actionCount} of ${taken.length}</small></div>
-    <div class="test-analytic a5"><small>Total recorded</small><strong>${taken.length}</strong><small class="helper">Last 12 months</small></div>`;
-
   const todayKey = iso(today);
-  
   const futureTests = testResults.filter(t => t.date >= todayKey).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
   const pastTests = testResults.filter(t => t.date < todayKey).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   
@@ -1286,13 +1397,6 @@ function saveTest(){
 
   save();
   hide('testModal');
-}
-
-function deleteTest(id){
-  const t = testResults.find(x => x.id === id); if (!t) return;
-  if (!confirm('Delete this test result? This cannot be undone.')) return;
-  testResults = testResults.filter(x => x.id !== id);
-  save();
 }
 
 function openLearnerHistory(id){
@@ -1904,7 +2008,6 @@ function showLogin(message=''){
   main.style.display = 'none';
   loginPanel.style.display = 'block';
   $('#signOutBtn').style.display = 'none';
-  $('#mobileBar').style.display = 'none';
   loginStatus.textContent = message;
   cloudStatus.textContent = 'Secure instructor workspace';
 }
@@ -1912,7 +2015,6 @@ function showApp(){
   loginPanel.style.display = 'none';
   main.style.display = 'block';
   $('#signOutBtn').style.display = 'inline-block';
-  $('#mobileBar').style.display = 'flex';
   cloudStatus.textContent = 'Connected · cloud saving enabled';
 }
 
