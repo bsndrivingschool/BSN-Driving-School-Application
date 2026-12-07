@@ -164,6 +164,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .pill.charged{background:var(--red-bg);color:#7f1d1d;font-weight:700}
 .pill.pass{background:var(--green-bg);color:var(--green);font-weight:800}
 .pill.fail{background:var(--red-bg);color:var(--red);font-weight:800}
+.pill.pending{background:var(--amber-bg);color:var(--amber);font-weight:700}
 .pill.lowcredit{background:var(--amber-bg);color:var(--amber);font-weight:700}
 
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}
@@ -291,10 +292,11 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 @media(max-width:850px){.test-analytics{grid-template-columns:repeat(2,1fr)}}
 
 .test-list{display:grid;gap:9px}
-.test-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;transition:border-color .15s,box-shadow .15s}
+.test-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;transition:border-color .15s,box-shadow .15s;cursor:pointer}
 .test-card:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(21,94,145,.12)}
 .test-card.pass{border-left:4px solid var(--green)}
 .test-card.fail{border-left:4px solid var(--red)}
+.test-card.pending{border-left:4px solid var(--amber);background:#fffdf5}
 .test-card.not-taken{border-left:4px solid #999}
 .test-card-main{flex:1;min-width:200px}
 .test-card-main strong{display:block;color:var(--primary-dark);font-size:14px}
@@ -435,7 +437,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <section id="testsView" class="panel hidden">
     <div class="calendar-head">
       <div><h2 style="margin:0">Practical test tracker</h2><small style="color:var(--muted)">Last 12 months analytics</small></div>
-      <button id="addTestBtn">＋ Record test result</button>
+      <button id="addTestBtn" class="orange">＋ Record test result</button>
     </div>
     <div class="test-analytics" id="testAnalytics"></div>
     <h2 style="margin-top:20px">Test history</h2>
@@ -454,7 +456,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<div class="mobile-bar">
+<div class="mobile-bar" id="mobileBar" style="display:none;">
   <button class="orange" onclick="newBooking()">＋ Booking</button>
   <button onclick="addLearner()">＋ Learner</button>
   <button class="secondary" onclick="newTestResult()">＋ Test</button>
@@ -608,6 +610,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <div class="field"><label for="testDate">Test date</label><input id="testDate" type="date" required></div>
       <div class="field"><label for="testResult">Result</label>
         <select id="testResult" required>
+          <option value="pending">Pending (Awaiting test)</option>
           <option value="pass">Pass ✓</option>
           <option value="fail">Fail ✗</option>
           <option value="not-taken">Not taken (cancelled)</option>
@@ -852,6 +855,9 @@ function renderBookingCard(b, conflictIds){
   if (tr){
     if (tr.result === 'pass') statusPillHtml += '<span class="pill pass">PASS</span>';
     else if (tr.result === 'fail') statusPillHtml += '<span class="pill fail">FAIL</span>';
+    else if (tr.result === 'pending') statusPillHtml += '<span class="pill pending">PENDING</span>';
+  } else if (b.type === 'test') {
+    statusPillHtml += '<span class="pill pending">AWAITING</span>';
   }
 
   const postcode = l?.postcode || '';
@@ -906,7 +912,7 @@ function openBookingDetail(id){
     extras += `<div style="margin-top:10px"><strong style="font-size:13px;color:var(--amber)">Cancellation reason</strong><div class="cancel-reason-display">${esc(b.cancelReason)}</div></div>`;
   }
   if (tr){
-    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : '— Not taken';
+    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : tr.result === 'pending' ? '⏳ Pending' : '— Not taken';
     extras += `<div style="margin-top:10px"><strong style="font-size:13px;color:var(--purple)">Test result: ${resultLabel}</strong>
       <div style="font-size:12px;color:var(--muted);margin-top:3px">Minor ${Number(tr.minor||0)} · Serious ${Number(tr.serious||0)} · Dangerous ${Number(tr.dangerous||0)} · Examiner action ${tr.examinerAction==='yes'?'Yes':'No'}</div></div>`;
   }
@@ -928,8 +934,8 @@ function openBookingDetail(id){
   }
   actionHtml += `<button class="secondary" onclick="bookingDetailEdit()">✎ Edit</button>`;
   actionHtml += `<button class="secondary" onclick="bookingDetailReflection()">💬 Reflection</button>`;
-  if (b.type === 'test' && !tr){
-    actionHtml += `<button class="secondary" onclick="bookingDetailAddTestResult()">🎯 Test result</button>`;
+  if (b.type === 'test' && (!tr || tr.result === 'pending')){
+    actionHtml += `<button class="orange" onclick="bookingDetailAddTestResult()">🎯 Record Result</button>`;
   }
   if (l){
     actionHtml += `<button class="secondary" onclick="bookingDetailLearner()">👤 Learner</button>`;
@@ -960,11 +966,15 @@ function bookingDetailReflection(){
 function bookingDetailAddTestResult(){
   const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
   hide('bookingDetailModal');
-  newTestResult();
-  setTimeout(() => {
-    $('#testLearnerSelect').value = b.learnerId;
-    $('#testDate').value = b.date;
-  }, 50);
+  
+  // Find existing test result or create a new one linked to this booking
+  let tr = testResults.find(t => t.bookingId === b.id);
+  if (!tr) {
+    tr = { id: makeId(), bookingId: b.id, learnerId: b.learnerId, date: b.date, result: 'pending', minor: 0, serious: 0, dangerous: 0, examinerAction: 'no', notes: '', createdAt: new Date().toISOString() };
+    testResults.push(tr);
+    save();
+  }
+  editTest(tr.id);
 }
 function bookingDetailLearner(){
   const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
@@ -1025,13 +1035,45 @@ function renderLearnersTable(){
   }).join('')}</tbody></table></div>` : (learners.length ? '<div class="empty">No learners match your search.</div>' : '<div class="empty">No learners yet. Add your first learner to get started.</div>');
 }
 
+/* TEST TRACKER - Syncs with all bookings marked as 'test' */
 function renderTestTracker(){
+  // Sync: ensure every 'test' booking has a testResult entry
+  const testBookings = bookings.filter(b => b.type === 'test');
+  let changed = false;
+  testBookings.forEach(tb => {
+    let tr = testResults.find(t => t.bookingId === tb.id);
+    if (!tr) {
+      testResults.push({
+        id: makeId(), bookingId: tb.id, learnerId: tb.learnerId, date: tb.date, 
+        result: 'pending', minor: 0, serious: 0, dangerous: 0, 
+        examinerAction: 'no', notes: '', createdAt: new Date().toISOString()
+      });
+      changed = true;
+    }
+  });
+  // Remove orphaned test results if booking was deleted or changed to lesson
+  const originalLength = testResults.length;
+  testResults = testResults.filter(tr => {
+    if (tr.bookingId) {
+      const b = bookings.find(x => x.id === tr.bookingId);
+      return b && b.type === 'test';
+    }
+    return true;
+  });
+  if (testResults.length !== originalLength) changed = true;
+  
+  if (changed) {
+    storage.set('bsn_demo_testresults', JSON.stringify(testResults));
+    window.dispatchEvent(new CustomEvent('bsn:save'));
+  }
+
+  // Calculate Analytics (Only use 'pass' and 'fail')
   const cutoff = new Date(today); cutoff.setMonth(cutoff.getMonth() - 12);
   const cutoffKey = iso(cutoff);
   const inWindow = testResults.filter(t => (t.date||'') >= cutoffKey);
   const taken = inWindow.filter(t => t.result === 'pass' || t.result === 'fail');
-  const passCount = inWindow.filter(t => t.result === 'pass').length;
-  const failCount = inWindow.filter(t => t.result === 'fail').length;
+  const passCount = taken.filter(t => t.result === 'pass').length;
+  const failCount = taken.filter(t => t.result === 'fail').length;
 
   const avgMinor = taken.length ? (taken.reduce((s,t)=>s+Number(t.minor||0),0) / taken.length) : 0;
   const avgSerious = taken.length ? (taken.reduce((s,t)=>s+Number(t.serious||0),0) / taken.length) : 0;
@@ -1041,21 +1083,22 @@ function renderTestTracker(){
   const actionPct = taken.length ? (actionCount / taken.length * 100) : 0;
 
   $('#testAnalytics').innerHTML = `
-    <div class="test-analytic a1"><small>Avg driving faults</small><strong>${avgMinor.toFixed(1)}</strong><small class="helper">${taken.length} test${taken.length===1?'':'s'} in 12 months</small></div>
+    <div class="test-analytic a1"><small>Avg driving faults</small><strong>${avgMinor.toFixed(1)}</strong><small class="helper">${taken.length} recorded</small></div>
     <div class="test-analytic a2"><small>Avg serious faults</small><strong>${avgSerious.toFixed(1)}</strong><small class="helper">${avgDangerous.toFixed(1)} dangerous avg</small></div>
     <div class="test-analytic a3"><small>Pass rate</small><strong>${passRate.toFixed(0)}%</strong><small class="helper">${passCount} pass · ${failCount} fail</small></div>
     <div class="test-analytic a4"><small>Examiner action</small><strong>${actionPct.toFixed(0)}%</strong><small class="helper">${actionCount} of ${taken.length}</small></div>
-    <div class="test-analytic a5"><small>Total tests</small><strong>${taken.length}</strong><small class="helper">Last 12 months</small></div>`;
+    <div class="test-analytic a5"><small>Total recorded</small><strong>${taken.length}</strong><small class="helper">Last 12 months</small></div>`;
 
+  // List all tests (sorted by date, newest first)
   const sorted = testResults.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('#testList').innerHTML = sorted.length ? sorted.map(t => {
     const l = learner(t.learnerId);
-    const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : 'not-taken';
-    const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : '— Not taken';
-    return `<div class="test-card ${cls}">
+    const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : t.result === 'pending' ? 'pending' : 'not-taken';
+    const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : t.result === 'pending' ? '⏳ Pending Result' : '— Not taken';
+    return `<div class="test-card ${cls}" onclick="editTest('${t.id}')" style="cursor:pointer">
       <div class="test-card-main">
         <strong>${esc(l?.name||'Unknown learner')} · ${esc(t.date)}</strong>
-        <div class="meta">${resultLabel}${t.notes ? ' · ' + esc(t.notes.slice(0,100)) : ''}</div>
+        <div class="meta" style="color:${t.result==='pending'?'var(--amber)':'var(--muted)'};font-weight:${t.result==='pending'?'700':'400'}">${resultLabel}${t.notes ? ' · ' + esc(t.notes.slice(0,100)) : ''}</div>
       </div>
       <div class="test-card-stats">
         <div class="test-stat-mini ${Number(t.minor)>5?'warning':''}"><span class="v">${Number(t.minor||0)}</span><span class="l">Minor</span></div>
@@ -1064,11 +1107,10 @@ function renderTestTracker(){
         <div class="test-stat-mini ${t.examinerAction==='yes'?'danger':'good'}"><span class="v">${t.examinerAction==='yes'?'Y':'N'}</span><span class="l">Examiner</span></div>
       </div>
       <div class="test-actions">
-        <button class="secondary" onclick="editTest('${t.id}')">Edit</button>
-        <button class="secondary" onclick="deleteTest('${t.id}')">Delete</button>
+        <button class="secondary" onclick="event.stopPropagation();editTest('${t.id}')">Edit</button>
       </div>
     </div>`;
-  }).join('') : '<div class="test-empty">No test results recorded yet. Click "Record test result" to log your first pass or fail.</div>';
+  }).join('') : '<div class="test-empty">No tests found. Book a "Driving test" to see it here automatically.</div>';
 }
 
 function newTestResult(){
@@ -1081,16 +1123,17 @@ function newTestResult(){
   $('#testSerious').value = '0';
   $('#testDangerous').value = '0';
   $('#testExaminerAction').value = 'no';
+  $('#testResult').value = 'pass';
   show('testModal');
 }
 function editTest(id){
   const t = testResults.find(x=>x.id===id); if (!t) return;
   $('#testForm').reset();
   $('#testId').value = t.id;
-  $('#testTitle').textContent = 'Edit test result';
+  $('#testTitle').textContent = 'Record test result';
   $('#testLearnerSelect').value = t.learnerId;
   $('#testDate').value = t.date || '';
-  $('#testResult').value = t.result || 'fail';
+  $('#testResult').value = t.result || 'pending';
   $('#testMinor').value = String(t.minor||0);
   $('#testSerious').value = String(t.serious||0);
   $('#testDangerous').value = String(t.dangerous||0);
@@ -1117,6 +1160,7 @@ function saveTest(){
   };
   const linked = bookings.find(b => b.type === 'test' && b.learnerId === learnerId && b.date === date);
   if (linked) data.bookingId = linked.id;
+  
   if (id){
     const existing = testResults.find(x => x.id === id);
     if (existing) Object.assign(existing, data);
@@ -1180,10 +1224,10 @@ function renderLearnerTests(list){
   if (!list.length){ $('#learnerTestHistory').innerHTML = '<div class="empty">No test results recorded for this learner.</div>'; return; }
   const sorted = list.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('#learnerTestHistory').innerHTML = `<div class="test-list">${sorted.map(t => {
-    const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : 'not-taken';
-    const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : '— Not taken';
-    return `<div class="test-card ${cls}">
-      <div class="test-card-main"><strong>${esc(t.date)}</strong><div class="meta">${resultLabel}${t.notes?' · '+esc(t.notes):''}</div></div>
+    const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : t.result === 'pending' ? 'pending' : 'not-taken';
+    const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : t.result === 'pending' ? '⏳ Pending Result' : '— Not taken';
+    return `<div class="test-card ${cls}" style="cursor:pointer" onclick="editTest('${t.id}')">
+      <div class="test-card-main"><strong>${esc(t.date)}</strong><div class="meta" style="color:${t.result==='pending'?'var(--amber)':'var(--muted)'}">${resultLabel}${t.notes?' · '+esc(t.notes):''}</div></div>
       <div class="test-card-stats">
         <div class="test-stat-mini"><span class="v">${Number(t.minor||0)}</span><span class="l">Minor</span></div>
         <div class="test-stat-mini ${Number(t.serious)>0?'danger':''}"><span class="v">${Number(t.serious||0)}</span><span class="l">Serious</span></div>
@@ -1247,7 +1291,7 @@ function openLessonDetails(id){
   const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
   const testBlock = $('#lessonDetailsTestBlock');
   if (tr){
-    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : '— Not taken';
+    const resultLabel = tr.result === 'pass' ? '✓ Pass' : tr.result === 'fail' ? '✗ Fail' : tr.result === 'pending' ? '⏳ Pending' : '— Not taken';
     testBlock.innerHTML = `<h2>Practical test result</h2>
       <div class="lesson-detail-meta">
         <div class="lesson-detail-stat"><small>Result</small><strong>${resultLabel}</strong></div>
@@ -1727,6 +1771,7 @@ function showLogin(message=''){
   main.style.display = 'none';
   loginPanel.style.display = 'block';
   $('#signOutBtn').style.display = 'none';
+  $('#mobileBar').style.display = 'none';
   loginStatus.textContent = message;
   cloudStatus.textContent = 'Secure instructor workspace';
 }
@@ -1734,6 +1779,7 @@ function showApp(){
   loginPanel.style.display = 'none';
   main.style.display = 'block';
   $('#signOutBtn').style.display = 'inline-block';
+  $('#mobileBar').style.display = 'flex';
   cloudStatus.textContent = 'Connected · cloud saving enabled';
 }
 
