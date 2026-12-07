@@ -1,23 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#155e91">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BSN Driving">
-<meta name="application-name" content="BSN Driving">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="BSN Driving School instructor workspace">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<meta name='theme-color' content='#155e91'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+<meta name='apple-mobile-web-app-title' content='BSN Driving'>
+<meta name='application-name' content='BSN Driving'>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='description' content='BSN Driving School instructor workspace'>
 <title>BSN Driving School | Instructor App</title>
 
-<!-- PWA Manifest -->
-<link rel="manifest" href="./manifest.json">
+<link rel='manifest' href='./manifest.json'>
 
-<!-- iOS / favicon icons -->
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4=">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4=">
+<link rel='apple-touch-icon' href='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4='>
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMTU1ZTkxIi8+PHJlY3QgeD0iMTEwIiB5PSIyMDAiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiNmMzljMTIiLz48Y2lyY2xlIGN4PSIxNzAiIGN5PSIzMjAiIHI9IjI4IiBmaWxsPSIjMWUyYTM4Ii8+PGNpcmNsZSBjeD0iMzQyIiBjeT0iMzIwIiByPSIyOCIgZmlsbD0iIzFlMmEzOCIvPjxwYXRoIGQ9Ik0xNjAgMjAwIGwyMC02MCBoMTUyIGwyMCA2MCIgZmlsbD0iI2U4ZjJmYSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJTTjwvdGV4dD48L3N2Zz4='>
 
 <style>
 :root{
@@ -34,7 +32,7 @@
   --pink:#db2777;--pink-bg:#fce7f3;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#f7fafc;color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:180px;} /* Added padding so fixed bar doesn't cover content */
+body{margin:0;background:#f7fafc;color:var(--dark);font:15px/1.45 'Segoe UI',Arial,sans-serif;min-height:100vh;padding-bottom:20px;}
 
 header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0e44704d;position:sticky;top:0;z-index:20;padding-top:max(16px,env(safe-area-inset-top))}
 .brand{font-size:20px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
@@ -46,53 +44,31 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 
 .wrap{max-width:1440px;margin:auto;padding:20px;}
 
-/* Bottom Navigation - Fixed properly with safety padding */
+/* Navigation Tabs at the top */
+.top-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; background: #fff; padding: 6px; border-radius: 11px; border: 1px solid var(--line); box-shadow: 0 1px 4px #18364b08; }
+.top-tab { background: transparent; color: var(--muted); padding: 9px 16px; border-radius: 8px; font-weight: 650; font-size: 14px; border: 0; cursor: pointer; }
+.top-tab:hover { background: var(--primary-light); color: var(--primary-dark); }
+.top-tab.active { background: linear-gradient(135deg,#155e91,#0e4470); color: #fff; box-shadow: 0 2px 8px rgba(21,94,145,.3); }
+
+/* Bottom Actions Panel (Inline, not fixed) */
 .bottom-area {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
   background: #fff;
-  border-top: 1px solid var(--line);
-  z-index: 50;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  z-index: 10;
   display: flex;
   flex-direction: column;
-  padding-bottom: env(safe-area-inset-bottom);
+  margin-top: 20px;
+  box-shadow: 0 2px 8px #18364b08;
 }
-
-.bottom-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 16px;
-  border-bottom: 1px solid var(--line);
-  gap: 12px;
-  flex-wrap: wrap;
-  max-width: 1440px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.bottom-actions .top-info h1 { font-size: 14px; margin: 0; color: var(--primary-dark); }
-.bottom-actions .top-info div { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.bottom-actions { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
+.bottom-actions .top-info h1 { font-size: 15px; margin: 0; color: var(--primary-dark); }
+.bottom-actions .top-info div { font-size: 11px; color: var(--muted); margin-top: 2px; }
 .bottom-actions .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.bottom-actions button { padding: 5px 9px; font-size: 11px; }
-
-.tabs {
-  display: flex;
-  gap: 6px;
-  padding: 6px 12px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  max-width: 1440px;
-  margin: 0 auto;
-  width: 100%;
-}
-.tab { background: transparent; color: var(--muted); padding: 6px 10px; border-radius: 6px; font-weight: 650; font-size: 12px; flex: 1; text-align: center; white-space: nowrap; border: 0; cursor: pointer; }
-.tab:hover { background: var(--primary-light); color: var(--primary-dark); }
-.tab.active { background: linear-gradient(135deg,#155e91,#0e4470); color: #fff; box-shadow: 0 2px 8px rgba(21,94,145,.3); }
+.bottom-actions button { padding: 8px 12px; font-size: 13px; }
 
 @media (max-width: 640px) {
-  .bottom-actions { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 12px; }
+  .bottom-actions { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; }
   .bottom-actions .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .bottom-actions .btn-group button { width: 100%; }
 }
@@ -116,7 +92,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #18364b08;margin-bottom:16px}
 
-/* NEATER PLANNER HEADER */
 .planner-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
 .planner-title { font-size:18px; font-weight:800; color:var(--primary-dark); margin:0; }
 .week-indicator { font-size:12px; background:var(--primary-light); color:var(--primary-dark); padding:4px 10px; border-radius:20px; font-weight:700; }
@@ -253,7 +228,6 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .credit{font-weight:800;color:var(--primary-dark)}
 .credit.negative{color:var(--red)!important}
 
-/* SCHOOL METRICS & TEST TRACKER STYLES */
 .school-metrics-title { font-size:20px; font-weight:800; color:var(--dark); margin:0 0 16px 0; display:flex; align-items:center; gap:8px; }
 .metric-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.02); }
 .metric-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
@@ -324,184 +298,191 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 </head>
 <body>
 <header>
-  <div class="brand">🚗 BSN <span>Driving School</span></div>
-  <div class="header-actions">
-    <div class="header-note" id="cloudStatus">Secure instructor workspace</div>
-    <button id="signOutBtn" class="secondary" style="display:none">Sign out</button>
+  <div class='brand'>🚗 BSN <span>Driving School</span></div>
+  <div class='header-actions'>
+    <div class='header-note' id='cloudStatus'>Secure instructor workspace</div>
+    <button id='signOutBtn' class='secondary' style='display:none'>Sign out</button>
   </div>
 </header>
 
-<section class="login-wrap" id="loginPanel">
-  <div class="login-card">
+<section class='login-wrap' id='loginPanel'>
+  <div class='login-card'>
     <h1>Instructor login</h1>
     <p>Sign in with the email address and password you registered in Firebase.</p>
-    <form id="loginForm">
-      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
-      <button type="submit" id="loginButton" style="width:100%">Sign in</button>
+    <form id='loginForm'>
+      <div class='field'><label for='loginEmail'>Email address</label><input id='loginEmail' type='email' autocomplete='username' required></div>
+      <div class='field'><label for='loginPassword'>Password</label><input id='loginPassword' type='password' autocomplete='current-password' required></div>
+      <button type='submit' id='loginButton' style='width:100%'>Sign in</button>
     </form>
-    <div class="forgot-link"><a id="forgotPasswordLink">Forgot password?</a></div>
-    <div class="login-status" id="loginStatus" role="status"></div>
+    <div class='forgot-link'><a id='forgotPasswordLink'>Forgot password?</a></div>
+    <div class='login-status' id='loginStatus' role='status'></div>
   </div>
 </section>
 
-<main class="wrap" id="appMain">
-  <div class="notice" id="noticeBar">
+<main class='wrap' id='appMain'>
+  <div class='notice' id='noticeBar'>
     <span><b>Cloud-connected:</b> records saved to your private Firebase account. Export backups regularly.</span>
-    <button id="dismissNotice">Dismiss</button>
+    <button id='dismissNotice'>Dismiss</button>
   </div>
 
-  <input type="file" id="importBackupFile" accept="application/json" class="hidden">
+  <input type='file' id='importBackupFile' accept='application/json' class='hidden'>
+
+  <div class='top-tabs'>
+    <button class='top-tab active' data-tab='planner'>📅 Planner</button>
+    <button class='top-tab' data-tab='overview'>📊 Overview</button>
+    <button class='top-tab' data-tab='tests'>🎯 Tests</button>
+    <button class='top-tab' data-tab='learners'>👥 Learners</button>
+  </div>
 
   <!-- ================= PLANNER VIEW ================= -->
-  <section id="plannerView" class="panel">
-    <div class="planner-header">
-      <h2 class="planner-title">Planner</h2>
-      <div class="week-indicator" id="weekLabel"></div>
+  <section id='plannerView' class='panel'>
+    <div class='planner-header'>
+      <h2 class='planner-title'>Planner</h2>
+      <div class='week-indicator' id='weekLabel'></div>
     </div>
     
-    <div class="planner-controls">
-      <button class="view-toggle-btn" id="viewToggle">Day view</button>
-      <button class="view-toggle-btn" id="thisWeek">Today</button>
-      <div class="status-filter" id="statusFilter" style="margin-bottom:0; margin-left:auto;">
-        <div class="chip active" data-filter="all">All</div>
-        <div class="chip" data-filter="booked">Booked</div>
-        <div class="chip" data-filter="completed">Completed</div>
-        <div class="chip" data-filter="cancelled">Cancelled</div>
+    <div class='planner-controls'>
+      <button class='view-toggle-btn' id='viewToggle'>Day view</button>
+      <button class='view-toggle-btn' id='thisWeek'>Today</button>
+      <div class='status-filter' id='statusFilter' style='margin-bottom:0; margin-left:auto;'>
+        <div class='chip active' data-filter='all'>All</div>
+        <div class='chip' data-filter='booked'>Booked</div>
+        <div class='chip' data-filter='completed'>Completed</div>
+        <div class='chip' data-filter='cancelled'>Cancelled</div>
       </div>
     </div>
 
-    <div class="calendar-wrapper" id="calendarWrapper">
-      <div class="calendar" id="calendar"></div>
+    <div class='calendar-wrapper' id='calendarWrapper'>
+      <div class='calendar' id='calendar'></div>
     </div>
     
-    <div class="legend">
-      <span><i class="dot"></i> Normal lesson</span>
-      <span><i class="dot purple"></i> Driving test booking</span>
-      <span><i class="dot green"></i> Lesson completed</span>
-      <span><i class="dot gold"></i> Test completed</span>
-      <span><i class="dot grey"></i> Cancelled / no-show</span>
+    <div class='legend'>
+      <span><i class='dot'></i> Normal lesson</span>
+      <span><i class='dot purple'></i> Driving test booking</span>
+      <span><i class='dot green'></i> Lesson completed</span>
+      <span><i class='dot gold'></i> Test completed</span>
+      <span><i class='dot grey'></i> Cancelled / no-show</span>
     </div>
   </section>
 
   <!-- ================= OVERVIEW (SCHOOL METRICS) ================= -->
-  <section id="overviewView" class="panel hidden" style="background:transparent; border:0; box-shadow:none; padding:0;">
+  <section id='overviewView' class='panel hidden' style='background:transparent; border:0; box-shadow:none; padding:0;'>
     
-    <h2 class="school-metrics-title">School Metrics</h2>
+    <h2 class='school-metrics-title'>School Metrics</h2>
 
-    <div class="big-icon-stat">
-      <div class="icon" style="color:#0d9488;">👥</div>
+    <div class='big-icon-stat'>
+      <div class='icon' style='color:#0d9488;'>👥</div>
       <div>
-        <div class="number" id="metricActivePupils">0</div>
-        <div class="label">Active Pupils</div>
+        <div class='number' id='metricActivePupils'>0</div>
+        <div class='label'>Active Pupils</div>
       </div>
     </div>
 
-    <div class="big-icon-stat">
-      <div class="icon" style="color:#6366f1;">📅</div>
+    <div class='big-icon-stat'>
+      <div class='icon' style='color:#6366f1;'>📅</div>
       <div>
-        <div class="number" id="metricPracticalTests">0</div>
-        <div class="label">Practical Tests</div>
+        <div class='number' id='metricPracticalTests'>0</div>
+        <div class='label'>Practical Tests</div>
       </div>
     </div>
 
-    <div class="big-icon-stat">
-      <div class="icon" style="color:#ef4444;">⚠️</div>
+    <div class='big-icon-stat'>
+      <div class='icon' style='color:#ef4444;'>⚠️</div>
       <div>
-        <div class="number" id="metricPaymentsDue">0</div>
-        <div class="label">Payments Due</div>
+        <div class='number' id='metricPaymentsDue'>0</div>
+        <div class='label'>Payments Due</div>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-header">
-        <div class="metric-title">DVSA Standards Check Indicators</div>
+    <div class='metric-card'>
+      <div class='metric-header'>
+        <div class='metric-title'>DVSA Standards Check Indicators</div>
       </div>
-      <div class="dvsa-list">
-        <div class="dvsa-item">
-          <div class="dvsa-icon" id="dvsaIconMinor">✓</div>
-          <div class="dvsa-text">
-            <div class="dvsa-title">Avg. Driving Faults</div>
-            <div class="dvsa-sub" id="metricAvgDriving">0.00 per Test</div>
+      <div class='dvsa-list'>
+        <div class='dvsa-item'>
+          <div class='dvsa-icon' id='dvsaIconMinor'>✓</div>
+          <div class='dvsa-text'>
+            <div class='dvsa-title'>Avg. Driving Faults</div>
+            <div class='dvsa-sub' id='metricAvgDriving'>0.00 per Test</div>
           </div>
         </div>
-        <div class="dvsa-item">
-          <div class="dvsa-icon" id="dvsaIconSerious">✓</div>
-          <div class="dvsa-text">
-            <div class="dvsa-title">Avg. Serious Faults</div>
-            <div class="dvsa-sub" id="metricAvgSerious">0.00 per Test</div>
+        <div class='dvsa-item'>
+          <div class='dvsa-icon' id='dvsaIconSerious'>✓</div>
+          <div class='dvsa-text'>
+            <div class='dvsa-title'>Avg. Serious Faults</div>
+            <div class='dvsa-sub' id='metricAvgSerious'>0.00 per Test</div>
           </div>
         </div>
-        <div class="dvsa-item">
-          <div class="dvsa-icon" id="dvsaIconPass">✓</div>
-          <div class="dvsa-text">
-            <div class="dvsa-title">Practical Test Score</div>
-            <div class="dvsa-sub" id="metricPassRate">0% Pass Rate</div>
+        <div class='dvsa-item'>
+          <div class='dvsa-icon' id='dvsaIconPass'>✓</div>
+          <div class='dvsa-text'>
+            <div class='dvsa-title'>Practical Test Score</div>
+            <div class='dvsa-sub' id='metricPassRate'>0% Pass Rate</div>
           </div>
         </div>
-        <div class="dvsa-item">
-          <div class="dvsa-icon" id="dvsaIconAction">✓</div>
-          <div class="dvsa-text">
-            <div class="dvsa-title">Examiner Interaction</div>
-            <div class="dvsa-sub" id="metricExaminerAction">0.00% Took Action</div>
+        <div class='dvsa-item'>
+          <div class='dvsa-icon' id='dvsaIconAction'>✓</div>
+          <div class='dvsa-text'>
+            <div class='dvsa-title'>Examiner Interaction</div>
+            <div class='dvsa-sub' id='metricExaminerAction'>0.00% Took Action</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-header">
-        <div class="metric-title">Lesson Booked</div>
-        <div class="metric-badge">Active</div>
+    <div class='metric-card'>
+      <div class='metric-header'>
+        <div class='metric-title'>Lesson Booked</div>
+        <div class='metric-badge'>Active</div>
       </div>
-      <div class="metric-value-row">
-        <div class="metric-value" id="metricLessonBookedPct">0%</div>
-        <div class="metric-sub" id="metricLessonBookedSub">0 of 0 Pupils</div>
+      <div class='metric-value-row'>
+        <div class='metric-value' id='metricLessonBookedPct'>0%</div>
+        <div class='metric-sub' id='metricLessonBookedSub'>0 of 0 Pupils</div>
       </div>
-      <div class="metric-progress">
-        <div class="metric-progress-bar green" id="metricLessonBookedBar" style="width:0%"></div>
-      </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="metric-header">
-        <div class="metric-title">Pass Rate</div>
-        <div class="metric-badge">Last 12 Months</div>
-      </div>
-      <div class="metric-value-row">
-        <div class="metric-value" id="metricPassRateBig">0%</div>
-        <div class="metric-sub" id="metricPassRateSub">0 of 0 Successful</div>
-      </div>
-      <div class="metric-progress">
-        <div class="metric-progress-bar teal" id="metricPassRateBar" style="width:0%"></div>
+      <div class='metric-progress'>
+        <div class='metric-progress-bar green' id='metricLessonBookedBar' style='width:0%'></div>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-header">
-        <div class="metric-title">Cancelled Lessons</div>
-        <div class="metric-badge">Last 14 Days</div>
+    <div class='metric-card'>
+      <div class='metric-header'>
+        <div class='metric-title'>Pass Rate</div>
+        <div class='metric-badge'>Last 12 Months</div>
       </div>
-      <div class="metric-value-row">
-        <div class="metric-value" id="metricCancelledPct">0%</div>
-        <div class="metric-sub" id="metricCancelledSub">0 of 0 Lessons</div>
+      <div class='metric-value-row'>
+        <div class='metric-value' id='metricPassRateBig'>0%</div>
+        <div class='metric-sub' id='metricPassRateSub'>0 of 0 Successful</div>
       </div>
-      <div class="metric-progress">
-        <div class="metric-progress-bar red" id="metricCancelledBar" style="width:0%"></div>
+      <div class='metric-progress'>
+        <div class='metric-progress-bar teal' id='metricPassRateBar' style='width:0%'></div>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-header">
-        <div class="metric-title">Weekly Analysis</div>
+    <div class='metric-card'>
+      <div class='metric-header'>
+        <div class='metric-title'>Cancelled Lessons</div>
+        <div class='metric-badge'>Last 14 Days</div>
       </div>
-      <div class="weekly-chart-container">
-        <div class="weekly-chart-legend">
-          <span><span class="legend-box" style="background:#f1c40f"></span> Booked</span>
-          <span><span class="legend-box" style="background:#1f9e5a"></span> Delivered</span>
-          <span><span class="legend-box" style="background:#e74c3c"></span> Cancelled</span>
+      <div class='metric-value-row'>
+        <div class='metric-value' id='metricCancelledPct'>0%</div>
+        <div class='metric-sub' id='metricCancelledSub'>0 of 0 Lessons</div>
+      </div>
+      <div class='metric-progress'>
+        <div class='metric-progress-bar red' id='metricCancelledBar' style='width:0%'></div>
+      </div>
+    </div>
+
+    <div class='metric-card'>
+      <div class='metric-header'>
+        <div class='metric-title'>Weekly Analysis</div>
+      </div>
+      <div class='weekly-chart-container'>
+        <div class='weekly-chart-legend'>
+          <span><span class='legend-box' style='background:#f1c40f'></span> Booked</span>
+          <span><span class='legend-box' style='background:#1f9e5a'></span> Delivered</span>
+          <span><span class='legend-box' style='background:#e74c3c'></span> Cancelled</span>
         </div>
-        <div id="weeklyChartBars">
+        <div id='weeklyChartBars'>
           <!-- Bars generated here -->
         </div>
       </div>
@@ -510,240 +491,235 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   </section>
 
   <!-- ================= TESTS VIEW ================= -->
-  <section id="testsView" class="panel hidden">
-    <div class="calendar-head">
-      <div><h2 style="margin:0">Practical Tests</h2><small style="color:var(--muted)">Future and past test results</small></div>
-      <button id="addTestBtn" class="orange">＋ Record test result</button>
+  <section id='testsView' class='panel hidden'>
+    <div class='calendar-head'>
+      <div><h2 style='margin:0'>Practical Tests</h2><small style='color:var(--muted)'>Future and past test results</small></div>
+      <button id='addTestBtn' class='orange'>＋ Record test result</button>
     </div>
     
-    <div class="test-split-tabs">
-      <button class="test-split-tab active" id="tabFutureTests" onclick="setTestTab('future')">Future Tests</button>
-      <button class="test-split-tab" id="tabPastTests" onclick="setTestTab('past')">Past Tests</button>
+    <div class='test-split-tabs'>
+      <button class='test-split-tab active' id='tabFutureTests' onclick='setTestTab("future")'>Future Tests</button>
+      <button class='test-split-tab' id='tabPastTests' onclick='setTestTab("past")'>Past Tests</button>
     </div>
     
-    <div id="testList" class="test-list-container"></div>
+    <div id='testList' class='test-list-container'></div>
   </section>
 
   <!-- ================= LEARNERS VIEW ================= -->
-  <section id="learnersView" class="panel hidden">
-    <div class="calendar-head">
+  <section id='learnersView' class='panel hidden'>
+    <div class='calendar-head'>
       <h2>Learners &amp; credit balances</h2>
-      <button id="addLearnerBtn2">＋ Add learner</button>
+      <button id='addLearnerBtn2'>＋ Add learner</button>
     </div>
     
-    <div class="status-filter" id="learnerFilter">
-      <div class="chip active" data-filter="active">Active Learners</div>
-      <div class="chip" data-filter="inactive">Inactive</div>
-      <div class="chip" data-filter="passed">Passed</div>
-      <div class="chip" data-filter="all">All</div>
+    <div class='status-filter' id='learnerFilter'>
+      <div class='chip active' data-filter='active'>Active Learners</div>
+      <div class='chip' data-filter='inactive'>Inactive</div>
+      <div class='chip' data-filter='passed'>Passed</div>
+      <div class='chip' data-filter='all'>All</div>
     </div>
 
-    <div class="search-bar"><input id="learnerSearch" type="search" placeholder="Search learners by name, phone, postcode…"></div>
-    <div id="learnersTable"></div>
+    <div class='search-bar'><input id='learnerSearch' type='search' placeholder='Search learners by name, phone, postcode…'></div>
+    <div id='learnersTable'></div>
   </section>
+
+  <!-- ================= BOTTOM ACTIONS PANEL ================= -->
+  <div class='bottom-area hidden' id='bottomArea'>
+    <div class='bottom-actions'>
+      <div class='top-info'>
+        <h1>Instructor dashboard</h1>
+        <div>Shortcuts: N = new booking, L = new learner, T = new test result</div>
+      </div>
+      <div class='btn-group'>
+        <button class='secondary' id='exportBackupBtn'>↓ Export</button>
+        <button class='secondary' id='importBackupBtn'>↑ Import</button>
+        <button class='orange' id='addBookingBtn'>＋ Booking</button>
+        <button id='addLearnerBtn'>＋ Learner</button>
+      </div>
+    </div>
+  </div>
 
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
-<div class="bottom-area hidden" id="bottomArea">
-  <div class="bottom-actions">
-    <div class="top-info">
-      <h1>Instructor dashboard</h1>
-      <div>Shortcuts: N = new booking, L = new learner, T = new test result</div>
-    </div>
-    <div class="btn-group">
-      <button class="secondary" id="exportBackupBtn">↓ Export</button>
-      <button class="secondary" id="importBackupBtn">↑ Import</button>
-      <button class="orange" id="addBookingBtn">＋ Booking</button>
-      <button id="addLearnerBtn">＋ Learner</button>
-    </div>
-  </div>
-  <div class="tabs">
-    <button class="tab active" data-tab="planner">📅 Planner</button>
-    <button class="tab" data-tab="overview">📊 Overview</button>
-    <button class="tab" data-tab="tests">🎯 Tests</button>
-    <button class="tab" data-tab="learners">👥 Learners</button>
-  </div>
-</div>
-
 <!-- Modals remain the same as before -->
-<div class="modal hidden" id="bookingDetailModal"><div class="dialog booking-detail-dialog">
-  <button class="close" data-close="bookingDetailModal">✕</button>
-  <div class="booking-detail-head">
+<div class='modal hidden' id='bookingDetailModal'><div class='dialog booking-detail-dialog'>
+  <button class='close' data-close='bookingDetailModal'>✕</button>
+  <div class='booking-detail-head'>
     <div>
-      <h2 class="booking-detail-title" id="bdTitle">Booking details</h2>
-      <div class="booking-detail-sub" id="bdSub"></div>
+      <h2 class='booking-detail-title' id='bdTitle'>Booking details</h2>
+      <div class='booking-detail-sub' id='bdSub'></div>
     </div>
-    <div id="bdStatusPills"></div>
+    <div id='bdStatusPills'></div>
   </div>
-  <div class="booking-detail-meta" id="bdMeta"></div>
-  <div id="bdExtras"></div>
-  <h3 style="font-size:14px;color:var(--primary-dark);margin:14px 0 6px">Notes</h3>
-  <div class="booking-detail-notes" id="bdNotes"></div>
-  <div class="booking-detail-actions" id="bdActions"></div>
-  <div class="form-actions">
-    <button type="button" class="secondary" data-close="bookingDetailModal">Close</button>
+  <div class='booking-detail-meta' id='bdMeta'></div>
+  <div id='bdExtras'></div>
+  <h3 style='font-size:14px;color:var(--primary-dark);margin:14px 0 6px'>Notes</h3>
+  <div class='booking-detail-notes' id='bdNotes'></div>
+  <div class='booking-detail-actions' id='bdActions'></div>
+  <div class='form-actions'>
+    <button type='button' class='secondary' data-close='bookingDetailModal'>Close</button>
   </div>
 </div></div>
 
-<div class="modal hidden" id="bookingModal"><div class="dialog">
-  <button class="close" data-close="bookingModal">✕</button><h2 id="bookingTitle">Add booking</h2>
-  <form id="bookingForm">
-    <input type="hidden" id="bookingId">
-    <div class="field"><label for="learnerSelect">Learner</label><select id="learnerSelect" required></select></div>
-    <div class="field"><label for="bookingType">Booking type</label><select id="bookingType"><option value="lesson">Normal lesson</option><option value="test">Driving test</option></select></div>
-    <div class="grid2">
-      <div class="field"><label for="bookingDate">Date</label><input id="bookingDate" type="date" required></div>
-      <div class="field"><label for="startTime">Lesson start time</label><input id="startTime" type="time" required></div>
+<div class='modal hidden' id='bookingModal'><div class='dialog'>
+  <button class='close' data-close='bookingModal'>✕</button><h2 id='bookingTitle'>Add booking</h2>
+  <form id='bookingForm'>
+    <input type='hidden' id='bookingId'>
+    <div class='field'><label for='learnerSelect'>Learner</label><select id='learnerSelect' required></select></div>
+    <div class='field'><label for='bookingType'>Booking type</label><select id='bookingType'><option value='lesson'>Normal lesson</option><option value='test'>Driving test</option></select></div>
+    <div class='grid2'>
+      <div class='field'><label for='bookingDate'>Date</label><input id='bookingDate' type='date' required></div>
+      <div class='field'><label for='startTime'>Lesson start time</label><input id='startTime' type='time' required></div>
     </div>
-    <div class="grid2">
-      <div class="field">
-        <label for="duration">Booking duration (hours)</label>
-        <input id="duration" type="number" min="0.5" step="0.5" value="2" required list="durationOptions">
-        <datalist id="durationOptions">
-          <option value="1"></option><option value="1.5"></option><option value="2"></option><option value="2.5"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="5.5"></option>
+    <div class='grid2'>
+      <div class='field'>
+        <label for='duration'>Booking duration (hours)</label>
+        <input id='duration' type='number' min='0.5' step='0.5' value='2' required list='durationOptions'>
+        <datalist id='durationOptions'>
+          <option value='1'></option><option value='1.5'></option><option value='2'></option><option value='2.5'></option><option value='3'></option><option value='4'></option><option value='5'></option><option value='5.5'></option>
         </datalist>
       </div>
-      <div class="field hidden" id="testTimeField"><label for="testTime">Actual DVSA test time</label><input id="testTime" type="time"></div>
+      <div class='field hidden' id='testTimeField'><label for='testTime'>Actual DVSA test time</label><input id='testTime' type='time'></div>
     </div>
-    <div class="field">
-      <label for="bookingStatus">Status</label>
-      <select id="bookingStatus">
-        <option value="booked">Booked</option>
-        <option value="completed">Completed</option>
-        <option value="cancelled">Cancelled</option>
-        <option value="noshow">No-show</option>
+    <div class='field'>
+      <label for='bookingStatus'>Status</label>
+      <select id='bookingStatus'>
+        <option value='booked'>Booked</option>
+        <option value='completed'>Completed</option>
+        <option value='cancelled'>Cancelled</option>
+        <option value='noshow'>No-show</option>
       </select>
     </div>
-    <div class="cancel-options hidden" id="cancelOptions">
-      <label><input type="radio" name="chargeOnCancel" value="charge" checked><span>Charge the learner<br><span class="helper">Deducts full duration.</span></span></label>
-      <label><input type="radio" name="chargeOnCancel" value="free"><span>Don't charge<br><span class="helper">No deduction (illness/weather etc.).</span></span></label>
-      <div class="cancel-reason-field">
-        <label for="cancelReason">Cancellation reason</label>
-        <textarea id="cancelReason" rows="2" placeholder="e.g. Learner ill, will rebook."></textarea>
+    <div class='cancel-options hidden' id='cancelOptions'>
+      <label><input type='radio' name='chargeOnCancel' value='charge' checked><span>Charge the learner<br><span class='helper'>Deducts full duration.</span></span></label>
+      <label><input type='radio' name='chargeOnCancel' value='free'><span>Don't charge<br><span class='helper'>No deduction (illness/weather etc.).</span></span></label>
+      <div class='cancel-reason-field'>
+        <label for='cancelReason'>Cancellation reason</label>
+        <textarea id='cancelReason' rows='2' placeholder='e.g. Learner ill, will rebook.'></textarea>
       </div>
     </div>
-    <div class="field hidden" id="noshowReasonField">
-      <label for="noshowReason">No-show reason / notes</label>
-      <textarea id="noshowReason" rows="2" placeholder="e.g. Waited 15 min, no answer."></textarea>
+    <div class='field hidden' id='noshowReasonField'>
+      <label for='noshowReason'>No-show reason / notes</label>
+      <textarea id='noshowReason' rows='2' placeholder='e.g. Waited 15 min, no answer.'></textarea>
     </div>
-    <div class="field"><label for="pickupLocation">Pick-up location (optional)</label><input id="pickupLocation" type="text"></div>
-    <div class="field"><label for="bookingNotes">Notes (optional)</label><textarea id="bookingNotes" rows="2"></textarea></div>
-    <div class="form-actions"><button type="button" class="secondary" data-close="bookingModal">Cancel</button><button type="button" id="saveBookingBtn">Save booking</button></div>
+    <div class='field'><label for='pickupLocation'>Pick-up location (optional)</label><input id='pickupLocation' type='text'></div>
+    <div class='field'><label for='bookingNotes'>Notes (optional)</label><textarea id='bookingNotes' rows='2'></textarea></div>
+    <div class='form-actions'><button type='button' class='secondary' data-close='bookingModal'>Cancel</button><button type='button' id='saveBookingBtn'>Save booking</button></div>
   </form>
 </div></div>
 
-<div class="modal hidden" id="learnerModal"><div class="dialog">
-  <button class="close" data-close="learnerModal">✕</button><h2 id="learnerTitle">Add learner</h2>
-  <form id="learnerForm"><input type="hidden" id="learnerId">
-    <div class="field"><label for="learnerName">Learner name</label><input id="learnerName" required></div>
-    <div class="grid2"><div class="field"><label for="learnerPhone">Phone (optional)</label><input id="learnerPhone" type="tel"></div><div class="field"><label for="learnerEmail">Email (optional)</label><input id="learnerEmail" type="email"></div></div>
-    <div class="field"><label for="learnerAddress">Home address (optional)</label><input id="learnerAddress" type="text"></div>
-    <div class="field"><label for="learnerPostcode">Postcode (optional)</label><input id="learnerPostcode" type="text"></div>
-    <div class="field"><label for="learnerCredits">Current credit balance (hours)</label><input id="learnerCredits" type="number" step="0.5" value="0" required><div class="helper">Can be negative if the learner owes hours.</div></div>
-    <div class="field">
-      <label for="learnerStatus">Status</label>
-      <select id="learnerStatus">
-        <option value="active">Active</option>
-        <option value="inactive">Inactive</option>
-        <option value="passed">Passed (Test Passed)</option>
+<div class='modal hidden' id='learnerModal'><div class='dialog'>
+  <button class='close' data-close='learnerModal'>✕</button><h2 id='learnerTitle'>Add learner</h2>
+  <form id='learnerForm'><input type='hidden' id='learnerId'>
+    <div class='field'><label for='learnerName'>Learner name</label><input id='learnerName' required></div>
+    <div class='grid2'><div class='field'><label for='learnerPhone'>Phone (optional)</label><input id='learnerPhone' type='tel'></div><div class='field'><label for='learnerEmail'>Email (optional)</label><input id='learnerEmail' type='email'></div></div>
+    <div class='field'><label for='learnerAddress'>Home address (optional)</label><input id='learnerAddress' type='text'></div>
+    <div class='field'><label for='learnerPostcode'>Postcode (optional)</label><input id='learnerPostcode' type='text'></div>
+    <div class='field'><label for='learnerCredits'>Current credit balance (hours)</label><input id='learnerCredits' type='number' step='0.5' value='0' required><div class='helper'>Can be negative if the learner owes hours.</div></div>
+    <div class='field'>
+      <label for='learnerStatus'>Status</label>
+      <select id='learnerStatus'>
+        <option value='active'>Active</option>
+        <option value='inactive'>Inactive</option>
+        <option value='passed'>Passed (Test Passed)</option>
       </select>
     </div>
-    <div class="form-actions"><button type="button" class="secondary" data-close="learnerModal">Cancel</button><button type="button" id="saveLearnerBtn">Save learner</button></div>
+    <div class='form-actions'><button type='button' class='secondary' data-close='learnerModal'>Cancel</button><button type='button' id='saveLearnerBtn'>Save learner</button></div>
   </form>
 </div></div>
 
-<div class="modal hidden" id="testModal"><div class="dialog">
-  <button class="close" data-close="testModal">✕</button><h2 id="testTitle">Record test result</h2>
-  <form id="testForm">
-    <input type="hidden" id="testId">
-    <div class="field"><label for="testLearnerSelect">Learner</label><select id="testLearnerSelect" required></select></div>
-    <div class="grid2">
-      <div class="field"><label for="testDate">Test date</label><input id="testDate" type="date" required></div>
-      <div class="field"><label for="testResult">Result</label>
-        <select id="testResult" required>
-          <option value="pending">Pending (Awaiting test)</option>
-          <option value="pass">Pass ✓</option>
-          <option value="fail">Fail ✗</option>
-          <option value="not-taken">Not taken (cancelled)</option>
+<div class='modal hidden' id='testModal'><div class='dialog'>
+  <button class='close' data-close='testModal'>✕</button><h2 id='testTitle'>Record test result</h2>
+  <form id='testForm'>
+    <input type='hidden' id='testId'>
+    <div class='field'><label for='testLearnerSelect'>Learner</label><select id='testLearnerSelect' required></select></div>
+    <div class='grid2'>
+      <div class='field'><label for='testDate'>Test date</label><input id='testDate' type='date' required></div>
+      <div class='field'><label for='testResult'>Result</label>
+        <select id='testResult' required>
+          <option value='pending'>Pending (Awaiting test)</option>
+          <option value='pass'>Pass ✓</option>
+          <option value='fail'>Fail ✗</option>
+          <option value='not-taken'>Not taken (cancelled)</option>
         </select>
       </div>
     </div>
-    <div class="grid3">
-      <div class="field"><label for="testMinor">Driving faults</label><input id="testMinor" type="number" min="0" value="0"></div>
-      <div class="field"><label for="testSerious">Serious faults</label><input id="testSerious" type="number" min="0" value="0"></div>
-      <div class="field"><label for="testDangerous">Dangerous faults</label><input id="testDangerous" type="number" min="0" value="0"></div>
+    <div class='grid3'>
+      <div class='field'><label for='testMinor'>Driving faults</label><input id='testMinor' type='number' min='0' value='0'></div>
+      <div class='field'><label for='testSerious'>Serious faults</label><input id='testSerious' type='number' min='0' value='0'></div>
+      <div class='field'><label for='testDangerous'>Dangerous faults</label><input id='testDangerous' type='number' min='0' value='0'></div>
     </div>
-    <div class="field">
+    <div class='field'>
       <label>Did the examiner take physical action / interaction?</label>
-      <select id="testExaminerAction">
-        <option value="no">No</option>
-        <option value="yes">Yes</option>
+      <select id='testExaminerAction'>
+        <option value='no'>No</option>
+        <option value='yes'>Yes</option>
       </select>
     </div>
-    <div class="field"><label for="testNotes">Notes (optional)</label><textarea id="testNotes" rows="3"></textarea></div>
-    <div class="form-actions"><button type="button" class="secondary" data-close="testModal">Cancel</button><button type="button" id="saveTestBtn">Save test</button></div>
+    <div class='field'><label for='testNotes'>Notes (optional)</label><textarea id='testNotes' rows='3'></textarea></div>
+    <div class='form-actions'><button type='button' class='secondary' data-close='testModal'>Cancel</button><button type='button' id='saveTestBtn'>Save test</button></div>
   </form>
 </div></div>
 
-<div class="modal hidden" id="learnerHistoryModal"><div class="dialog" style="width:min(850px,100%)">
-  <button class="close" data-close="learnerHistoryModal">✕</button><h2 id="learnerHistoryTitle">Learner history</h2>
-  <div id="learnerHistorySummary" class="history-summary"></div>
-  <div id="learnerBalanceBreakdown" style="background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px"></div>
-  <div class="progress-overview">
-    <div class="calendar-head" style="margin:0">
-      <div><h2 style="margin:0">DVSA skills progress</h2><div class="helper">Track development towards independent, test-standard driving.</div></div>
-      <button type="button" id="editProgressBtn">Update progress</button>
+<div class='modal hidden' id='learnerHistoryModal'><div class='dialog' style='width:min(850px,100%)'>
+  <button class='close' data-close='learnerHistoryModal'>✕</button><h2 id='learnerHistoryTitle'>Learner history</h2>
+  <div id='learnerHistorySummary' class='history-summary'></div>
+  <div id='learnerBalanceBreakdown' style='background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px'></div>
+  <div class='progress-overview'>
+    <div class='calendar-head' style='margin:0'>
+      <div><h2 style='margin:0'>DVSA skills progress</h2><div class='helper'>Track development towards independent, test-standard driving.</div></div>
+      <button type='button' id='editProgressBtn'>Update progress</button>
     </div>
-    <div id="learnerProgressSummary"></div>
+    <div id='learnerProgressSummary'></div>
   </div>
-  <h2 style="margin-top:18px">Practical tests</h2><div id="learnerTestHistory"></div>
-  <h2 style="margin-top:22px">Cancellations &amp; no-shows</h2><div id="learnerCancellations"></div>
-  <h2 style="margin-top:22px">Lesson history</h2><div id="learnerLessonHistory"></div>
-  <h2 style="margin-top:22px">Credit and payment history</h2><div id="learnerPaymentHistory"></div>
-  <div class="form-actions">
-    <button type="button" class="secondary" id="exportLearnerBtn">↓ Export this learner</button>
-    <button type="button" class="secondary" data-close="learnerHistoryModal">Close</button>
+  <h2 style='margin-top:18px'>Practical tests</h2><div id='learnerTestHistory'></div>
+  <h2 style='margin-top:22px'>Cancellations &amp; no-shows</h2><div id='learnerCancellations'></div>
+  <h2 style='margin-top:22px'>Lesson history</h2><div id='learnerLessonHistory'></div>
+  <h2 style='margin-top:22px'>Credit and payment history</h2><div id='learnerPaymentHistory'></div>
+  <div class='form-actions'>
+    <button type='button' class='secondary' id='exportLearnerBtn'>↓ Export this learner</button>
+    <button type='button' class='secondary' data-close='learnerHistoryModal'>Close</button>
   </div>
 </div></div>
 
-<div class="modal hidden" id="creditModal"><div class="dialog">
-  <button class="close" data-close="creditModal">✕</button><h2 id="creditTitle">Add credits / record payment</h2>
-  <div class="helper" id="creditLearnerLabel"></div>
-  <div class="field"><label for="creditHours">Credits to add (hours)</label><input id="creditHours" type="number" min="0" step="0.5" value="0"></div>
-  <div class="field"><label for="paymentAmount">Amount paid now (£)</label><input id="paymentAmount" type="number" min="0" step="0.01" value="0"></div>
-  <div class="field"><label for="creditNote">Note</label><textarea id="creditNote" rows="2"></textarea></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="creditModal">Cancel</button><button type="button" id="saveCreditBtn">Save entry</button></div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-  <h2 style="margin-bottom:8px">History</h2><div id="creditHistory"></div>
+<div class='modal hidden' id='creditModal'><div class='dialog'>
+  <button class='close' data-close='creditModal'>✕</button><h2 id='creditTitle'>Add credits / record payment</h2>
+  <div class='helper' id='creditLearnerLabel'></div>
+  <div class='field'><label for='creditHours'>Credits to add (hours)</label><input id='creditHours' type='number' min='0' step='0.5' value='0'></div>
+  <div class='field'><label for='paymentAmount'>Amount paid now (£)</label><input id='paymentAmount' type='number' min='0' step='0.01' value='0'></div>
+  <div class='field'><label for='creditNote'>Note</label><textarea id='creditNote' rows='2'></textarea></div>
+  <div class='form-actions'><button type='button' class='secondary' data-close='creditModal'>Cancel</button><button type='button' id='saveCreditBtn'>Save entry</button></div>
+  <hr style='border:0;border-top:1px solid var(--line);margin:18px 0'>
+  <h2 style='margin-bottom:8px'>History</h2><div id='creditHistory'></div>
 </div></div>
 
-<div class="modal hidden" id="progressModal"><div class="dialog" style="width:min(760px,100%)">
-  <button class="close" data-close="progressModal">✕</button><h2 id="progressTitle">DVSA skills progress</h2>
-  <div class="helper" style="margin-bottom:14px">Instructor tracking notes, not an official DVSA assessment.</div>
-  <div id="progressFields" class="progress-grid"></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="progressModal">Cancel</button><button type="button" id="saveProgressBtn">Save progress</button></div>
+<div class='modal hidden' id='progressModal'><div class='dialog' style='width:min(760px,100%)'>
+  <button class='close' data-close='progressModal'>✕</button><h2 id='progressTitle'>DVSA skills progress</h2>
+  <div class='helper' style='margin-bottom:14px'>Instructor tracking notes, not an official DVSA assessment.</div>
+  <div id='progressFields' class='progress-grid'></div>
+  <div class='form-actions'><button type='button' class='secondary' data-close='progressModal'>Cancel</button><button type='button' id='saveProgressBtn'>Save progress</button></div>
 </div></div>
 
-<div class="modal hidden" id="reflectionModal"><div class="dialog">
-  <button class="close" data-close="reflectionModal">✕</button><h2 id="reflectionTitle">Lesson reflection</h2>
-  <div class="field"><label for="instructorReflection">My reflection (private)</label><textarea id="instructorReflection" class="reflection-entry" rows="9"></textarea></div>
-  <div class="field"><label for="learnerReflection">Learner reflection (shareable)</label><textarea id="learnerReflection" class="reflection-entry" rows="9"></textarea></div>
-  <div class="form-actions"><button type="button" class="secondary" data-close="reflectionModal">Cancel</button><button type="button" id="saveReflectionBtn">Save reflections</button></div>
+<div class='modal hidden' id='reflectionModal'><div class='dialog'>
+  <button class='close' data-close='reflectionModal'>✕</button><h2 id='reflectionTitle'>Lesson reflection</h2>
+  <div class='field'><label for='instructorReflection'>My reflection (private)</label><textarea id='instructorReflection' class='reflection-entry' rows='9'></textarea></div>
+  <div class='field'><label for='learnerReflection'>Learner reflection (shareable)</label><textarea id='learnerReflection' class='reflection-entry' rows='9'></textarea></div>
+  <div class='form-actions'><button type='button' class='secondary' data-close='reflectionModal'>Cancel</button><button type='button' id='saveReflectionBtn'>Save reflections</button></div>
 </div></div>
 
-<div class="modal hidden" id="lessonDetailsModal"><div class="dialog lesson-detail-dialog">
-  <button class="close" data-close="lessonDetailsModal">✕</button><h2 id="lessonDetailsTitle">Lesson details</h2>
-  <div id="lessonDetailsMeta" class="lesson-detail-meta"></div>
-  <div id="lessonDetailsCancelBlock"></div>
-  <div id="lessonDetailsTestBlock"></div>
-  <h2>Lesson notes</h2><div id="lessonDetailsNotes" class="reflection-reading"></div>
-  <h2>Instructor reflective log (private)</h2><div id="lessonDetailsInstructorReflection" class="reflection-reading"></div>
-  <h2>Learner reflection</h2><div id="lessonDetailsLearnerReflection" class="reflection-reading"></div>
-  <div class="form-actions">
-    <button type="button" class="secondary" id="addToCalendarBtn">＋ Add to calendar</button>
-    <button type="button" class="secondary" data-close="lessonDetailsModal">Back</button>
-    <button type="button" id="editLessonReflectionBtn">Edit reflections</button>
+<div class='modal hidden' id='lessonDetailsModal'><div class='dialog lesson-detail-dialog'>
+  <button class='close' data-close='lessonDetailsModal'>✕</button><h2 id='lessonDetailsTitle'>Lesson details</h2>
+  <div id='lessonDetailsMeta' class='lesson-detail-meta'></div>
+  <div id='lessonDetailsCancelBlock'></div>
+  <div id='lessonDetailsTestBlock'></div>
+  <h2>Lesson notes</h2><div id='lessonDetailsNotes' class='reflection-reading'></div>
+  <h2>Instructor reflective log (private)</h2><div id='lessonDetailsInstructorReflection' class='reflection-reading'></div>
+  <h2>Learner reflection</h2><div id='lessonDetailsLearnerReflection' class='reflection-reading'></div>
+  <div class='form-actions'>
+    <button type='button' class='secondary' id='addToCalendarBtn'>＋ Add to calendar</button>
+    <button type='button' class='secondary' data-close='lessonDetailsModal'>Back</button>
+    <button type='button' id='editLessonReflectionBtn'>Edit reflections</button>
   </div>
 </div></div>
 
@@ -1825,13 +1801,13 @@ function saveLearner(){
 }
 
 function setTab(name){
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === name));
+  document.querySelectorAll('.top-tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === name));
   ['planner','overview','tests','learners'].forEach(t => {
     const el = $('#' + t + 'View');
     if (el) el.classList.toggle('hidden', t !== name);
   });
 }
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+document.querySelectorAll('.top-tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
 function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
 function openPlannerTab(){ setTab('planner'); $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'}); }
@@ -2015,18 +1991,18 @@ render();
 setInterval(autoCompletePastLessons, 60000);
 </script>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+<script type='module'>
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAeB5Egmmo4orJqDAu6WEYxTDXzlUsTw-E",
-  authDomain: "bsn-driving-school.firebaseapp.com",
-  projectId: "bsn-driving-school",
-  storageBucket: "bsn-driving-school.firebasestorage.app",
-  messagingSenderId: "333048685802",
-  appId: "1:333048685802:web:8fdb147f5301ec0f066393"
+  apiKey: 'AIzaSyAeB5Egmmo4orJqDAu6WEYxTDXzlUsTw-E',
+  authDomain: 'bsn-driving-school.firebaseapp.com',
+  projectId: 'bsn-driving-school',
+  storageBucket: 'bsn-driving-school.firebasestorage.app',
+  messagingSenderId: '333048685802',
+  appId: '1:333048685802:web:8fdb147f5301ec0f066393'
 };
 
 const app = initializeApp(firebaseConfig);
@@ -2158,10 +2134,6 @@ onAuthStateChanged(auth, async user => {
 </script>
 
 <script>
-/* ============================================================
-   PWA Service Worker — registers ./sw.js so Chrome enables
-   the real "Install app" flow (not just a shortcut).
-   ============================================================ */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' })
