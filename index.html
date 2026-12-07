@@ -118,6 +118,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .booking:active{transform:translateY(0)}
 .booking.test{background:var(--purple-bg);border-left-color:var(--purple)}
 .booking.done{background:var(--green-bg);border-left-color:var(--green)}
+.booking.unpaid{background:var(--red-bg);border-left:4px solid var(--red);color:#7f1d1d}
 .booking.test-done{background:var(--gold-bg);border-left-color:var(--gold)}
 .booking.cancelled{background:#f1f2f4;border-left-color:#999;opacity:.85}
 .booking.cancelled .booking-name{text-decoration:line-through;text-decoration-color:#999}
@@ -769,9 +770,10 @@ function mondayOf(d){ let x = new Date(d); x.setDate(x.getDate() - ((x.getDay()+
 function iso(d){ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); }
 function toMinutes(t){ const p = String(t||'0:0').split(':').map(Number); return (p[0]||0)*60 + (p[1]||0); }
 function learner(id){ return learners.find(x=>x.id===id); }
-function isCharged(b){ return b.status === 'completed' || b.status === 'cancelled-charged'; }
+function isCharged(b){ return (b.status === 'completed' && b.paymentStatus !== 'unpaid') || b.status === 'cancelled-charged'; }
 function isCancelled(b){ return b.status === 'cancelled-charged' || b.status === 'cancelled-free' || b.status === 'noshow'; }
 function statusLabel(b){
+  if (b.status === 'completed' && b.paymentStatus === 'unpaid') return 'Completed · unpaid';
   if (b.status === 'completed') return 'Completed';
   if (b.status === 'cancelled-charged') return 'Cancelled · charged';
   if (b.status === 'cancelled-free') return 'Cancelled · not charged';
@@ -780,25 +782,44 @@ function statusLabel(b){
 }
 function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
 
+function completeBookingWithCredit(b, availableOverride){
+  const l = learner(b.learnerId);
+  const available = Math.max(0, Number(availableOverride !== undefined ? availableOverride : (l?.credits || 0)));
+  const required = roundHalf(Number(b.duration || 0));
+  b.status = 'completed';
+  if (available + 0.001 < required){
+    b.paymentStatus = 'unpaid';
+    const used = roundHalf(Math.min(required, available));
+    b.unpaidHours = roundHalf(required - used);
+    b.creditAtCompletion = roundHalf(available);
+    b.creditApplied = used || undefined;
+    if (!used) delete b.creditApplied;
+    return {paid:false, remaining:roundHalf(available-used)};
+  }
+  delete b.paymentStatus;
+  delete b.unpaidHours;
+  delete b.creditAtCompletion;
+  b.creditApplied = required || undefined;
+  return {paid:true, remaining:roundHalf(available-required)};
+}
+
 function autoCompletePastLessons() {
   let changed = false;
   const now = new Date();
-  
+  const balances = new Map(learners.map(l => [l.id, Math.max(0, Number(l.credits || 0))]));
   bookings.forEach(b => {
     if (b.status === 'booked' && b.date && b.start && b.duration) {
       const endTime = new Date(`${b.date}T${b.start}:00`);
       endTime.setMinutes(endTime.getMinutes() + (Number(b.duration) * 60));
-      
       if (now > endTime) {
-        b.status = 'completed';
+        const available = balances.has(b.learnerId) ? balances.get(b.learnerId) : 0;
+        const result = completeBookingWithCredit(b, available);
+        balances.set(b.learnerId, result.remaining);
         changed = true;
       }
     }
   });
-
-  if (changed) {
-    save();
-  }
+  if (changed) save();
 }
 
 function recomputeAllCredits(){
@@ -817,7 +838,9 @@ function recomputeAllCredits(){
   });
 }
 function syncBookingCreditFlag(b){
-  const shouldBe = isCharged(b) ? roundHalf(Number(b.duration||0)) : 0;
+  const shouldBe = (b.status === 'completed' && b.paymentStatus === 'unpaid')
+    ? roundHalf(Math.min(Number(b.creditApplied || 0), Number(b.duration || 0)))
+    : (isCharged(b) ? roundHalf(Number(b.duration||0)) : 0);
   b.creditApplied = shouldBe || undefined;
   if (!shouldBe) delete b.creditApplied;
 }
@@ -907,13 +930,16 @@ function renderBookingCard(b, conflictIds){
   const l = learner(b.learnerId);
   const conflict = conflictIds.has(b.id) ? 'conflict' : '';
   let cls = '';
-  if (b.status === 'completed') cls = b.type === 'test' ? 'test-done' : 'done';
+  if (b.status === 'completed' && b.paymentStatus === 'unpaid') cls = 'unpaid';
+  else if (b.status === 'completed') cls = b.type === 'test' ? 'test-done' : 'done';
   else if (isCancelled(b)) cls = 'cancelled';
   else if (b.type === 'test') cls = 'test';
 
   const tr = testResults.find(t => t.bookingId === b.id) || (b.type === 'test' ? testResults.find(t => t.learnerId === b.learnerId && t.date === b.date) : null);
   let statusPillHtml = '';
-  if (b.status === 'completed') {
+  if (b.status === 'completed' && b.paymentStatus === 'unpaid') {
+    statusPillHtml = `<span class="pill unpaid">UNPAID · ${Number(b.unpaidHours || b.duration || 0)}h due</span>`;
+  } else if (b.status === 'completed') {
     if (b.type === 'test') statusPillHtml = '<span class="pill test-done">🏆 Test Done</span>';
     else statusPillHtml = '<span class="pill done">Done</span>';
   }
@@ -1070,7 +1096,8 @@ function openBookingDetail(id){
   $('#bdSub').textContent = dateObj.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · ' + b.start;
 
   let pills = '';
-  if (b.status === 'completed') pills = '<span class="pill done">Completed</span>';
+  if (b.status === 'completed' && b.paymentStatus === 'unpaid') pills = `<span class="pill unpaid">COMPLETED · UNPAID (${Number(b.unpaidHours || b.duration || 0)}h due)</span>`;
+  else if (b.status === 'completed') pills = '<span class="pill done">Completed</span>';
   else if (b.status === 'cancelled-charged') pills = '<span class="pill cancelled">Cancelled</span><span class="pill charged">Charged</span>';
   else if (b.status === 'cancelled-free') pills = '<span class="pill cancelled">Cancelled · not charged</span>';
   else if (b.status === 'noshow') pills = '<span class="pill cancelled">No-show</span>';
@@ -1083,7 +1110,8 @@ function openBookingDetail(id){
     <div class="booking-detail-stat"><small>Duration</small><strong>${Number(b.duration||0)}h</strong></div>
     <div class="booking-detail-stat"><small>Type</small><strong>${b.type==='test'?'Driving test':'Normal lesson'}</strong></div>
     ${b.testTime ? `<div class="booking-detail-stat"><small>DVSA test time</small><strong>${esc(b.testTime)}</strong></div>` : ''}
-    <div class="booking-detail-stat"><small>Credit used</small><strong>${b.creditApplied ? Number(b.creditApplied)+'h' : '—'}</strong></div>
+    <div class="booking-detail-stat"><small>${b.paymentStatus === 'unpaid' ? 'Credit available at completion' : 'Credit used'}</small><strong>${b.paymentStatus === 'unpaid' ? Number(b.creditAtCompletion || 0)+'h' : (b.creditApplied ? Number(b.creditApplied)+'h' : '—')}</strong></div>
+    ${b.paymentStatus === 'unpaid' ? `<div class="booking-detail-stat"><small>Outstanding payment</small><strong style="color:var(--red)">${Number(b.unpaidHours || b.duration || 0)}h unpaid</strong></div>` : ''}
     <div class="booking-detail-stat"><small>Pick-up</small><strong>${esc(b.pickupLocation||'—')}</strong></div>
   `;
 
@@ -1131,11 +1159,11 @@ function openBookingDetail(id){
 }
 function bookingDetailComplete(){
   const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
-  b.status = 'completed'; save(); hide('bookingDetailModal');
+  completeBookingWithCredit(b); save(); hide('bookingDetailModal');
 }
 function bookingDetailReopen(){
   const b = bookings.find(x=>x.id===activeBookingDetailId); if (!b) return;
-  b.status = 'booked'; save(); hide('bookingDetailModal');
+  b.status = 'booked'; delete b.paymentStatus; delete b.unpaidHours; delete b.creditAtCompletion; save(); hide('bookingDetailModal');
 }
 function bookingDetailEdit(){
   const id = activeBookingDetailId;
@@ -1592,11 +1620,11 @@ function editBooking(id){
 
 function completeBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
-  b.status = 'completed'; save();
+  completeBookingWithCredit(b); save();
 }
 function reopenBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
-  b.status = 'booked'; save();
+  b.status = 'booked'; delete b.paymentStatus; delete b.unpaidHours; delete b.creditAtCompletion; save();
 }
 function deleteBooking(id){
   const b = bookings.find(x=>x.id===id); if (!b) return;
@@ -1736,10 +1764,14 @@ function saveBooking(){
     }
   }
   if (old){
+    const wasCompleted = old.status === 'completed';
     if (old.learnerId !== b.learnerId) delete old.creditApplied;
     Object.assign(old, b);
+    if (b.status === 'completed' && !wasCompleted) completeBookingWithCredit(old);
+    if (b.status !== 'completed'){ delete old.paymentStatus; delete old.unpaidHours; delete old.creditAtCompletion; }
   } else {
     bookings.push(b);
+    if (b.status === 'completed') completeBookingWithCredit(b);
   }
   save();
   hide('bookingModal');
