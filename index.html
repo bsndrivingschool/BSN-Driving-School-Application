@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang='en'>
 <head>
@@ -342,8 +343,10 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     </div>
     
     <div class='planner-controls'>
-      <button class='view-toggle-btn' id='viewToggle'>Day view</button>
-      <button class='view-toggle-btn' id='thisWeek'>Today</button>
+      <button class='view-toggle-btn' id='prevWeek' type='button' aria-label='Previous week'>‹ Previous week</button>
+      <button class='view-toggle-btn' id='thisWeek' type='button'>Today</button>
+      <button class='view-toggle-btn' id='nextWeek' type='button' aria-label='Next week'>Next week ›</button>
+      <button class='view-toggle-btn' id='viewToggle' type='button'>Day view</button>
       <div class='status-filter' id='statusFilter' style='margin-bottom:0; margin-left:auto;'>
         <div class='chip active' data-filter='all'>All</div>
         <div class='chip' data-filter='booked'>Booked</div>
@@ -738,6 +741,7 @@ function makeId(){
 function readList(key){ try { const v = JSON.parse(storage.get(key)||'[]'); return Array.isArray(v) ? v : [] } catch(e){ return [] } }
 
 let weekStart = mondayOf(today);
+let plannerDay = new Date(today);
 let learners = readList('bsn_demo_learners');
 let bookings = readList('bsn_demo_bookings');
 let testResults = readList('bsn_demo_testresults');
@@ -861,7 +865,7 @@ function renderPlanner(){
   $('#weekLabel').textContent = weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   const days = [];
   for (let i=0;i<7;i++){ const d = new Date(weekStart); d.setDate(d.getDate()+i); days.push(d); }
-  const daysToShow = dayView ? days.filter(d => iso(d) === iso(today)) : days;
+  const daysToShow = dayView ? days.filter(d => iso(d) === iso(plannerDay)) : days;
   const displayDays = dayView && daysToShow.length === 0 ? [new Date(today)] : daysToShow;
 
   $('#calendar').classList.toggle('day-view', dayView);
@@ -1813,8 +1817,16 @@ function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoVie
 function openPlannerTab(){ setTab('planner'); $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'}); }
 function makeCardClickable(id, action){
   const card = $('#'+id);
+  // Some dashboard shortcut cards are not present in this version of the page.
+  // Skip them safely instead of stopping all the app's button setup.
+  if (!card) return;
   card.addEventListener('click', action);
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); action(); } });
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      action();
+    }
+  });
 }
 makeCardClickable('bookingsCard', openPlannerTab);
 makeCardClickable('activeLearnersCard', openLearnersTab);
@@ -1913,9 +1925,25 @@ function exportICSForBooking(){
   URL.revokeObjectURL(url);
 }
 
-$('#prevWeek').onclick = () => { weekStart.setDate(weekStart.getDate()-7); renderPlanner(); };
-$('#nextWeek').onclick = () => { weekStart.setDate(weekStart.getDate()+7); renderPlanner(); };
-$('#thisWeek').onclick = () => { weekStart = mondayOf(today); renderPlanner(); };
+$('#prevWeek').addEventListener('click', () => {
+  weekStart = new Date(weekStart);
+  weekStart.setDate(weekStart.getDate() - 7);
+  plannerDay = new Date(plannerDay);
+  plannerDay.setDate(plannerDay.getDate() - 7);
+  renderPlanner();
+});
+$('#nextWeek').addEventListener('click', () => {
+  weekStart = new Date(weekStart);
+  weekStart.setDate(weekStart.getDate() + 7);
+  plannerDay = new Date(plannerDay);
+  plannerDay.setDate(plannerDay.getDate() + 7);
+  renderPlanner();
+});
+$('#thisWeek').addEventListener('click', () => {
+  plannerDay = new Date(today);
+  weekStart = mondayOf(today);
+  renderPlanner();
+});
 $('#viewToggle').onclick = () => { dayView = !dayView; storage.set('bsn_day_view', dayView ? '1' : '0'); renderPlanner(); };
 
 $('#addBookingBtn').onclick = newBooking;
@@ -1975,9 +2003,11 @@ if (calWrapper) {
     const diff = touchEndX - touchStartX;
     if (Math.abs(diff) > 50) {
       if (diff > 0) {
-        weekStart.setDate(weekStart.getDate()-7); 
+        weekStart.setDate(weekStart.getDate()-7);
+        plannerDay.setDate(plannerDay.getDate()-7);
       } else {
-        weekStart.setDate(weekStart.getDate()+7); 
+        weekStart.setDate(weekStart.getDate()+7);
+        plannerDay.setDate(plannerDay.getDate()+7);
       }
       renderPlanner();
     }
