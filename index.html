@@ -34,7 +34,7 @@
   --teal:#0d9488;--teal-bg:#ccfbf1;
 }
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#eef4f9 0%,#f7fafc 100%);color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh}
+body{margin:0;background:linear-gradient(180deg,#eef4f9 0%,#f7fafc 100%);color:var(--dark);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:70px;}
 
 header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0e44704d;position:sticky;top:0;z-index:20;padding-top:max(16px,env(safe-area-inset-top))}
 .brand{font-size:20px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
@@ -44,13 +44,20 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 .header-actions button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .header-actions button:hover{background:rgba(255,255,255,.22)}
 
-.wrap{max-width:1440px;margin:auto;padding:20px}
+.wrap{max-width:1440px;margin:auto;padding:20px;padding-bottom:20px;}
+
+/* Bottom Navigation Tabs */
+.tabs-container { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); z-index: 40; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+.tabs{display:flex;gap:6px;padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;max-width:1440px;margin:0 auto;}
+.tab{background:transparent;color:var(--muted);padding:8px 14px;border-radius:8px;font-weight:650;font-size:13px;flex:1;text-align:center;white-space:nowrap;border:0;cursor:pointer;}
+.tab:hover{background:var(--primary-light);color:var(--primary-dark);}
+.tab.active{background:linear-gradient(135deg,#155e91,#0e4470);color:#fff;box-shadow:0 2px 8px rgba(21,94,145,.3)}
 
 .mobile-bar{display:none}
 @media(max-width:640px){
-  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:6px;z-index:30;box-shadow:0 -2px 12px rgba(0,0,0,.08);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .mobile-bar{display:flex;position:fixed;bottom:65px;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px;gap:6px;z-index:35;box-shadow:0 -2px 12px rgba(0,0,0,.08);}
   .mobile-bar button{flex:1;padding:10px;font-size:12px}
-  body{padding-bottom:80px}
+  body{padding-bottom:130px}
 }
 
 .notice{background:linear-gradient(90deg,#fff4e0,#fff);border:1px solid #f5d89c;color:#68480d;padding:11px 15px;border-radius:10px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -83,11 +90,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .today-item .ti-name{font-size:13px;color:var(--dark);margin-top:2px}
 .today-item .ti-meta{font-size:11px;color:var(--muted);margin-top:1px}
 .today-empty{color:var(--muted);font-size:13px;font-style:italic;padding:6px 0}
-
-.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:11px;border:1px solid var(--line);box-shadow:0 1px 4px #18364b08}
-.tab{background:transparent;color:var(--muted);padding:9px 16px;border-radius:8px;font-weight:650;font-size:14px}
-.tab:hover{background:var(--primary-light);color:var(--primary-dark);transform:none;box-shadow:none}
-.tab.active{background:linear-gradient(135deg,#155e91,#0e4470);color:#fff;box-shadow:0 2px 8px rgba(21,94,145,.3)}
 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px #18364b08;position:relative;overflow:hidden;transition:transform .12s,box-shadow .15s}
@@ -125,7 +127,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .week-label-lg{font-weight:700;color:var(--primary-dark);min-width:180px;text-align:center}
 
 .status-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:var(--light);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s}
+.chip{background:var(--light);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s; border:0;}
 .chip:hover{background:var(--primary-light);color:var(--primary-dark)}
 .chip.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(21,94,145,.3)}
 
@@ -141,7 +143,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .booking:active{transform:translateY(0)}
 .booking.test{background:var(--purple-bg);border-left-color:var(--purple)}
 .booking.done{background:var(--green-bg);border-left-color:var(--green)}
-/* Test Done colour */
 .booking.test-done{background:var(--gold-bg);border-left-color:var(--gold)}
 .booking.cancelled{background:#f1f2f4;border-left-color:#999;opacity:.85}
 .booking.cancelled .booking-name{text-decoration:line-through;text-decoration-color:#999}
@@ -281,67 +282,29 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .credit{font-weight:800;color:var(--primary-dark)}
 .credit.negative{color:var(--red)!important}
 
-#appMain{display:none}
-.login-wrap{max-width:440px;margin:8vh auto;padding:18px}
-.login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 30px rgba(14,68,112,.12)}
-.login-card h1{font-size:24px;margin-bottom:6px;background:linear-gradient(135deg,#155e91,#0e4470);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.login-card p{color:var(--muted);font-size:13px;margin-bottom:16px}
-.login-status{font-size:13px;margin-top:12px;color:var(--primary);min-height:20px}
-.forgot-link{font-size:12px;text-align:right;margin-top:8px}
-.forgot-link a{color:var(--primary);text-decoration:underline;cursor:pointer}
+/* TEST CARD REDESIGN */
+.test-split-tabs { display:flex; background:var(--light); border-radius:30px; padding:4px; margin-bottom:20px; }
+.test-split-tab { flex:1; text-align:center; padding:10px; border-radius:26px; font-weight:700; font-size:14px; cursor:pointer; color:var(--muted); transition:all .2s; border:0; background:transparent; }
+.test-split-tab.active { background:var(--primary-dark); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.15); }
 
-.test-analytics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.test-analytic{background:linear-gradient(135deg,#fff,#f7fafd);border:1px solid var(--line);border-radius:11px;padding:14px;position:relative;overflow:hidden;transition:transform .12s,box-shadow .15s}
-.test-analytic:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(21,94,145,.15)}
-.test-analytic::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.test-analytic.a1::before{background:linear-gradient(90deg,#0d9488,#1f9e5a)}
-.test-analytic.a2::before{background:linear-gradient(90deg,#f39c12,#d97706)}
-.test-analytic.a3::before{background:linear-gradient(90deg,#c62828,#db2777)}
-.test-analytic.a4::before{background:linear-gradient(90deg,#7952a5,#db2777)}
-.test-analytic.a5::before{background:linear-gradient(90deg,#2874a6,#155e91)}
-.test-analytic small{font-size:11px;color:var(--muted);display:block;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
-.test-analytic strong{font-size:22px;color:var(--primary-dark);display:block;margin-top:4px;font-weight:800;letter-spacing:-.4px}
-.test-analytic small.helper{text-transform:none;letter-spacing:0;margin-top:6px;font-weight:400}
-@media(max-width:850px){.test-analytics{grid-template-columns:repeat(2,1fr)}}
-
-.test-list{display:grid;gap:9px}
-.test-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;transition:border-color .15s,box-shadow .15s;cursor:pointer}
-.test-card:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(21,94,145,.12)}
-.test-card.pass{border-left:4px solid var(--green)}
-.test-card.fail{border-left:4px solid var(--red)}
-.test-card.pending{border-left:4px solid var(--gold);background:#fffdf5}
-.test-card.not-taken{border-left:4px solid #999}
-.test-card-main{flex:1;min-width:200px}
-.test-card-main strong{display:block;color:var(--primary-dark);font-size:14px}
-.test-card-main .meta{color:var(--muted);font-size:12px;margin-top:3px}
-.test-card-stats{display:flex;gap:6px;flex-wrap:wrap}
-.test-stat-mini{background:var(--light);border-radius:7px;padding:5px 9px;font-size:11px;text-align:center;min-width:56px}
-.test-stat-mini .v{font-weight:800;font-size:14px;color:var(--primary-dark);display:block}
-.test-stat-mini .l{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.2px}
-.test-stat-mini.danger .v{color:var(--red)}
-.test-stat-mini.warning .v{color:var(--amber)}
-.test-stat-mini.good .v{color:var(--green)}
-.test-actions{display:flex;gap:4px}
-.test-empty{padding:24px;text-align:center;color:var(--muted);font-size:13px;background:var(--light);border-radius:10px}
-
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-
-@media(max-width:850px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .wrap{padding:14px}
-  .calendar{padding-bottom:5px}
-  .grid2,.grid3{grid-template-columns:1fr}
-  .history-summary{grid-template-columns:1fr 1fr}
-  .lesson-detail-meta,.booking-detail-meta{grid-template-columns:1fr 1fr}
-  .reflection-reading{min-height:120px;max-height:38vh}
-  .progress-grid{grid-template-columns:1fr}
-}
-@media(max-width:460px){
-  .stats{grid-template-columns:1fr 1fr}
-  .stat{padding:12px}
-  .stat strong{font-size:22px}
-  h1{font-size:20px}
-}
+.test-card-new { display:flex; align-items:flex-start; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+.test-card-new:last-child { border-bottom:none; }
+.test-badge-col { width:70px; flex-shrink:0; display:flex; flex-direction:column; border-radius:8px; overflow:hidden; }
+.test-badge-status { padding:6px 4px; text-align:center; font-weight:800; font-size:12px; text-transform:uppercase; }
+.test-badge-status.tbc { background:#f1f5f9; color:var(--dark); }
+.test-badge-status.pass { background:var(--green); color:#fff; }
+.test-badge-status.fail { background:var(--red); color:#fff; }
+.test-badge-live { background:var(--primary-dark); color:#fff; font-size:10px; text-align:center; padding:3px 0; font-weight:700; letter-spacing:.5px; }
+.test-main-col { flex:1; min-width:0; }
+.test-name { font-weight:800; font-size:15px; color:var(--dark); margin-bottom:4px; }
+.test-datetime { font-size:13px; color:var(--muted); margin-bottom:2px; }
+.test-datetime strong { color:var(--dark); }
+.test-location { font-size:13px; color:var(--muted); margin-bottom:8px; }
+.test-location strong { color:var(--dark); }
+.test-faults { display:flex; gap:6px; flex-wrap:wrap; }
+.test-fault-pill { padding:4px 10px; border-radius:20px; background:#f1f5f9; font-size:11px; font-weight:700; color:var(--muted); }
+.test-fault-pill.serious, .test-fault-pill.dangerous { background:var(--red-bg); color:var(--red); }
+.test-expand-icon { color:#cbd5e1; font-size:20px; align-self:center; flex-shrink:0; }
 </style>
 </head>
 <body>
@@ -386,13 +349,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </div>
   </div>
   <input type="file" id="importBackupFile" accept="application/json" class="hidden">
-
-  <div class="tabs">
-    <button class="tab active" data-tab="planner">📅 Planner</button>
-    <button class="tab" data-tab="overview">📊 Overview</button>
-    <button class="tab" data-tab="tests">🎯 Tests</button>
-    <button class="tab" data-tab="learners">👥 Learners</button>
-  </div>
 
   <section id="plannerView" class="panel">
     <div class="calendar-head">
@@ -454,8 +410,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <button id="addTestBtn" class="orange">＋ Record test result</button>
     </div>
     <div class="test-analytics" id="testAnalytics"></div>
-    <h2 style="margin-top:20px">Test history</h2>
-    <div class="test-list" id="testList"></div>
+    
+    <div class="test-split-tabs">
+      <button class="test-split-tab active" id="tabFutureTests" onclick="setTestTab('future')">Future Tests</button>
+      <button class="test-split-tab" id="tabPastTests" onclick="setTestTab('past')">Past Tests</button>
+    </div>
+    
+    <div id="testList" class="test-list-container"></div>
   </section>
 
   <section id="learnersView" class="panel hidden">
@@ -464,7 +425,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <button id="addLearnerBtn2">＋ Add learner</button>
     </div>
     
-    <!-- Learner Status Filter -->
     <div class="status-filter" id="learnerFilter">
       <div class="chip active" data-filter="active">Active Learners</div>
       <div class="chip" data-filter="inactive">Inactive</div>
@@ -483,6 +443,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <button class="orange" onclick="newBooking()">＋ Booking</button>
   <button onclick="addLearner()">＋ Learner</button>
   <button class="secondary" onclick="newTestResult()">＋ Test</button>
+</div>
+
+<div class="tabs-container">
+  <div class="tabs">
+    <button class="tab active" data-tab="planner">📅 Planner</button>
+    <button class="tab" data-tab="overview">📊 Overview</button>
+    <button class="tab" data-tab="tests">🎯 Tests</button>
+    <button class="tab" data-tab="learners">👥 Learners</button>
+  </div>
 </div>
 
 <div class="modal hidden" id="bookingDetailModal"><div class="dialog booking-detail-dialog">
@@ -685,7 +654,8 @@ let bookings = readList('bsn_demo_bookings');
 let testResults = readList('bsn_demo_testresults');
 let dayView = storage.get('bsn_day_view') === '1';
 let statusFilter = 'all';
-let learnerFilter = 'active'; // 'active', 'inactive', 'passed', 'all'
+let learnerFilter = 'active';
+let activeTestTab = 'future'; // 'future' or 'past'
 let activeProgressLearnerId = null;
 let activeLessonDetailsId = null;
 let activeReflectionBookingId = null;
@@ -716,9 +686,6 @@ function statusLabel(b){
 }
 function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
 
-/* ============================================================
-   AUTO-COMPLETE LOGIC
-   ============================================================ */
 function autoCompletePastLessons() {
   let changed = false;
   const now = new Date();
@@ -1051,8 +1018,7 @@ function renderStats(){
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#statBookings').textContent = bookings.filter(b => b.date>=iso(weekStart) && b.date<=iso(end)).length;
   
-  // Active learners only
-  $('#statLearners').textContent = learners.filter(l => l.status === 'active').length;
+  $('#statLearners').textContent = learners.filter(l => l.status === 'active' || !l.status).length;
 
   const totalHours = bookings.filter(b => b.status === 'completed').reduce((s,b)=>s+Number(b.duration||0),0);
   $('#statHoursTaught').textContent = totalHours.toFixed(1).replace(/\.0$/,'') + 'h';
@@ -1061,8 +1027,7 @@ function renderStats(){
     .reduce((s,b)=>s+Number(b.duration||0),0);
   $('#statHoursTaughtSub').textContent = `${monthHours.toFixed(1).replace(/\.0$/,'')}h this month`;
 
-  // Credit sums for active learners only
-  const activeLearners = learners.filter(l => l.status === 'active');
+  const activeLearners = learners.filter(l => l.status === 'active' || !l.status);
   const sumCredits = activeLearners.reduce((s,l)=>s+Number(l.credits||0),0);
   const owesCount = activeLearners.filter(l=>Number(l.credits||0)<0).length;
   
@@ -1076,13 +1041,11 @@ function renderStats(){
 function renderLearnersTable(){
   const search = ($('#learnerSearch')?.value || '').toLowerCase().trim();
   
-  // Filter by status
   let filtered = learners;
   if (learnerFilter === 'active') filtered = learners.filter(l => l.status === 'active' || !l.status);
   else if (learnerFilter === 'inactive') filtered = learners.filter(l => l.status === 'inactive');
   else if (learnerFilter === 'passed') filtered = learners.filter(l => l.status === 'passed');
 
-  // Filter by search
   if (search) {
     filtered = filtered.filter(l => (l.name+' '+(l.phone||'')+' '+(l.email||'')+' '+(l.postcode||'')+' '+(l.address||'')).toLowerCase().includes(search));
   }
@@ -1097,7 +1060,6 @@ function renderLearnersTable(){
     const lowCredit = Number(l.credits) < 3 && Number(l.credits) >= 0;
     const status = l.status || 'active';
     
-    // Determine which status buttons to show
     let statusButtons = '';
     if (status === 'active') {
       statusButtons = `
@@ -1146,6 +1108,13 @@ function setLearnerStatus(id, newStatus) {
   const l = learner(id); if (!l) return;
   l.status = newStatus;
   save();
+}
+
+function setTestTab(tab) {
+  activeTestTab = tab;
+  $('#tabFutureTests').classList.toggle('active', tab === 'future');
+  $('#tabPastTests').classList.toggle('active', tab === 'past');
+  renderTestTracker();
 }
 
 /* TEST TRACKER */
@@ -1199,27 +1168,52 @@ function renderTestTracker(){
     <div class="test-analytic a4"><small>Examiner action</small><strong>${actionPct.toFixed(0)}%</strong><small class="helper">${actionCount} of ${taken.length}</small></div>
     <div class="test-analytic a5"><small>Total recorded</small><strong>${taken.length}</strong><small class="helper">Last 12 months</small></div>`;
 
-  const sorted = testResults.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('#testList').innerHTML = sorted.length ? sorted.map(t => {
+  const todayKey = iso(today);
+  
+  const futureTests = testResults.filter(t => t.date >= todayKey).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const pastTests = testResults.filter(t => t.date < todayKey).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  
+  const displayList = activeTestTab === 'future' ? futureTests : pastTests;
+
+  if (!displayList.length) {
+    $('#testList').innerHTML = `<div class="empty">No ${activeTestTab} tests found.</div>`;
+    return;
+  }
+
+  $('#testList').innerHTML = displayList.map(t => {
     const l = learner(t.learnerId);
-    const cls = t.result === 'pass' ? 'pass' : t.result === 'fail' ? 'fail' : t.result === 'pending' ? 'pending' : 'not-taken';
-    const resultLabel = t.result === 'pass' ? '✓ Pass' : t.result === 'fail' ? '✗ Fail' : t.result === 'pending' ? '⏳ Pending Result' : '— Not taken';
-    return `<div class="test-card ${cls}" onclick="editTest('${t.id}')" style="cursor:pointer">
-      <div class="test-card-main">
-        <strong>${esc(l?.name||'Unknown learner')} · ${esc(t.date)}</strong>
-        <div class="meta" style="color:${t.result==='pending'?'var(--gold)':'var(--muted)'};font-weight:${t.result==='pending'?'700':'400'}">${resultLabel}${t.notes ? ' · ' + esc(t.notes.slice(0,100)) : ''}</div>
+    const b = bookings.find(x => x.id === t.bookingId) || bookings.find(x => x.type === 'test' && x.learnerId === t.learnerId && x.date === t.date);
+    
+    const dateObj = new Date(t.date + 'T00:00:00');
+    const dateStr = dateObj.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    
+    const startTime = b ? b.start : 'TBC';
+    const testTime = b ? b.testTime : 'TBC';
+    
+    let statusClass = 'tbc';
+    let statusLabel = 'TBC';
+    if (t.result === 'pass') { statusClass = 'pass'; statusLabel = 'Pass'; }
+    else if (t.result === 'fail') { statusClass = 'fail'; statusLabel = 'Fail'; }
+    else if (t.result === 'not-taken') { statusClass = 'tbc'; statusLabel = 'Cancel'; }
+
+    return `<div class="test-card-new" onclick="editTest('${t.id}')">
+      <div class="test-badge-col">
+        <div class="test-badge-status ${statusClass}">${statusLabel}</div>
+        <div class="test-badge-live">Live</div>
       </div>
-      <div class="test-card-stats">
-        <div class="test-stat-mini ${Number(t.minor)>5?'warning':''}"><span class="v">${Number(t.minor||0)}</span><span class="l">Minor</span></div>
-        <div class="test-stat-mini ${Number(t.serious)>0?'danger':''}"><span class="v">${Number(t.serious||0)}</span><span class="l">Serious</span></div>
-        <div class="test-stat-mini ${Number(t.dangerous)>0?'danger':''}"><span class="v">${Number(t.dangerous||0)}</span><span class="l">Dangerous</span></div>
-        <div class="test-stat-mini ${t.examinerAction==='yes'?'danger':'good'}"><span class="v">${t.examinerAction==='yes'?'Y':'N'}</span><span class="l">Examiner</span></div>
+      <div class="test-main-col">
+        <div class="test-name">${esc(l?.name||'Unknown learner')}</div>
+        <div class="test-datetime">${dateStr} at <strong>${startTime}</strong></div>
+        <div class="test-location">Test at <strong>${testTime}</strong></div>
+        <div class="test-faults">
+          <span class="test-fault-pill">${Number(t.minor||0)} Driver Faults</span>
+          <span class="test-fault-pill ${Number(t.serious)>0?'serious':''}">${Number(t.serious||0)} Serious</span>
+          <span class="test-fault-pill ${Number(t.dangerous)>0?'dangerous':''}">${Number(t.dangerous||0)} Dangerous</span>
+        </div>
       </div>
-      <div class="test-actions">
-        <button class="secondary" onclick="event.stopPropagation();editTest('${t.id}')">Edit</button>
-      </div>
+      <div class="test-expand-icon">⌄</div>
     </div>`;
-  }).join('') : '<div class="test-empty">No tests found. Book a "Driving test" to see it here automatically.</div>';
+  }).join('');
 }
 
 function newTestResult(){
@@ -1280,7 +1274,6 @@ function saveTest(){
     testResults.push(data);
   }
 
-  // AUTO-COMPLETE BOOKING LOGIC
   if (data.result === 'pass' || data.result === 'fail') {
     if (linked) {
       linked.status = 'completed';
@@ -1710,8 +1703,10 @@ function setTab(name){
     const el = $('#' + t + 'View');
     if (el) el.classList.toggle('hidden', t !== name);
   });
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
 function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
 function openPlannerTab(){ setTab('planner'); $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'}); }
 function makeCardClickable(id, action){
@@ -1869,7 +1864,6 @@ syncAllBookingFlags();
 recomputeAllCredits();
 render();
 
-// Check for auto-completes every minute while the app is open
 setInterval(autoCompletePastLessons, 60000);
 </script>
 
