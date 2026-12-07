@@ -101,11 +101,24 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .view-toggle-btn:hover { background:var(--primary-light); }
 
 .calendar-wrapper { touch-action: pan-x pan-y; position:relative; } 
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));gap:8px;overflow-x:auto}
-.calendar.day-view{grid-template-columns:1fr}
-.day{min-height:245px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:8px;min-width:115px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;align-items:start}
+.calendar.day-view{grid-template-columns:minmax(260px,1fr)}
+.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:8px;min-width:145px}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.day-timeline{height:608px;position:relative;margin-top:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px);border-left:1px solid #dce4eb;overflow:visible}
+.timeline-hour{position:absolute;left:0;right:0;height:1px;border-top:1px solid #dce4eb;pointer-events:none}
+.timeline-hour span{position:absolute;left:0;top:-8px;font-size:9px;color:#718096;background:#f8fafc;padding-right:3px}
+.timeline-bookings{position:absolute;left:31px;right:0;top:0;bottom:0}
+.timeline-booking{position:absolute;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2}
+.timeline-booking .booking-time{font-size:10px;line-height:1.1}
+.timeline-booking .booking-name{font-size:10px;line-height:1.15;margin-top:1px}
+.timeline-booking .booking-meta{font-size:9px;line-height:1.1}
+.timeline-booking .status-row{margin-top:2px}
+.timeline-booking .pill{font-size:8px;padding:1px 4px}
+.timeline-booking .booking-tap-hint{font-size:11px;top:2px;right:3px}
+.timeline-booking .booking-nav{font-size:9px;margin-top:1px}
+.timeline-empty{font-size:10px;color:var(--muted);padding:6px 0 0 34px}
 .dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
 
 .status-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -782,39 +795,22 @@ function statusLabel(b){
 }
 function roundHalf(n){ return Math.round(Number(n||0)*2)/2; }
 
-function completeBookingWithCredit(b, availableOverride){
-  const l = learner(b.learnerId);
-  const available = Math.max(0, Number(availableOverride !== undefined ? availableOverride : (l?.credits || 0)));
-  const required = roundHalf(Number(b.duration || 0));
+
+function completeBookingWithCredit(b){
+  // Completion is a status change only. Credit allocation is recalculated centrally in save().
   b.status = 'completed';
-  if (available + 0.001 < required){
-    b.paymentStatus = 'unpaid';
-    const used = roundHalf(Math.min(required, available));
-    b.unpaidHours = roundHalf(required - used);
-    b.creditAtCompletion = roundHalf(available);
-    b.creditApplied = used || undefined;
-    if (!used) delete b.creditApplied;
-    return {paid:false, remaining:roundHalf(available-used)};
-  }
-  delete b.paymentStatus;
-  delete b.unpaidHours;
-  delete b.creditAtCompletion;
-  b.creditApplied = required || undefined;
-  return {paid:true, remaining:roundHalf(available-required)};
+  return {paid:true};
 }
 
 function autoCompletePastLessons() {
   let changed = false;
   const now = new Date();
-  const balances = new Map(learners.map(l => [l.id, Math.max(0, Number(l.credits || 0))]));
   bookings.forEach(b => {
     if (b.status === 'booked' && b.date && b.start && b.duration) {
       const endTime = new Date(`${b.date}T${b.start}:00`);
       endTime.setMinutes(endTime.getMinutes() + (Number(b.duration) * 60));
       if (now > endTime) {
-        const available = balances.has(b.learnerId) ? balances.get(b.learnerId) : 0;
-        const result = completeBookingWithCredit(b, available);
-        balances.set(b.learnerId, result.remaining);
+        b.status = 'completed';
         changed = true;
       }
     }
@@ -823,28 +819,72 @@ function autoCompletePastLessons() {
 }
 
 function recomputeAllCredits(){
+  // Preserve the original starting balance. For older records, reconstruct it
+  // from the current balance plus credits already deducted by the previous logic.
   learners.forEach(l => {
     if (typeof l.openingCredits !== 'number'){
-      const hasHistory = (l.transactions && l.transactions.length) || bookings.some(b => b.learnerId === l.id && b.creditApplied);
-      l.openingCredits = hasHistory ? 0 : Number(l.credits || 0);
+      const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0), 0);
+      const previouslyApplied = bookings
+        .filter(b => b.learnerId === l.id)
+        .reduce((s,b)=>s+Number(b.creditApplied||0), 0);
+      l.openingCredits = roundHalf(Number(l.credits||0) - txSum + previouslyApplied);
     }
   });
+
   learners.forEach(l => {
     const txSum = (l.transactions||[]).reduce((s,t)=>s+Number(t.hours||0), 0);
-    const deducted = bookings
-      .filter(b => b.learnerId === l.id && b.creditApplied)
-      .reduce((s,b)=>s+Number(b.duration||0), 0);
-    l.credits = roundHalf(Number(l.openingCredits||0) + txSum - deducted);
+    let balance = roundHalf(Number(l.openingCredits||0) + txSum);
+    const chargeable = bookings
+      .filter(b => b.learnerId === l.id && (b.status === 'completed' || b.status === 'cancelled-charged'))
+      .sort((a,b) => {
+        const dateCompare = String(a.date||'').localeCompare(String(b.date||''));
+        return dateCompare || toMinutes(a.start)-toMinutes(b.start) || String(a.id).localeCompare(String(b.id));
+      });
+
+    chargeable.forEach(b => {
+      const required = roundHalf(Number(b.duration||0));
+      if (b.status === 'completed') {
+        const available = Math.max(0, balance);
+        const applied = roundHalf(Math.min(required, available));
+        const due = roundHalf(required - applied);
+        b.creditApplied = applied || undefined;
+        if (!applied) delete b.creditApplied;
+        b.creditAtCompletion = available;
+        if (due > 0) {
+          b.paymentStatus = 'unpaid';
+          b.unpaidHours = due;
+        } else {
+          delete b.paymentStatus;
+          delete b.unpaidHours;
+          delete b.creditAtCompletion;
+        }
+        balance = roundHalf(balance - applied);
+      } else {
+        // A charged cancellation consumes the full lesson credit, matching existing policy.
+        b.creditApplied = required || undefined;
+        balance = roundHalf(balance - required);
+        delete b.paymentStatus;
+        delete b.unpaidHours;
+        delete b.creditAtCompletion;
+      }
+    });
+    l.credits = balance;
+  });
+
+  // Remove stale payment flags from bookings that no longer consume credit.
+  bookings.forEach(b => {
+    if (b.status !== 'completed' && b.status !== 'cancelled-charged') {
+      delete b.creditApplied;
+      delete b.paymentStatus;
+      delete b.unpaidHours;
+      delete b.creditAtCompletion;
+    }
   });
 }
 function syncBookingCreditFlag(b){
-  const shouldBe = (b.status === 'completed' && b.paymentStatus === 'unpaid')
-    ? roundHalf(Math.min(Number(b.creditApplied || 0), Number(b.duration || 0)))
-    : (isCharged(b) ? roundHalf(Number(b.duration||0)) : 0);
-  b.creditApplied = shouldBe || undefined;
-  if (!shouldBe) delete b.creditApplied;
+  // Kept as a compatibility hook for existing calls; allocation happens in recomputeAllCredits().
 }
-function syncAllBookingFlags(){ bookings.forEach(syncBookingCreditFlag); }
+function syncAllBookingFlags(){ /* centralized chronological recalculation */ }
 
 function save(){
   syncAllBookingFlags();
@@ -919,9 +959,24 @@ function renderPlanner(){
         return true;
       });
     }
+    const timelineBookings = items.map(b => {
+      const startMins = toMinutes(b.start);
+      const endMins = startMins + Number(b.duration||0)*60;
+      const visibleStart = Math.max(6*60, startMins);
+      const visibleEnd = Math.min(22*60, endMins);
+      if (visibleEnd <= visibleStart) return '';
+      const top = ((visibleStart - 6*60) / 60) * 38;
+      const height = Math.max(20, ((visibleEnd - visibleStart) / 60) * 38 - 2);
+      const outside = startMins < 6*60 || endMins > 22*60;
+      return renderBookingCard(b, conflictIds)
+        .replace('class="booking ', 'class="booking timeline-booking ')
+        .replace('title="Tap for options"', `style="top:${top}px;height:${height}px" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
+    }).join('');
+    const hourLines = Array.from({length:17},(_,i)=>`<div class="timeline-hour" style="top:${i*38}px"><span>${String(6+i).padStart(2,'0')}:00</span></div>`).join('');
     return `<div class="day ${key===iso(today)?'today':''}">
       <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
-      ${items.length ? items.map(b => renderBookingCard(b, conflictIds)).join('') : '<div class="empty">No bookings</div>'}
+      <div class="day-timeline">${hourLines}<div class="timeline-bookings">${timelineBookings}</div></div>
+      ${items.length && !timelineBookings.trim() ? '<div class="timeline-empty">Bookings outside 06:00–22:00</div>' : (!items.length ? '<div class="timeline-empty">No bookings</div>' : '')}
     </div>`;
   }).join('');
 }
