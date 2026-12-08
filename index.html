@@ -139,20 +139,50 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .booking.unpaid{background:var(--red-bg);border-left:4px solid var(--red);color:#7f1d1d}
 .booking.test-done{background:var(--gold-bg);border-left-color:var(--gold)}
 
-/* Strong, full-block colours in the planner timetable */
+/* Softer, consistent full-block colours throughout planner bookings */
+.timeline-booking.booking{
+  background:#dce8f2!important;
+  border-left-color:#7da6c8!important;
+  color:#263746!important;
+}
 .timeline-booking.booking.done{
-  background:#1f9e5a!important;border-left-color:#147a43!important;color:#fff!important;
+  background:#a9d9bd!important;
+  border-left-color:#4d9b6d!important;
+  color:#214b32!important;
 }
 .timeline-booking.booking.test{
-  background:#7952a5!important;border-left-color:#5b347f!important;color:#fff!important;
+  background:#cbb8df!important;
+  border-left-color:#8a6baa!important;
+  color:#443052!important;
 }
 .timeline-booking.booking.test-done{
-  background:#c47708!important;border-left-color:#965800!important;color:#fff!important;
+  background:#ead09a!important;
+  border-left-color:#bd913e!important;
+  color:#59431d!important;
 }
 .timeline-booking.booking.unpaid{
-  background:#c62828!important;border-left-color:#8f1717!important;color:#fff!important;
+  background:#edb0b0!important;
+  border-left-color:#c66b6b!important;
+  color:#682f2f!important;
 }
 .timeline-booking.booking.cancelled{
+  background:#d8dde2!important;
+  border-left-color:#929da7!important;
+  color:#424b53!important;
+  opacity:1;
+}
+.timeline-booking.booking .booking-time,
+.timeline-booking.booking .booking-name,
+.timeline-booking.booking .booking-meta,
+.timeline-booking.booking .booking-tap-hint,
+.timeline-booking.booking .booking-nav{
+  color:inherit!important;
+}
+.timeline-booking.booking .pill{
+  background:rgba(255,255,255,.72)!important;
+  color:#263238!important;
+}
+.booking.cancelled{
   background:#7b8794!important;border-left-color:#58636e!important;color:#fff!important;opacity:1;
 }
 .timeline-booking.booking.done .booking-time,
