@@ -102,15 +102,15 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 .calendar-wrapper{touch-action:pan-x pan-y;position:relative;display:flex;align-items:flex-start;width:100%;min-width:0;gap:0}
 .calendar-time-axis{flex:0 0 42px;width:42px;position:relative;z-index:5;background:#fff}
-.time-axis-head{height:52px;border-bottom:1px solid var(--line)}
+.time-axis-head{height:53px;border-bottom:1px solid var(--line)}
 .time-axis-track{height:608px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px)}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
-.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:8px;min-width:145px}
+.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:145px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
-.dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px;height:52px;box-sizing:border-box}
-.day-timeline{height:608px;position:relative;margin-top:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px);border-left:1px solid #dce4eb;overflow:visible}
+.dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding:8px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
+.day-timeline{height:608px;position:relative;margin-top:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px);border-left:1px solid #dce4eb;overflow:visible}
 .timeline-bookings{position:absolute;left:0;right:0;top:0;bottom:0}
 .timeline-booking{position:absolute;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2}
 .timeline-booking .booking-time{font-size:10px;line-height:1.1}
