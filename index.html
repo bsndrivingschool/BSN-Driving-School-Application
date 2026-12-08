@@ -106,9 +106,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .time-axis-head{height:53px;border-bottom:1px solid var(--line)}
 .time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(109px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(82px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
-.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:109px;overflow:visible}
+.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:82px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding:8px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
 .day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y;border-left:1px solid #dce4eb;overflow:visible}
@@ -139,33 +139,50 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .booking.unpaid{background:var(--red-bg);border-left:4px solid var(--red);color:#7f1d1d}
 .booking.test-done{background:var(--gold-bg);border-left-color:var(--gold)}
 
-/* Softer, consistent full-block colours throughout planner bookings */
+/* Brighter mid-strength full-block colours throughout planner bookings */
 .timeline-booking.booking{
-  background:#dce8f2!important;
-  border-left-color:#7da6c8!important;
+  background:#c7dbea!important;
+  border-left-color:#7fa9c7!important;
   color:#263746!important;
 }
 .timeline-booking.booking.done{
-  background:#91cba7!important;
+  background:#70bd8d!important;
   border-left-color:#438b60!important;
-  color:#214b32!important;
+  color:#174b2e!important;
 }
 .timeline-booking.booking.test{
-  background:#cbb8df!important;
-  border-left-color:#8a6baa!important;
-  color:#443052!important;
+  background:#ad91c9!important;
+  border-left-color:#8060a2!important;
+  color:#38264d!important;
 }
 .timeline-booking.booking.test-done{
-  background:#ead09a!important;
-  border-left-color:#bd913e!important;
+  background:#d9b66d!important;
+  border-left-color:#b58a38!important;
   color:#59431d!important;
 }
 .timeline-booking.booking.unpaid{
-  background:#e69a9a!important;
+  background:#dc7777!important;
   border-left-color:#b95757!important;
-  color:#682f2f!important;
+  color:#5b2020!important;
 }
 .timeline-booking.booking.cancelled{
+  background:#b8c1c9!important;
+  border-left-color:#929da7!important;
+  color:#343e47!important;
+  opacity:1;
+}
+.timeline-booking.booking .booking-time,
+.timeline-booking.booking .booking-name,
+.timeline-booking.booking .booking-meta,
+.timeline-booking.booking .booking-tap-hint,
+.timeline-booking.booking .booking-nav{
+  color:inherit!important;
+}
+.timeline-booking.booking .pill{
+  background:rgba(255,255,255,.82)!important;
+  color:#263238!important;
+}
+.booking.cancelled{
   background:#d8dde2!important;
   border-left-color:#929da7!important;
   color:#424b53!important;
@@ -184,35 +201,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 }
 .booking.cancelled{
   background:#7b8794!important;border-left-color:#58636e!important;color:#fff!important;opacity:1;
-}
-.timeline-booking.booking.done .booking-time,
-.timeline-booking.booking.test .booking-time,
-.timeline-booking.booking.test-done .booking-time,
-.timeline-booking.booking.unpaid .booking-time,
-.timeline-booking.booking.cancelled .booking-time,
-.timeline-booking.booking.done .booking-name,
-.timeline-booking.booking.test .booking-name,
-.timeline-booking.booking.test-done .booking-name,
-.timeline-booking.booking.unpaid .booking-name,
-.timeline-booking.booking.cancelled .booking-name,
-.timeline-booking.booking.done .booking-meta,
-.timeline-booking.booking.test .booking-meta,
-.timeline-booking.booking.test-done .booking-meta,
-.timeline-booking.booking.unpaid .booking-meta,
-.timeline-booking.booking.cancelled .booking-meta,
-.timeline-booking.booking.done .booking-tap-hint,
-.timeline-booking.booking.test .booking-tap-hint,
-.timeline-booking.booking.test-done .booking-tap-hint,
-.timeline-booking.booking.unpaid .booking-tap-hint,
-.timeline-booking.booking.cancelled .booking-tap-hint{
-  color:#fff!important;
-}
-.timeline-booking.booking.done .pill,
-.timeline-booking.booking.test .pill,
-.timeline-booking.booking.test-done .pill,
-.timeline-booking.booking.unpaid .pill,
-.timeline-booking.booking.cancelled .pill{
-  background:rgba(255,255,255,.92)!important;color:#263238!important;
 }
 .booking.cancelled{background:#f1f2f4;border-left-color:#999;opacity:.85}
 .booking.cancelled .booking-name{text-decoration:line-through;text-decoration-color:#999}
