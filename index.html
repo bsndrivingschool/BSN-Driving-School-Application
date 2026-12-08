@@ -104,16 +104,16 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .calendar-wrapper{touch-action:pan-x pan-y;position:relative;display:flex;align-items:flex-start;width:100%;min-width:0;gap:0}
 .calendar-time-axis{flex:0 0 42px;width:42px;position:relative;z-index:5;background:#fff}
 .time-axis-head{height:53px;border-bottom:1px solid var(--line)}
-.time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--planner-hour-height) - 1px),#dce4eb calc(var(--planner-hour-height) - 1px),#dce4eb var(--planner-hour-height))}
+.time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
 .day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:145px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding:8px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
-.day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--planner-hour-height) - 1px),#dce4eb calc(var(--planner-hour-height) - 1px),#dce4eb var(--planner-hour-height));border-left:1px solid #dce4eb;overflow:visible}
+.day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y;border-left:1px solid #dce4eb;overflow:visible}
 .timeline-bookings{position:absolute;left:0;right:0;top:0;bottom:0}
-.timeline-booking{position:absolute;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2}
+.timeline-booking{position:absolute;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2;transform:none!important}
 .timeline-booking .booking-time{font-size:10px;line-height:1.1}
 .timeline-booking .booking-name{font-size:10px;line-height:1.15;margin-top:1px}
 .timeline-booking .booking-meta{font-size:9px;line-height:1.1}
@@ -123,6 +123,8 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .timeline-booking .booking-nav{font-size:9px;margin-top:1px}
 .timeline-empty{font-size:10px;color:var(--muted);padding:6px 0 0 34px}
 .dayhead span{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.calendar-wrapper.collapsed{display:none}
+.planner-zoom-label{font-size:11px;color:var(--muted);min-width:34px;text-align:center}
 
 .status-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .chip{background:var(--light);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s; border:0;}
@@ -365,6 +367,8 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
       <button class='view-toggle-btn' id='thisWeek' type='button'>Today</button>
       <button class='view-toggle-btn' id='nextWeek' type='button' aria-label='Next week'>Next week ›</button>
       <button class='view-toggle-btn' id='viewToggle' type='button'>Day view</button>
+      <button class='view-toggle-btn' id='collapseCalendarBtn' type='button'>Collapse calendar</button>
+      <button class='view-toggle-btn' id='zoomOutBtn' type='button' aria-label='Zoom out'>−</button><span class='planner-zoom-label' id='plannerZoomLabel'>100%</span><button class='view-toggle-btn' id='zoomInBtn' type='button' aria-label='Zoom in'>+</button><button class='view-toggle-btn' id='zoomResetBtn' type='button'>Reset zoom</button>
       <div class='status-filter' id='statusFilter' style='margin-bottom:0; margin-left:auto;'>
         <div class='chip active' data-filter='all'>All</div>
         <div class='chip' data-filter='booked'>Booked</div>
@@ -761,6 +765,8 @@ function readList(key){ try { const v = JSON.parse(storage.get(key)||'[]'); retu
 
 let weekStart = mondayOf(today);
 let plannerDay = new Date(today);
+let plannerZoom = 48;
+let plannerCollapsed = false;
 let learners = readList('bsn_demo_learners');
 let bookings = readList('bsn_demo_bookings');
 let testResults = readList('bsn_demo_testresults');
@@ -786,15 +792,20 @@ const progressLevels = ['Not assessed','Needs practice','Developing','Consistent
 function mondayOf(d){ let x = new Date(d); x.setDate(x.getDate() - ((x.getDay()+6)%7)); x.setHours(0,0,0,0); return x; }
 function iso(d){ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); }
 function toMinutes(t){
-  const raw = String(t||'').trim();
-  const m = raw.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  // HTML time inputs and saved bookings use 24-hour HH:MM values.
+  // Also accept legacy display values such as 3:00 PM without shifting the afternoon.
+  const raw = String(t ?? '').trim().toUpperCase();
+  const m = raw.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/);
   if (!m) return 0;
-  let h = Number(m[1]), mins = Number(m[2]);
-  if (mins < 0 || mins > 59) return 0;
-  const meridiem = (m[3]||'').toUpperCase();
-  if (meridiem) { if (h < 1 || h > 12) return 0; h = (h % 12) + (meridiem === 'PM' ? 12 : 0); }
+  let h = Number(m[1]);
+  const mins = Number(m[2]);
+  if (!Number.isInteger(h) || !Number.isInteger(mins) || mins > 59) return 0;
+  if (m[3]) {
+    if (h < 1 || h > 12) return 0;
+    h = (h % 12) + (m[3] === 'PM' ? 12 : 0);
+  }
   if (h < 0 || h > 23) return 0;
-  return h*60 + mins;
+  return h * 60 + mins;
 }
 function learner(id){ return learners.find(x=>x.id===id); }
 function isCharged(b){ return (b.status === 'completed' && b.paymentStatus !== 'unpaid') || b.status === 'cancelled-charged'; }
@@ -979,15 +990,14 @@ function renderPlanner(){
       const visibleStart = Math.max(6*60, startMins);
       const visibleEnd = Math.min(22*60, endMins);
       if (visibleEnd <= visibleStart) return '';
-      // Use the exact CSS hour height for booking positions, so the cards and grid
-      // cannot drift apart at midday or on different screen sizes.
-      const hourHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--planner-hour-height")) || 48;
-      const top = ((visibleStart - 6*60) / 60) * hourHeight;
-      const height = Math.max(20, ((visibleEnd - visibleStart) / 60) * hourHeight - 2);
+      // Position every booking as a percentage of the same 16-hour timeline.
+      // This avoids pixel/hour drift and any noon/12-hour clock rollover effects.
+      const topPct = ((visibleStart - 6*60) / (16*60)) * 100;
+      const heightPct = ((visibleEnd - visibleStart) / (16*60)) * 100;
       const outside = startMins < 6*60 || endMins > 22*60;
       return renderBookingCard(b, conflictIds)
         .replace('class="booking ', 'class="booking timeline-booking ')
-        .replace('title="Tap for options"', `style="top:${top}px;height:${height}px" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
+        .replace('title="Tap for options"', `style="top:${topPct}%;height:${heightPct}%;" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
     }).join('');
     return `<div class="day ${key===iso(today)?'today':''}">
       <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
@@ -995,11 +1005,15 @@ function renderPlanner(){
       ${items.length && !timelineBookings.trim() ? '<div class="timeline-empty">Bookings outside 06:00–22:00</div>' : (!items.length ? '<div class="timeline-empty">No bookings</div>' : '')}
     </div>`;
   }).join('');
+  document.documentElement.style.setProperty('--planner-hour-height', `${plannerZoom}px`);
   const axis = $('#timeAxisTrack');
-  if (axis) {
-    const hourHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--planner-hour-height")) || 48;
-    axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${i*hourHeight}px;transform:translateY(${i===0?'0':'-50%'})">${String(6+i).padStart(2,'0')}:00</div>`).join('');
-  }
+  if (axis) axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${(i/16)*100}%;transform:translateY(${i===0?'0':'-50%'})">${String(6+i).padStart(2,'0')}:00</div>`).join('');
+  const wrapper = $('#calendarWrapper');
+  if (wrapper) wrapper.classList.toggle('collapsed', plannerCollapsed);
+  const collapseBtn = $('#collapseCalendarBtn');
+  if (collapseBtn) collapseBtn.textContent = plannerCollapsed ? 'Expand calendar' : 'Collapse calendar';
+  const zoomLabel = $('#plannerZoomLabel');
+  if (zoomLabel) zoomLabel.textContent = `${Math.round(plannerZoom/48*100)}%`;
 }
 
 function renderBookingCard(b, conflictIds){
@@ -2048,6 +2062,10 @@ $('#thisWeek').addEventListener('click', () => {
   renderPlanner();
 });
 $('#viewToggle').onclick = () => { dayView = !dayView; storage.set('bsn_day_view', dayView ? '1' : '0'); renderPlanner(); };
+$('#collapseCalendarBtn').onclick = () => { plannerCollapsed = !plannerCollapsed; renderPlanner(); };
+$('#zoomInBtn').onclick = () => { plannerZoom = Math.min(84, plannerZoom + 6); renderPlanner(); };
+$('#zoomOutBtn').onclick = () => { plannerZoom = Math.max(30, plannerZoom - 6); renderPlanner(); };
+$('#zoomResetBtn').onclick = () => { plannerZoom = 48; renderPlanner(); };
 
 $('#addBookingBtn').onclick = newBooking;
 $('#addLearnerBtn').onclick = addLearner;
