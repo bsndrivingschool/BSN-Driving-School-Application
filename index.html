@@ -138,6 +138,52 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .booking.done{background:var(--green-bg);border-left-color:var(--green)}
 .booking.unpaid{background:var(--red-bg);border-left:4px solid var(--red);color:#7f1d1d}
 .booking.test-done{background:var(--gold-bg);border-left-color:var(--gold)}
+
+/* Strong, full-block colours in the planner timetable */
+.timeline-booking.booking.done{
+  background:#1f9e5a!important;border-left-color:#147a43!important;color:#fff!important;
+}
+.timeline-booking.booking.test{
+  background:#7952a5!important;border-left-color:#5b347f!important;color:#fff!important;
+}
+.timeline-booking.booking.test-done{
+  background:#c47708!important;border-left-color:#965800!important;color:#fff!important;
+}
+.timeline-booking.booking.unpaid{
+  background:#c62828!important;border-left-color:#8f1717!important;color:#fff!important;
+}
+.timeline-booking.booking.cancelled{
+  background:#7b8794!important;border-left-color:#58636e!important;color:#fff!important;opacity:1;
+}
+.timeline-booking.booking.done .booking-time,
+.timeline-booking.booking.test .booking-time,
+.timeline-booking.booking.test-done .booking-time,
+.timeline-booking.booking.unpaid .booking-time,
+.timeline-booking.booking.cancelled .booking-time,
+.timeline-booking.booking.done .booking-name,
+.timeline-booking.booking.test .booking-name,
+.timeline-booking.booking.test-done .booking-name,
+.timeline-booking.booking.unpaid .booking-name,
+.timeline-booking.booking.cancelled .booking-name,
+.timeline-booking.booking.done .booking-meta,
+.timeline-booking.booking.test .booking-meta,
+.timeline-booking.booking.test-done .booking-meta,
+.timeline-booking.booking.unpaid .booking-meta,
+.timeline-booking.booking.cancelled .booking-meta,
+.timeline-booking.booking.done .booking-tap-hint,
+.timeline-booking.booking.test .booking-tap-hint,
+.timeline-booking.booking.test-done .booking-tap-hint,
+.timeline-booking.booking.unpaid .booking-tap-hint,
+.timeline-booking.booking.cancelled .booking-tap-hint{
+  color:#fff!important;
+}
+.timeline-booking.booking.done .pill,
+.timeline-booking.booking.test .pill,
+.timeline-booking.booking.test-done .pill,
+.timeline-booking.booking.unpaid .pill,
+.timeline-booking.booking.cancelled .pill{
+  background:rgba(255,255,255,.92)!important;color:#263238!important;
+}
 .booking.cancelled{background:#f1f2f4;border-left-color:#999;opacity:.85}
 .booking.cancelled .booking-name{text-decoration:line-through;text-decoration-color:#999}
 .booking.conflict{outline:2px dashed var(--red);outline-offset:1px}
