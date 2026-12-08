@@ -106,9 +106,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .time-axis-head{height:53px;border-bottom:1px solid var(--line)}
 .time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(109px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
-.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:145px;overflow:visible}
+.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:109px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding:8px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
 .day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y;border-left:1px solid #dce4eb;overflow:visible}
@@ -950,6 +950,8 @@ function render(){
 }
 
 function renderPlanner(){
+  // Set the shared hourly scale before creating either axis or day columns.
+  document.documentElement.style.setProperty('--planner-hour-height', `${plannerZoom}px`);
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   $('#weekLabel').textContent = weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   const days = [];
@@ -990,14 +992,14 @@ function renderPlanner(){
       const visibleStart = Math.max(6*60, startMins);
       const visibleEnd = Math.min(22*60, endMins);
       if (visibleEnd <= visibleStart) return '';
-      // Position every booking as a percentage of the same 16-hour timeline.
-      // This avoids pixel/hour drift and any noon/12-hour clock rollover effects.
-      const topPct = ((visibleStart - 6*60) / (16*60)) * 100;
-      const heightPct = ((visibleEnd - visibleStart) / (16*60)) * 100;
+      // Use exact pixel offsets from the shared hour scale. Percentage offsets
+      // can resolve against nested containing blocks differently on mobile.
+      const topPx = ((visibleStart - 6*60) / 60) * plannerZoom;
+      const heightPx = ((visibleEnd - visibleStart) / 60) * plannerZoom;
       const outside = startMins < 6*60 || endMins > 22*60;
       return renderBookingCard(b, conflictIds)
         .replace('class="booking ', 'class="booking timeline-booking ')
-        .replace('title="Tap for options"', `style="top:${topPct}%;height:${heightPct}%;" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
+        .replace('title="Tap for options"', `style="top:${topPx}px;height:${heightPx}px;" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
     }).join('');
     return `<div class="day ${key===iso(today)?'today':''}">
       <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
@@ -1005,9 +1007,8 @@ function renderPlanner(){
       ${items.length && !timelineBookings.trim() ? '<div class="timeline-empty">Bookings outside 06:00–22:00</div>' : (!items.length ? '<div class="timeline-empty">No bookings</div>' : '')}
     </div>`;
   }).join('');
-  document.documentElement.style.setProperty('--planner-hour-height', `${plannerZoom}px`);
   const axis = $('#timeAxisTrack');
-  if (axis) axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${(i/16)*100}%;transform:translateY(${i===0?'0':'-50%'})">${String(6+i).padStart(2,'0')}:00</div>`).join('');
+  if (axis) axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${i*plannerZoom}px;transform:translateY(${i===0?'0':'-50%'})">${String(6+i).padStart(2,'0')}:00</div>`).join('');
   const wrapper = $('#calendarWrapper');
   if (wrapper) wrapper.classList.toggle('collapsed', plannerCollapsed);
   const collapseBtn = $('#collapseCalendarBtn');
@@ -2063,8 +2064,8 @@ $('#thisWeek').addEventListener('click', () => {
 });
 $('#viewToggle').onclick = () => { dayView = !dayView; storage.set('bsn_day_view', dayView ? '1' : '0'); renderPlanner(); };
 $('#collapseCalendarBtn').onclick = () => { plannerCollapsed = !plannerCollapsed; renderPlanner(); };
-$('#zoomInBtn').onclick = () => { plannerZoom = Math.min(84, plannerZoom + 6); renderPlanner(); };
-$('#zoomOutBtn').onclick = () => { plannerZoom = Math.max(30, plannerZoom - 6); renderPlanner(); };
+$('#zoomInBtn').onclick = () => { plannerZoom = Math.min(84, plannerZoom + 4); renderPlanner(); };
+$('#zoomOutBtn').onclick = () => { plannerZoom = Math.max(12, plannerZoom - 4); renderPlanner(); };
 $('#zoomResetBtn').onclick = () => { plannerZoom = 48; renderPlanner(); };
 
 $('#addBookingBtn').onclick = newBooking;
