@@ -20,6 +20,7 @@
 
 <style>
 :root{
+  --planner-hour-height:48px;
   --primary:#155e91;--primary-dark:#0e4470;--primary-light:#e8f2fa;
   --secondary:#f39c12;--secondary-light:#fff4e0;
   --accent:#25D366;
@@ -103,14 +104,14 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .calendar-wrapper{touch-action:pan-x pan-y;position:relative;display:flex;align-items:flex-start;width:100%;min-width:0;gap:0}
 .calendar-time-axis{flex:0 0 42px;width:42px;position:relative;z-index:5;background:#fff}
 .time-axis-head{height:53px;border-bottom:1px solid var(--line)}
-.time-axis-track{height:608px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px)}
+.time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--planner-hour-height) - 1px),#dce4eb calc(var(--planner-hour-height) - 1px),#dce4eb var(--planner-hour-height))}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
 .day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:145px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding:8px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
-.day-timeline{height:608px;position:relative;margin-top:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#dce4eb 37px,#dce4eb 38px);border-left:1px solid #dce4eb;overflow:visible}
+.day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--planner-hour-height) - 1px),#dce4eb calc(var(--planner-hour-height) - 1px),#dce4eb var(--planner-hour-height));border-left:1px solid #dce4eb;overflow:visible}
 .timeline-bookings{position:absolute;left:0;right:0;top:0;bottom:0}
 .timeline-booking{position:absolute;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2}
 .timeline-booking .booking-time{font-size:10px;line-height:1.1}
@@ -978,8 +979,11 @@ function renderPlanner(){
       const visibleStart = Math.max(6*60, startMins);
       const visibleEnd = Math.min(22*60, endMins);
       if (visibleEnd <= visibleStart) return '';
-      const top = ((visibleStart - 6*60) / 60) * 38;
-      const height = Math.max(20, ((visibleEnd - visibleStart) / 60) * 38 - 2);
+      // Use the exact CSS hour height for booking positions, so the cards and grid
+      // cannot drift apart at midday or on different screen sizes.
+      const hourHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--planner-hour-height")) || 48;
+      const top = ((visibleStart - 6*60) / 60) * hourHeight;
+      const height = Math.max(20, ((visibleEnd - visibleStart) / 60) * hourHeight - 2);
       const outside = startMins < 6*60 || endMins > 22*60;
       return renderBookingCard(b, conflictIds)
         .replace('class="booking ', 'class="booking timeline-booking ')
@@ -992,7 +996,10 @@ function renderPlanner(){
     </div>`;
   }).join('');
   const axis = $('#timeAxisTrack');
-  if (axis) axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${i*38}px">${String(6+i).padStart(2,'0')}:00</div>`).join('');
+  if (axis) {
+    const hourHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--planner-hour-height")) || 48;
+    axis.innerHTML = Array.from({length:17},(_,i)=>`<div class="time-axis-label" style="top:${i*hourHeight}px;transform:translateY(${i===0?'0':'-50%'})">${String(6+i).padStart(2,'0')}:00</div>`).join('');
+  }
 }
 
 function renderBookingCard(b, conflictIds){
