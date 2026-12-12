@@ -98,7 +98,7 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 .lesson-expanded p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .lesson-expanded-actions{display:flex;gap:7px;flex-wrap:wrap}
 .lesson-expanded-actions button{padding:8px 12px;font-size:13px}
-.app-menu-wrap{display:block}@media(max-width:640px){.header-note{display:none}.lesson-expanded{padding-left:0}.lesson-duration{flex-basis:60px}}
+.app-menu-wrap{display:none}@media(max-width:640px){.header-note{display:none}.lesson-expanded{padding-left:0}.lesson-duration{flex-basis:60px}}
 @media (max-width: 640px) {
   .bottom-actions { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; }
   .bottom-actions .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -136,9 +136,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .time-axis-head{height:53px;border-bottom:1px solid var(--line)}
 .time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:linear-gradient(to bottom,transparent calc(100% - 1px),#cbd6e0 calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(62px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(60px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
-.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:62px;overflow:visible}
+.day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:60px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:12px;border-bottom:1px solid var(--line);padding:7px 4px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
 .day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#cbd6e0 calc(100% - 1px)),linear-gradient(to bottom,transparent calc(100% - 1px),#e4eaf0 calc(100% - 1px));background-size:100% var(--planner-hour-height),100% calc(var(--planner-hour-height) / 2);background-position:0 0,0 calc(var(--planner-hour-height) / 2);background-repeat:repeat-y;border-left:1px solid #dce4eb;overflow:visible}
@@ -417,7 +417,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .progress-group-title{margin:16px 0 8px;color:var(--primary-dark);font-size:14px;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:5px}
 .progress-item{border:1px solid var(--line);border-radius:9px;padding:10px;margin:7px 0;background:#fbfdff}
 .progress-item label{display:block;font-weight:700;margin-bottom:6px}.progress-item select,.progress-item textarea{width:100%;margin-top:4px}
-@media(max-width:640px){.wrap{padding:10px}.top-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top-tab{padding:10px 6px}.dialog{max-height:92vh;overflow-y:auto}.calendar{grid-template-columns:repeat(7,minmax(100px,1fr))}.login-card{padding:22px}}
+@media(max-width:640px){.wrap{padding:10px}.top-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top-tab{padding:10px 6px}.dialog{max-height:92vh;overflow-y:auto}.calendar{grid-template-columns:repeat(7,minmax(60px,1fr))}.login-card{padding:22px}}
 </style>
 </head>
 <body>
@@ -2390,6 +2390,7 @@ const bottomArea = $('#bottomArea');
 
 function showLogin(message=''){
   main.style.display = 'none';
+  $('#appMenuWrap').style.display = 'none';
   loginPanel.style.display = 'block';
   $('#signOutBtn').style.display = 'none';
   bottomArea.classList.add('hidden');
@@ -2398,6 +2399,7 @@ function showLogin(message=''){
 }
 function showApp(){
   loginPanel.style.display = 'none';
+  $('#appMenuWrap').style.display = 'block';
   main.style.display = 'block';
   $('#signOutBtn').style.display = 'inline-block';
   bottomArea.classList.remove('hidden');
