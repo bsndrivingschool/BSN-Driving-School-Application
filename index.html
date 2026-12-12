@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang='en'>
 <head>
@@ -379,6 +378,15 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
 .test-fault-pill { padding:4px 10px; border-radius:20px; background:#f1f5f9; font-size:11px; font-weight:700; color:var(--muted); }
 .test-fault-pill.serious, .test-fault-pill.dangerous { background:var(--red-bg); color:var(--red); }
 .test-expand-icon { color:#cbd5e1; font-size:20px; align-self:center; flex-shrink:0; }
+
+.login-wrap{min-height:calc(100vh - 90px);display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(145deg,#eef5fb,#f8fafc)}
+.login-card{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 40px #18364b16}
+.login-card h1{font-size:24px;margin-bottom:8px}.login-card p{color:var(--muted);margin:0 0 20px}.login-status{margin-top:12px;color:var(--red);font-size:13px;overflow-wrap:anywhere}.forgot-link{margin-top:12px;text-align:center}.forgot-link a{color:var(--primary);cursor:pointer;text-decoration:underline}
+.day-timeline{cursor:crosshair}.day-timeline:active{background-color:#eaf4fb}
+.progress-group-title{margin:16px 0 8px;color:var(--primary-dark);font-size:14px;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:5px}
+.progress-item{border:1px solid var(--line);border-radius:9px;padding:10px;margin:7px 0;background:#fbfdff}
+.progress-item label{display:block;font-weight:700;margin-bottom:6px}.progress-item select,.progress-item textarea{width:100%;margin-top:4px}
+@media(max-width:640px){.wrap{padding:10px}.top-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top-tab{padding:10px 6px}.dialog{max-height:92vh;overflow-y:auto}.calendar{grid-template-columns:repeat(7,minmax(100px,1fr))}.login-card{padding:22px}}
 </style>
 </head>
 <body>
@@ -386,7 +394,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <div class='brand'>🚗 BSN <span>Driving School</span></div>
   <div class='header-actions'>
     <div class='header-note' id='cloudStatus'>Secure instructor workspace</div>
-    <button id='signOutBtn' class='secondary' style='display:none'>Sign out</button>
+    <button id='installAppBtn' class='secondary' style='display:none'>Install app</button><button id='signOutBtn' class='secondary' style='display:none'>Sign out</button>
   </div>
 </header>
 
@@ -417,6 +425,9 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     <button class='top-tab' data-tab='overview'>📊 Overview</button>
     <button class='top-tab' data-tab='tests'>🎯 Tests</button>
     <button class='top-tab' data-tab='learners'>👥 Learners</button>
+    <button class='top-tab' data-tab='finance'>💷 Finance</button>
+    <button class='top-tab' data-tab='briefing'>☀️ Daily briefing</button>
+    <button class='top-tab' data-tab='terms'>📄 Terms</button>
   </div>
 
   <!-- ================= PLANNER VIEW ================= -->
@@ -629,6 +640,19 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
     </div>
   </div>
 
+
+  <section id='financeView' class='panel hidden'>
+    <h2>Financial summary</h2><p class='helper'>A simple record of money received, credits sold and unpaid lesson time. No expenses or profit calculations.</p>
+    <div class='grid2' style='margin-top:14px'>
+      <div class='metric-card'><div class='metric-title'>Money received</div><div class='metric-value' id='financeReceived'>£0.00</div></div>
+      <div class='metric-card'><div class='metric-title'>Credits sold</div><div class='metric-value' id='financeCredits'>0h</div></div>
+      <div class='metric-card'><div class='metric-title'>Outstanding unpaid lesson hours</div><div class='metric-value' id='financeOutstanding'>0h</div><div class='metric-sub' id='financeOutstandingCount'>0 lessons</div></div>
+      <div class='metric-card'><div class='metric-title'>Learners with negative credit</div><div class='metric-value' id='financeOwingLearners'>0</div></div>
+    </div><div id='financeTransactions' style='margin-top:14px'></div>
+  </section>
+  <section id='briefingView' class='panel hidden'><h2>Daily instructor briefing</h2><div class='field'><label for='briefingDate'>Date</label><input type='date' id='briefingDate'></div><div id='briefingContent'></div></section>
+  <section id='termsView' class='panel hidden'><h2>Driving school Terms &amp; Conditions</h2><p class='helper'>This section is intentionally blank. Paste your existing Terms &amp; Conditions here when you are ready. This instructor-only version stores the text with your app records; a learner acceptance feature can be added when the learner app is built.</p><textarea id='termsText' rows='16' placeholder='Paste your Terms & Conditions here when ready…' style='width:100%;margin-top:10px'></textarea><div class='form-actions'><button type='button' id='saveTermsBtn'>Save Terms &amp; Conditions</button></div><div id='termsStatus' class='helper' role='status'></div></section>
+
   <footer>BSN Driving School · Instructor app</footer>
 </main>
 
@@ -694,6 +718,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
       <textarea id='noshowReason' rows='2' placeholder='e.g. Waited 15 min, no answer.'></textarea>
     </div>
     <div class='field'><label for='pickupLocation'>Pick-up location (optional)</label><input id='pickupLocation' type='text'></div>
+    <div class='grid2' id='recurrenceFields'><div class='field'><label for='repeatWeekly'>Repeat weekly</label><select id='repeatWeekly'><option value='1'>No repeat</option><option value='2'>2 weeks total</option><option value='3'>3 weeks total</option><option value='4'>4 weeks total</option><option value='5'>5 weeks total</option><option value='6'>6 weeks total</option><option value='8'>8 weeks total</option><option value='10'>10 weeks total</option><option value='12'>12 weeks total</option></select><div class='helper'>Creates separate editable bookings.</div></div><div class='field'><label for='travelBuffer'>Travel buffer before (minutes)</label><select id='travelBuffer'><option>0</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option></select></div></div>
     <div class='field'><label for='bookingNotes'>Notes (optional)</label><textarea id='bookingNotes' rows='2'></textarea></div>
     <div class='form-actions'><button type='button' class='secondary' data-close='bookingModal'>Cancel</button><button type='button' id='saveBookingBtn'>Save booking</button></div>
   </form>
@@ -758,7 +783,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <div id='learnerBalanceBreakdown' style='background:#f0f7fd;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;font-size:13px'></div>
   <div class='progress-overview'>
     <div class='calendar-head' style='margin:0'>
-      <div><h2 style='margin:0'>DVSA skills progress</h2><div class='helper'>Track development towards independent, test-standard driving.</div></div>
+      <div><h2 style='margin:0'>DVSA skills progress</h2><div class='helper'>Track the 27 official Ready to Pass skills using the five DVSA progress levels.</div></div>
       <button type='button' id='editProgressBtn'>Update progress</button>
     </div>
     <div id='learnerProgressSummary'></div>
@@ -767,6 +792,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <h2 style='margin-top:22px'>Cancellations &amp; no-shows</h2><div id='learnerCancellations'></div>
   <h2 style='margin-top:22px'>Lesson history</h2><div id='learnerLessonHistory'></div>
   <h2 style='margin-top:22px'>Credit and payment history</h2><div id='learnerPaymentHistory'></div>
+  <h2 style='margin-top:22px'>Communication history</h2><div id='learnerCommsHistory'></div><div class='field'><label for='communicationNote'>Log a call, message or conversation</label><textarea id='communicationNote' rows='2' placeholder='Brief note about the communication'></textarea></div><div class='form-actions'><button type='button' class='secondary' id='logCommunicationBtn'>Save communication note</button><button type='button' class='green' id='whatsappLearnerBtn'>Open WhatsApp</button></div>
   <div class='form-actions'>
     <button type='button' class='secondary' id='exportLearnerBtn'>↓ Export this learner</button>
     <button type='button' class='secondary' data-close='learnerHistoryModal'>Close</button>
@@ -845,13 +871,18 @@ let activeCreditLearnerId = null;
 let activeHistoryLearnerId = null;
 let activeBookingDetailId = null;
 
-const dvsaSkills = [
-  'Eyesight checks and vehicle safety','Moving off and stopping','Road positioning and lane discipline',
-  'Junctions','Roundabouts','Pedestrian crossings','Mirrors and observations','Reversing manoeuvres',
-  'Independent driving and sat nav','Dual carriageways and higher-speed roads','Meeting, passing and clearance',
-  'Use of signals and anticipation','Emergency stop and controlled stop'
+const dvsaSkillGroups = [
+  {name:'Basics',skills:['Legal responsibilities','Safety checks','Cockpit checks','Security']},
+  {name:'Control and positioning',skills:['Controls and instruments','Moving away and stopping','Safe positioning']},
+  {name:'Observation, signalling and planning',skills:['Mirrors – vision and use','Signals','Anticipation and planning','Use of speed','Other traffic','Fuel-efficient driving']},
+  {name:'Junctions, roundabouts and crossings',skills:['Junctions','Roundabouts','Pedestrian crossings']},
+  {name:'Manoeuvres',skills:['Reversing','Turning the car around','Parking','Emergency stop']},
+  {name:'Road types',skills:['Country roads','Dual carriageways','Motorways']},
+  {name:'Driving conditions',skills:['Driving in the dark','Weather conditions','Passengers and loads']},
+  {name:'Following routes',skills:['Independent driving and using a sat nav']}
 ];
-const progressLevels = ['Not assessed','Needs practice','Developing','Consistent','Test standard'];
+const dvsaSkills = dvsaSkillGroups.flatMap(g=>g.skills);
+const progressLevels = ['Not assessed','Introduced','Helped','Prompted','Independent','Reflection'];
 
 function mondayOf(d){ let x = new Date(d); x.setDate(x.getDate() - ((x.getDay()+6)%7)); x.setHours(0,0,0,0); return x; }
 function iso(d){ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); }
@@ -976,6 +1007,7 @@ function syncBookingCreditFlag(b){
 function syncAllBookingFlags(){ /* centralized chronological recalculation */ }
 
 function save(){
+  if($('#termsText'))storage.set('bsn_school_terms',$('#termsText').value||'');
   syncAllBookingFlags();
   recomputeAllCredits();
   storage.set('bsn_demo_learners', JSON.stringify(learners));
@@ -987,12 +1019,15 @@ function save(){
 window.bsnGetLocalData = () => ({
   learners: readList('bsn_demo_learners'),
   bookings: readList('bsn_demo_bookings'),
-  testResults: readList('bsn_demo_testresults')
+  testResults: readList('bsn_demo_testresults'),
+  schoolTerms: storage.get('bsn_school_terms') || ''
 });
 window.bsnLoadData = data => {
   learners = Array.isArray(data.learners) ? data.learners : [];
   bookings = Array.isArray(data.bookings) ? data.bookings : [];
   testResults = Array.isArray(data.testResults) ? data.testResults : [];
+  if($('#termsText') && document.activeElement!==$('#termsText'))$('#termsText').value=data.schoolTerms||'';
+  storage.set('bsn_school_terms',data.schoolTerms||'');
   syncAllBookingFlags();
   recomputeAllCredits();
   storage.set('bsn_demo_learners', JSON.stringify(learners));
@@ -1008,6 +1043,7 @@ function render(){
   renderSchoolMetrics();
   renderLearnersTable();
   renderTestTracker();
+  if($('#financeView'))renderFinance();if($('#briefingView'))renderBriefing();
   $('#learnerSelect').innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
   const testSelect = $('#testLearnerSelect');
   if (testSelect) testSelect.innerHTML = '<option value="">Choose a learner</option>' + learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
@@ -1065,7 +1101,7 @@ function renderPlanner(){
         .replace('class="booking ', 'class="booking timeline-booking ')
         .replace('title="Tap for options"', `style="top:${topPx}px;height:${heightPx}px;" title="${outside ? 'Partly outside 06:00–22:00 · ' : ''}Tap for options"`);
     }).join('');
-    return `<div class="day ${key===iso(today)?'today':''}">
+    return `<div class="day ${key===iso(today)?'today':''}" data-date="${key}">
       <div class="dayhead">${d.toLocaleDateString('en-GB',{weekday:'long'})}<span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
       <div class="day-timeline"><div class="timeline-bookings">${timelineBookings}</div></div>
       ${items.length && !timelineBookings.trim() ? '<div class="timeline-empty">Bookings outside 06:00–22:00</div>' : (!items.length ? '<div class="timeline-empty">No bookings</div>' : '')}
@@ -1609,6 +1645,7 @@ function openLearnerHistory(id){
     </div>`;
 
   renderLearnerProgress(l);
+  renderCommunicationHistory(l);
   renderLearnerTests(learnerTests);
   renderLearnerCancellations(l, history);
   $('#learnerLessonHistory').innerHTML = history.length ? `<div class="lesson-history-list">${history.map(b => `
@@ -1621,6 +1658,28 @@ function openLearnerHistory(id){
     </button>`).join('')}</div>` : '<div class="empty">No lessons recorded yet.</div>';
   renderTransactions(l);
   show('learnerHistoryModal');
+}
+
+function renderCommunicationHistory(l){
+  const items = Array.isArray(l.communications) ? l.communications.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')) : [];
+  $('#learnerCommsHistory').innerHTML = items.length ? `<div style="display:grid;gap:7px">${items.map(x=>`<div class="panel" style="padding:10px;margin:0"><b>${esc(x.date||'')}</b><div>${esc(x.note||'')}</div></div>`).join('')}</div>` : '<div class="empty">No communication notes recorded.</div>';
+  $('#communicationNote').value='';
+}
+function saveCommunicationNote(){
+  const l=learner(activeHistoryLearnerId); if(!l)return;
+  const note=$('#communicationNote').value.trim(); if(!note){alert('Enter a short communication note first.');return;}
+  if(!Array.isArray(l.communications))l.communications=[];
+  l.communications.push({id:makeId(),date:iso(new Date()),createdAt:new Date().toISOString(),note});
+  save();renderCommunicationHistory(l);
+}
+function openLearnerWhatsApp(){
+  const l=learner(activeHistoryLearnerId);if(!l)return;
+  const phone=String(l.phone||'').replace(/[^0-9+]/g,'').replace(/^0/,'44').replace(/^\+/,'');
+  if(!phone){alert('This learner does not have a phone number saved.');return;}
+  const next=bookings.filter(b=>b.learnerId===l.id&&b.status==='booked'&&b.date>=iso(new Date())).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];
+  const when=next?new Date(next.date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' at '+next.start:'';
+  const message=next?`Hi ${l.name}, just a reminder about your driving lesson on ${when}. Please let me know if you have any questions. Thanks, BSN Driving School.`:`Hi ${l.name}, just checking in from BSN Driving School. Please let me know if you would like to arrange your next driving lesson.`;
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener');
 }
 
 function renderLearnerTests(list){
@@ -1716,11 +1775,11 @@ function openLessonDetails(id){
 function renderLearnerProgress(l){
   const progress = l.progress || {};
   const assessed = dvsaSkills.filter(s => progress[s] && progress[s].level && progress[s].level !== 'Not assessed');
-  const ready = dvsaSkills.filter(s => progress[s]?.level === 'Test standard').length;
-  const needs = dvsaSkills.filter(s => progress[s]?.level === 'Needs practice').length;
+  const ready = dvsaSkills.filter(s => progress[s]?.level === 'Reflection').length;
+  const needs = dvsaSkills.filter(s => ['Introduced','Helped','Prompted'].includes(progress[s]?.level)).length;
   $('#learnerProgressSummary').innerHTML =
-    `<div style="margin-top:9px"><b>${assessed.length} of ${dvsaSkills.length}</b> assessed · <b>${ready}</b> test standard${needs?` · <b style="color:#b42318">${needs}</b> need practice`:''}</div>` +
-    (assessed.length ? dvsaSkills.filter(s=>progress[s]?.level && progress[s].level!=='Not assessed').map(s=>`<span class="progress-tag ${progress[s].level==='Test standard'?'good':progress[s].level==='Needs practice'?'work':''}">${esc(s)}: ${esc(progress[s].level)}</span>`).join('') : '<div class="helper">No skills assessed yet.</div>');
+    `<div style="margin-top:9px"><b>${assessed.length} of ${dvsaSkills.length}</b> assessed · <b>${ready}</b> at Reflection level${needs?` · <b style="color:#b42318">${needs}</b> developing`:''}</div>` +
+    (assessed.length ? dvsaSkills.filter(s=>progress[s]?.level && progress[s].level!=='Not assessed').map(s=>`<span class="progress-tag ${progress[s].level==='Reflection'?'good':['Introduced','Helped','Prompted'].includes(progress[s].level)?'work':''}">${esc(s)}: ${esc(progress[s].level)}</span>`).join('') : '<div class="helper">No skills assessed yet.</div>');
 }
 
 function show(id){ $('#'+id).classList.remove('hidden'); }
@@ -1738,6 +1797,7 @@ $('#bookingStatus').addEventListener('change', syncBookingStatusFields);
 function newBooking(){
   if (!learners.filter(l=>l.status!=='inactive'&&l.status!=='passed').length){ alert('Please add an active learner first.'); return; }
   $('#bookingForm').reset();
+  if($('#repeatWeekly'))$('#repeatWeekly').value='1';if($('#travelBuffer'))$('#travelBuffer').value='15';
   $('#bookingId').value = '';
   $('#bookingTitle').textContent = 'Add booking';
   $('#bookingDate').value = iso(today);
@@ -1850,16 +1910,18 @@ function saveCreditEntry(){
 
 function openProgressEditor(){
   const l = learner(activeProgressLearnerId); if (!l) return;
-  $('#progressTitle').textContent = 'DVSA skills progress · ' + l.name;
+  $('#progressTitle').textContent = 'DVSA 27 skills progress · ' + l.name;
   const progress = l.progress || {};
-  $('#progressFields').innerHTML = dvsaSkills.map((skill,i)=>{
-    const item = progress[skill] || {};
-    return `<div class="progress-item">
-      <label for="progressLevel${i}">${esc(skill)}</label>
-      <select id="progressLevel${i}">${progressLevels.map(level=>`<option value="${esc(level)}" ${((item.level||'Not assessed')===level)?'selected':''}>${esc(level)}</option>`).join('')}</select>
-      <textarea id="progressNote${i}" rows="2" placeholder="Note">${esc(item.note||'')}</textarea>
-    </div>`;
-  }).join('');
+  // Preserve old 13-category progress separately; it is not silently mapped to individual DVSA skills.
+  if (!l.dvsa27MigrationChecked && Object.keys(progress).some(k=>!dvsaSkills.includes(k))){
+    l.legacyProgress = l.legacyProgress || {...progress};
+    l.progress = {};
+    l.dvsa27MigrationChecked = true;
+  }
+  $('#progressFields').innerHTML = dvsaSkillGroups.map((group,gi)=>`<div class="progress-group-title">${esc(group.name)}</div>`+group.skills.map(skill=>{
+    const i = dvsaSkills.indexOf(skill), item = (l.progress||{})[skill] || {};
+    return `<div class="progress-item"><label for="progressLevel${i}">${i+1}. ${esc(skill)}</label><select id="progressLevel${i}">${progressLevels.map(level=>`<option value="${esc(level)}" ${((item.level||'Not assessed')===level)?'selected':''}>${esc(level)}</option>`).join('')}</select><textarea id="progressNote${i}" rows="2" placeholder="Instructor notes">${esc(item.note||'')}</textarea></div>`;
+  }).join('')).join('');
   show('progressModal');
 }
 function saveLearnerProgress(){
@@ -1899,6 +1961,7 @@ function saveBooking(){
     testTime: $('#bookingType').value === 'test' ? $('#testTime').value : '',
     notes: $('#bookingNotes').value,
     pickupLocation: $('#pickupLocation').value.trim(),
+    travelBuffer: Number($('#travelBuffer')?.value||15),
     status,
     cancelReason
   };
@@ -1918,6 +1981,7 @@ function saveBooking(){
       if (!confirm('This booking overlaps with:\n\n' + names + '\n\nSave anyway?')) return;
     }
   }
+  const repeatCount = old ? 1 : Math.max(1, Number($('#repeatWeekly')?.value||1));
   if (old){
     const wasCompleted = old.status === 'completed';
     if (old.learnerId !== b.learnerId) delete old.creditApplied;
@@ -1925,8 +1989,11 @@ function saveBooking(){
     if (b.status === 'completed' && !wasCompleted) completeBookingWithCredit(old);
     if (b.status !== 'completed'){ delete old.paymentStatus; delete old.unpaidHours; delete old.creditAtCompletion; }
   } else {
-    bookings.push(b);
-    if (b.status === 'completed') completeBookingWithCredit(b);
+    for(let i=0;i<repeatCount;i++){
+      const copy={...b,id:i===0?b.id:makeId()};
+      const d=new Date(b.date+'T00:00:00');d.setDate(d.getDate()+i*7);copy.date=iso(d);
+      bookings.push(copy);if(copy.status==='completed')completeBookingWithCredit(copy);
+    }
   }
   save();
   hide('bookingModal');
@@ -1986,9 +2053,28 @@ function saveLearner(){
   hide('learnerModal');
 }
 
+function renderFinance(){
+  const tx=learners.flatMap(l=>(l.transactions||[]).map(t=>({...t,learnerName:l.name}))).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  const received=tx.reduce((a,t)=>a+Number(t.amount||0),0);
+  const credits=tx.reduce((a,t)=>a+Number(t.hours||0),0);
+  const unpaid=bookings.filter(b=>b.status==='completed'&&b.paymentStatus==='unpaid');
+  const unpaidHours=unpaid.reduce((a,b)=>a+Number(b.unpaidHours||b.duration||0),0);
+  $('#financeReceived').textContent='£'+received.toFixed(2);$('#financeCredits').textContent=credits.toFixed(1).replace(/\.0$/,'')+'h';
+  $('#financeOutstanding').textContent=unpaidHours.toFixed(1).replace(/\.0$/,'')+'h';$('#financeOutstandingCount').textContent=unpaid.length+' unpaid lesson(s)';
+  $('#financeOwingLearners').textContent=learners.filter(l=>Number(l.credits||0)<0).length;
+  $('#financeTransactions').innerHTML=tx.length?`<h3>Recent payments and credit sales</h3><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Learner</th><th>Credits</th><th>Money received</th><th>Note</th></tr></thead><tbody>${tx.slice(0,50).map(t=>`<tr><td>${esc(t.date||'')}</td><td>${esc(t.learnerName)}</td><td>${Number(t.hours||0)}h</td><td>£${Number(t.amount||0).toFixed(2)}</td><td>${esc(t.note||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No payments or credit sales recorded yet.</div>';
+}
+function renderBriefing(){
+  const date=$('#briefingDate').value||iso(new Date());$('#briefingDate').value=date;
+  const list=bookings.filter(b=>b.date===date&&!isCancelled(b)).sort((a,b)=>a.start.localeCompare(b.start));
+  if(!list.length){$('#briefingContent').innerHTML='<div class="empty">No bookings for this date.</div>';return;}
+  $('#briefingContent').innerHTML=`<div class="metric-card"><b>${list.length} booking(s)</b> · ${list.reduce((a,b)=>a+Number(b.duration||0),0).toFixed(1)} booked hours</div>`+list.map(b=>{const l=learner(b.learnerId);const addr=[b.pickupLocation,l?.address,l?.postcode].filter(Boolean).join(', ');const url=addr?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr)+'&travelmode=driving':'';return `<div class="panel" style="margin:8px 0;padding:12px"><b>${esc(b.start)} · ${esc(l?.name||'Learner')}</b><div>${Number(b.duration||0)}h · ${b.type==='test'?'Driving test':'Lesson'}${b.testTime?' · DVSA '+esc(b.testTime):''}</div><div>${esc(addr||'No pick-up address saved')}</div>${url?`<a href="${url}" target="_blank" rel="noopener">Open route in Google Maps</a>`:''}<div class="helper">Travel buffer: ${Number(b.travelBuffer??15)} minutes</div>${b.notes?`<div>${esc(b.notes)}</div>`:''}</div>`}).join('');
+}
+function saveTerms(){storage.set('bsn_school_terms',$('#termsText').value||'');window.dispatchEvent(new Event('bsn:save'));$('#termsStatus').textContent='Terms & Conditions saved to this device and queued for cloud sync.';}
+
 function setTab(name){
   document.querySelectorAll('.top-tab').forEach(x=>x.classList.toggle('active', x.dataset.tab === name));
-  ['planner','overview','tests','learners'].forEach(t => {
+  ['planner','overview','tests','learners','finance','briefing','terms'].forEach(t => {
     const el = $('#' + t + 'View');
     if (el) el.classList.toggle('hidden', t !== name);
   });
@@ -2031,7 +2117,7 @@ document.querySelectorAll('#learnerFilter .chip').forEach(chip => {
 });
 
 function exportBackup(){
-  const payload = { app: 'BSN Driving School', exportedAt: new Date().toISOString(), learners, bookings, testResults };
+  const payload = { app: 'BSN Driving School', exportedAt: new Date().toISOString(), learners, bookings, testResults, schoolTerms: storage.get('bsn_school_terms') || '' };
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -2055,6 +2141,7 @@ function handleImportFile(file){
       learners = data.learners;
       bookings = data.bookings;
       testResults = Array.isArray(data.testResults) ? data.testResults : [];
+  if($('#termsText') && document.activeElement!==$('#termsText'))$('#termsText').value=data.schoolTerms||'';
       save();
       alert('Backup imported.');
     } catch(err){
@@ -2133,6 +2220,7 @@ $('#zoomOutBtn').onclick = () => { plannerZoom = Math.max(12, plannerZoom - 4); 
 $('#zoomResetBtn').onclick = () => { plannerZoom = 48; renderPlanner(); };
 
 $('#addBookingBtn').onclick = newBooking;
+$('#calendar').addEventListener('click', e=>{const timeline=e.target.closest('.day-timeline');if(!timeline||e.target.closest('.booking'))return;const day=timeline.closest('.day');if(!day)return;const rect=timeline.getBoundingClientRect();const mins=Math.max(360,Math.min(21*60,360+Math.floor((e.clientY-rect.top)/(plannerZoom/60*15))*15));const hh=String(Math.floor(mins/60)).padStart(2,'0'),mm=String(mins%60).padStart(2,'0');newBooking();$('#bookingDate').value=day.dataset.date;$('#startTime').value=hh+':'+mm;});
 $('#addLearnerBtn').onclick = addLearner;
 $('#addLearnerBtn2').onclick = addLearner;
 $('#addTestBtn').onclick = newTestResult;
@@ -2150,6 +2238,8 @@ $('#editLessonReflectionBtn').addEventListener('click', () => {
 });
 $('#exportLearnerBtn').addEventListener('click', exportLearnerData);
 $('#addToCalendarBtn').addEventListener('click', exportICSForBooking);
+$('#logCommunicationBtn').addEventListener('click',saveCommunicationNote);$('#whatsappLearnerBtn').addEventListener('click',openLearnerWhatsApp);
+$('#briefingDate').value=iso(new Date());$('#briefingDate').addEventListener('change',renderBriefing);$('#saveTermsBtn').addEventListener('click',saveTerms);
 
 $('#bookingForm').addEventListener('submit', e => { e.preventDefault(); saveBooking(); });
 $('#learnerForm').addEventListener('submit', e => { e.preventDefault(); saveLearner(); });
@@ -2280,6 +2370,7 @@ window.addEventListener('bsn:save', () => {
     learners: data.learners,
     bookings: data.bookings,
     testResults: data.testResults || [],
+    schoolTerms: data.schoolTerms || '',
     updatedAt: serverTimestamp()
   })).then(() => {
     if (currentUser) cloudStatus.textContent = 'Connected · all changes saved';
@@ -2337,13 +2428,13 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+let deferredInstallPrompt=null;
+const installButton=document.getElementById('installAppBtn');
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
+  e.preventDefault();deferredInstallPrompt=e;if(installButton)installButton.style.display='inline-block';
 });
-
-window.addEventListener('appinstalled', () => {
-  console.log('BSN PWA: App installed');
-});
+if(installButton)installButton.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('If the install option is not available, use your browser menu and choose Install app or Add to Home screen.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installButton.style.display='none';});
+window.addEventListener('appinstalled',()=>{if(installButton)installButton.style.display='none';deferredInstallPrompt=null;console.log('BSN PWA: App installed');});
 </script>
 
 </body>
