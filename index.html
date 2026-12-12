@@ -68,6 +68,37 @@ header{background:linear-gradient(135deg,#155e91 0%,#0e4470 50%,#0a3557 100%);co
 .bottom-actions .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .bottom-actions button { padding: 8px 12px; font-size: 13px; }
 
+
+/* Compact app navigation menu */
+.app-menu-wrap{position:relative;display:none}
+.app-menu-toggle{width:42px;height:42px;padding:0;font-size:26px;line-height:1;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px}
+.app-menu{position:absolute;right:0;top:50px;z-index:60;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #102b4530;padding:7px;display:grid;gap:3px}
+.app-menu.hidden{display:none}
+.app-menu button{width:100%;text-align:left;background:transparent;color:var(--dark);padding:11px 12px;border-radius:8px;font-weight:650}
+.app-menu button:hover,.app-menu button.active{background:var(--primary-light);color:var(--primary-dark);box-shadow:none}
+.top-tabs{display:none!important}
+.lesson-history-switch{display:flex;gap:4px;background:#eef2f7;border-radius:28px;padding:4px;margin:12px 0 16px}
+.lesson-history-switch button{flex:1;border-radius:24px;background:transparent;color:var(--primary-dark);padding:10px 8px;font-weight:650}
+.lesson-history-switch button.active{background:var(--primary-dark);color:#fff;box-shadow:0 2px 6px #0e447033}
+.lesson-history-list{display:grid;gap:0}
+.lesson-history-item{border-bottom:1px solid var(--line);padding:10px 0}
+.lesson-history-item:last-child{border-bottom:0}
+.lesson-history-item summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:58px}
+.lesson-history-item summary::-webkit-details-marker{display:none}
+.lesson-duration{flex:0 0 64px;text-align:center;background:#eef2f7;color:var(--primary-dark);border-radius:8px;overflow:hidden;font-size:18px;font-weight:700;padding:7px 3px 0}
+.lesson-duration small{display:block;background:var(--primary-dark);color:#fff;font-size:11px;font-weight:500;margin:6px -3px 0;padding:3px}
+.lesson-history-info{min-width:0;flex:1}
+.lesson-history-date{font-size:15px;color:var(--dark)}
+.lesson-history-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.lesson-tag{font-size:11px;padding:4px 10px;border-radius:18px;background:#eef2f7;color:var(--dark);font-weight:650}
+.lesson-tag.delivered{background:#dff3e5;color:#287c43}.lesson-tag.paid{background:#dff3e5;color:#287c43}.lesson-tag.unpaid{background:#fde8e8;color:#b42318}.lesson-tag.cancelled{background:#fff0d9;color:#945b00}.lesson-tag.booked{background:#e5efff;color:#245b9b}
+.lesson-chevron{font-size:23px;color:#8a949e;padding:0 6px}
+.lesson-expanded{padding:12px 0 8px 76px;display:grid;gap:12px;color:#444}
+.lesson-expanded h4{margin:0 0 4px;font-size:13px;color:#505b66}
+.lesson-expanded p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson-expanded-actions{display:flex;gap:7px;flex-wrap:wrap}
+.lesson-expanded-actions button{padding:8px 12px;font-size:13px}
+.app-menu-wrap{display:block}@media(max-width:640px){.header-note{display:none}.lesson-expanded{padding-left:0}.lesson-duration{flex-basis:60px}}
 @media (max-width: 640px) {
   .bottom-actions { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; }
   .bottom-actions .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -103,14 +134,14 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .calendar-wrapper{touch-action:pan-x pan-y;position:relative;display:flex;align-items:flex-start;width:100%;min-width:0;gap:0}
 .calendar-time-axis{flex:0 0 42px;width:42px;position:relative;z-index:5;background:#fff}
 .time-axis-head{height:53px;border-bottom:1px solid var(--line)}
-.time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y}
+.time-axis-track{height:calc(var(--planner-hour-height) * 16);position:relative;background:linear-gradient(to bottom,transparent calc(100% - 1px),#cbd6e0 calc(100% - 1px)),linear-gradient(to bottom,transparent calc(100% - 1px),#e8edf2 calc(100% - 1px));background-size:100% var(--planner-hour-height),100% calc(var(--planner-hour-height) / 2);background-repeat:repeat-y}
 .time-axis-label{position:absolute;left:0;right:2px;top:-8px;text-align:left;font-size:10px;color:#526273;background:#fff;line-height:16px;white-space:nowrap}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(82px,1fr));gap:8px;overflow-x:auto;overflow-y:hidden;align-items:start;flex:1 1 0;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .calendar.day-view{grid-template-columns:minmax(260px,1fr)}
 .day{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfcfd,#f6f9fc);padding:0;min-width:82px;overflow:visible}
 .day.today{border:2px solid var(--secondary);background:linear-gradient(180deg,#fffaf0,#fff5e0)}
 .dayhead{font-weight:750;color:var(--primary-dark);font-size:13px;border-bottom:1px solid var(--line);padding:8px;height:52px;box-sizing:border-box;margin:0;overflow:hidden}
-.day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:linear-gradient(to bottom,transparent calc(100% - 1px),#dce4eb calc(100% - 1px));background-size:100% var(--planner-hour-height);background-repeat:repeat-y;border-left:1px solid #dce4eb;overflow:visible}
+.day-timeline{height:calc(var(--planner-hour-height) * 16);position:relative;margin-top:0;background:linear-gradient(to bottom,transparent calc(100% - 1px),#cbd6e0 calc(100% - 1px)),linear-gradient(to bottom,transparent calc(100% - 1px),#e8edf2 calc(100% - 1px));background-size:100% var(--planner-hour-height),100% calc(var(--planner-hour-height) / 2);background-repeat:repeat-y;border-left:1px solid #dce4eb;overflow:visible}
 .timeline-bookings{position:absolute;left:0;right:0;top:0;bottom:0}
 .timeline-booking{position:absolute!important;left:0;right:0;margin:0;padding:3px 4px;overflow:hidden;min-height:20px;box-sizing:border-box;border-radius:5px;font-size:10px;line-height:1.15;z-index:2;transform:none!important}
 .timeline-booking .booking-time{font-size:10px;line-height:1.1}
@@ -394,6 +425,7 @@ label{font-size:13px;font-weight:700;color:#3a4a5c;display:block;margin-bottom:5
   <div class='brand'>🚗 BSN <span>Driving School</span></div>
   <div class='header-actions'>
     <div class='header-note' id='cloudStatus'>Secure instructor workspace</div>
+    <div class='app-menu-wrap' id='appMenuWrap'><button type='button' class='app-menu-toggle' id='appMenuToggle' aria-label='Open app menu' aria-expanded='false'>⋮</button><div class='app-menu hidden' id='appMenu' role='menu'><button type='button' data-tab='planner'>📅 Planner</button><button type='button' data-tab='overview'>📊 Overview</button><button type='button' data-tab='tests'>🎯 Tests</button><button type='button' data-tab='learners'>👥 Learners</button><button type='button' data-tab='finance'>💷 Financial</button><button type='button' data-tab='briefing'>☀️ Daily briefing</button><button type='button' data-tab='terms'>📄 Terms &amp; Conditions</button></div></div>
     <button id='installAppBtn' class='secondary' style='display:none'>Install app</button><button id='signOutBtn' class='secondary' style='display:none'>Sign out</button>
   </div>
 </header>
@@ -1616,6 +1648,29 @@ function saveTest(){
   hide('testModal');
 }
 
+function renderLearnerLessonHistory(id, mode='past'){
+  const host=$('#learnerLessonHistory'); if(!host)return;
+  const todayKey=iso(new Date());
+  const all=bookings.filter(b=>b.learnerId===id);
+  const past=all.filter(b=>(b.date||'')<todayKey || b.status==='completed' || isCancelled(b)).sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));
+  const future=all.filter(b=>(b.date||'')>=todayKey && b.status!=='completed' && !isCancelled(b)).sort((a,b)=>((a.date||'')+(a.start||'')).localeCompare((b.date||'')+(b.start||'')));
+  const list=mode==='future'?future:past;
+  const fmtDate=v=>{if(!v)return 'Date not set';const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+  const rows=list.map(b=>{
+    const delivered=b.status==='completed';
+    const paid=delivered && b.paymentStatus!=='unpaid';
+    const cancelled=isCancelled(b);
+    const state=cancelled?`<span class="lesson-tag cancelled">${esc(statusLabel(b))}</span>`:delivered?'<span class="lesson-tag delivered">Delivered</span>':'<span class="lesson-tag booked">Booked</span>';
+    const pay=delivered?`<span class="lesson-tag ${paid?'paid':'unpaid'}">${paid?'Paid':'Unpaid'}</span>`:'';
+    const notes=b.notes||'';
+    const instructor=b.instructorReflection||'';
+    const learnerNote=b.learnerReflection||'';
+    const hasDetails=notes||instructor||learnerNote;
+    return `<details class="lesson-history-item"><summary><span class="lesson-duration">${Number(b.duration||0)}<small>Hours</small></span><span class="lesson-history-info"><span class="lesson-history-date">${fmtDate(b.date)} at <b>${esc(b.start||'—')}</b></span><span class="lesson-history-tags">${state}<span class="lesson-tag">${b.type==='test'?'Test':'Lesson'}</span>${pay}</span></span><span class="lesson-chevron">⌄</span></summary><div class="lesson-expanded">${notes?`<div><h4>Lesson notes</h4><p>${esc(notes)}</p></div>`:''}${instructor?`<div><h4>Private reflection</h4><p>${esc(instructor)}</p></div>`:''}${learnerNote?`<div><h4>Learner reflection</h4><p>${esc(learnerNote)}</p></div>`:''}${!hasDetails?'<div class="empty">No reflective notes recorded for this lesson.</div>':''}<div class="lesson-expanded-actions"><button type="button" class="secondary" onclick="openLessonDetails('${b.id}')">Full lesson details</button></div></div></details>`;
+  }).join('');
+  host.innerHTML=`<div class="lesson-history-switch"><button type="button" class="${mode==='future'?'':'active'}" onclick="renderLearnerLessonHistory('${id}','past')">Past Lessons</button><button type="button" class="${mode==='future'?'active':''}" onclick="renderLearnerLessonHistory('${id}','future')">Future Lessons</button></div><div class="lesson-history-list">${rows||`<div class="empty">No ${mode} lessons recorded.</div>`}</div>`;
+}
+
 function openLearnerHistory(id){
   const l = learner(id); if (!l) return;
   activeHistoryLearnerId = id;
@@ -1648,14 +1703,7 @@ function openLearnerHistory(id){
   renderCommunicationHistory(l);
   renderLearnerTests(learnerTests);
   renderLearnerCancellations(l, history);
-  $('#learnerLessonHistory').innerHTML = history.length ? `<div class="lesson-history-list">${history.map(b => `
-    <button type="button" class="lesson-history-card" onclick="openLessonDetails('${b.id}')">
-      <span class="lesson-history-main">
-        <strong>${esc(b.date||'Date not set')} · ${esc(b.start||'Time not set')}</strong>
-        <span class="lesson-history-meta">${b.type==='test'?'Driving test':'Normal lesson'} · ${Number(b.duration||0)}h · ${statusLabel(b)}${b.creditApplied?' · credit used':''}</span>
-      </span>
-      <span class="history-arrow">›</span>
-    </button>`).join('')}</div>` : '<div class="empty">No lessons recorded yet.</div>';
+  renderLearnerLessonHistory(id, 'past');
   renderTransactions(l);
   show('learnerHistoryModal');
 }
@@ -2080,6 +2128,13 @@ function setTab(name){
   });
 }
 document.querySelectorAll('.top-tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+const appMenuToggle=$('#appMenuToggle'), appMenu=$('#appMenu');
+if(appMenuToggle&&appMenu){
+  appMenuToggle.addEventListener('click',()=>{const open=appMenu.classList.toggle('hidden')===false;appMenuToggle.setAttribute('aria-expanded',String(open));});
+  appMenu.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.tab);appMenu.classList.add('hidden');appMenuToggle.setAttribute('aria-expanded','false');}));
+  document.addEventListener('click',e=>{if(!e.target.closest('#appMenuWrap')){appMenu.classList.add('hidden');appMenuToggle.setAttribute('aria-expanded','false');}});
+}
+
 
 function openLearnersTab(){ setTab('learners'); $('#learnersView').scrollIntoView({behavior:'smooth',block:'start'}); }
 function openPlannerTab(){ setTab('planner'); $('#plannerView').scrollIntoView({behavior:'smooth',block:'start'}); }
